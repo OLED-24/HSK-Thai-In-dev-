@@ -5,6 +5,7 @@
 
 import { createEmptyScreen } from './empty-screen.js';
 import { createStudyScreen } from './study-screen.js';
+import { createTonesScreen } from './tones-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -115,7 +116,9 @@ export function buildRouteTable() {
       render:
         spec.path === '/study'
           ? () => createStudyScreen()
-          : () => createEmptyScreen(spec)
+          : spec.path === '/tones'
+            ? () => createTonesScreen()
+            : () => createEmptyScreen(spec)
     };
   }
   return table;
