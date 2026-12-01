@@ -1,0 +1,125 @@
+/*
+ * Design tokens for HSK Thai Learning App.
+ * Rule: All colors, radii, and durations live in CSS variables.
+ * Dark theme is default; light theme overrides color variables cleanly.
+ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Font stacks: Thai + Simplified Chinese first */
+  --font-sans: "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-hanzi: "Noto Sans SC", "Noto Sans Thai", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* Surfaces & backgrounds */
+  --bg-canvas: #0b0e14;
+  --bg-surface: #131822;
+  --bg-elevated: #1b2230;
+  --bg-interactive: #232c3d;
+  --bg-interactive-hover: #2c374b;
+
+  /* Text hierarchy (WCAG AA compliant on dark surfaces) */
+  --text-primary: #f3f6fc;
+  --text-secondary: #a8b3c7;
+  --text-muted: #76839b;
+  --text-on-accent: #091018;
+
+  /* Brand & semantic accents */
+  --accent-primary: #5eead4;
+  --accent-primary-subtle: rgba(94, 234, 212, 0.14);
+  --border-subtle: #232c3d;
+  --border-focus: #5eead4;
+
+  /* Feedback colors */
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+
+  /* Tone colors (always paired with tone marks in UI, never color alone):
+   * Tone 1: red, Tone 2: amber, Tone 3: green, Tone 4: blue, Neutral: gray
+   */
+  --tone-1: #ff6b6b;
+  --tone-1-bg: rgba(255, 107, 107, 0.16);
+  --tone-2: #fbbf24;
+  --tone-2-bg: rgba(251, 191, 36, 0.16);
+  --tone-3: #34d399;
+  --tone-3-bg: rgba(52, 211, 153, 0.16);
+  --tone-4: #60a5fa;
+  --tone-4-bg: rgba(96, 165, 250, 0.16);
+  --tone-neutral: #9ca3af;
+  --tone-neutral-bg: rgba(156, 163, 175, 0.16);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Spacing & sizing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --tap-min: 48px;
+  --shell-max-width: 480px;
+  --topbar-height: 56px;
+  --bottomnav-height: 64px;
+
+  /* Motion defaults (hydrated and managed by motion.js) */
+  --duration-instant: 0ms;
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 340ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f6fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f9;
+  --bg-interactive: #e4eaf4;
+  --bg-interactive-hover: #d7e0ee;
+
+  --text-primary: #111827;
+  --text-secondary: #435068;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #0f766e;
+  --accent-primary-subtle: rgba(15, 118, 110, 0.11);
+  --border-subtle: #dde4f0;
+  --border-focus: #0f766e;
+
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+
+  /* Accessible tone colors on light surfaces */
+  --tone-1: #dc2626;
+  --tone-1-bg: rgba(220, 38, 38, 0.12);
+  --tone-2: #d97706;
+  --tone-2-bg: rgba(217, 119, 6, 0.13);
+  --tone-3: #059669;
+  --tone-3-bg: rgba(5, 150, 105, 0.12);
+  --tone-4: #2563eb;
+  --tone-4-bg: rgba(37, 99, 235, 0.12);
+  --tone-neutral: #4b5563;
+  --tone-neutral-bg: rgba(75, 85, 99, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --ease-spring: linear;
+  }
+}

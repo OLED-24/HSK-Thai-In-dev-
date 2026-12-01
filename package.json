@@ -1,0 +1,10 @@
+{
+  "name": "hsk-thai-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first Chinese (HSK 1-6) web app for Thai-speaking Gen Z learners",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
