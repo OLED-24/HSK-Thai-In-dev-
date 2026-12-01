@@ -17,37 +17,10 @@ import {
   fetchCharacterStrokeData,
   recordCharacterWritingQuiz
 } from '../core/writing.js';
-
-function createMiZiGeSvg() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 260 260');
-  svg.setAttribute('class', 'writing-grid-guides');
-  svg.setAttribute('aria-hidden', 'true');
-
-  const lines = [
-    [130, 0, 130, 260],
-    [0, 130, 260, 130],
-    [0, 0, 260, 260],
-    [260, 0, 0, 260]
-  ];
-  for (const [x1, y1, x2, y2] of lines) {
-    const l = document.createElementNS(ns, 'line');
-    l.setAttribute('x1', String(x1));
-    l.setAttribute('y1', String(y1));
-    l.setAttribute('x2', String(x2));
-    l.setAttribute('y2', String(y2));
-    l.setAttribute('class', 'writing-guide-line');
-    svg.appendChild(l);
-  }
-  return svg;
-}
-
-function readCssColorVar(varName, fallback) {
-  if (typeof getComputedStyle === 'undefined') return fallback;
-  const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  return val || fallback;
-}
+import {
+  createMiZiGeSvg,
+  readCssColorVar
+} from '../ui/components/state-cards.js';
 
 export function createWritingScreen(options = {}) {
   const initialChar = options.initialChar || null;
@@ -82,6 +55,7 @@ export function createWritingScreen(options = {}) {
   const audioBtn = document.createElement('button');
   audioBtn.type = 'button';
   audioBtn.className = 'audio-btn';
+  audioBtn.setAttribute('aria-label', 'ฟังเสียงอ่านตัวอักษรนี้ แตะซ้ำเพื่อฟังช้าลง');
   audioBtn.textContent = '🔊 ฟัง';
   metaRow.append(charInfo, audioBtn);
 
@@ -105,17 +79,20 @@ export function createWritingScreen(options = {}) {
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
   prevBtn.className = 'secondary-action-btn';
+  prevBtn.setAttribute('aria-label', 'ตัวอักษรก่อนหน้า');
   prevBtn.textContent = '← ก่อนหน้า';
 
   const replayBtn = document.createElement('button');
   replayBtn.type = 'button';
   replayBtn.className = 'primary-action-btn';
   replayBtn.dataset.testid = 'writing-replay-btn';
+  replayBtn.setAttribute('aria-label', 'เริ่มเขียนตัวอักษรนี้ใหม่');
   replayBtn.textContent = 'เริ่มใหม่';
 
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'secondary-action-btn';
+  nextBtn.setAttribute('aria-label', 'ตัวอักษรถัดไป');
   nextBtn.textContent = 'ถัดไป →';
 
   navRow.append(prevBtn, replayBtn, nextBtn);
@@ -302,7 +279,19 @@ export function createWritingScreen(options = {}) {
       catalog = buildCharacterCatalog(words);
       if (initialChar) {
         const found = catalog.findIndex((c) => c.char === initialChar);
-        if (found >= 0) currentIdx = found;
+        if (found >= 0) {
+          currentIdx = found;
+        } else {
+          catalog.unshift({
+            char: initialChar,
+            cardId: `char:${initialChar}`,
+            pinyin: '—',
+            sourceWord: initialChar,
+            thaiMeaning: 'ตัวอักษรนอกรายการ HSK 1',
+            radical: null
+          });
+          currentIdx = 0;
+        }
       }
       renderCharStrip();
       await mountActiveCharacter();

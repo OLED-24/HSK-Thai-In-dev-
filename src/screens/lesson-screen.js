@@ -15,6 +15,11 @@ import {
   recordExerciseOutcomeToLog
 } from '../core/lesson-engine.js';
 import { renderExerciseInteractive } from '../ui/components/exercise-views.js';
+import {
+  createLoadingCard,
+  createEmptyStateCard,
+  createErrorStateCard
+} from '../ui/components/state-cards.js';
 
 let cachedLessons = null;
 
@@ -250,24 +255,26 @@ export function createLessonScreen(options = {}) {
   }
 
   async function init() {
-    const loading = document.createElement('div');
-    loading.className = 'shell-card';
-    loading.textContent = 'กำลังโหลดบทเรียน...';
-    stage.replaceChildren(loading);
+    stage.replaceChildren(createLoadingCard('กำลังโหลดบทเรียน...'));
 
     try {
       allLessons = await loadLessons();
       if (destroyed) return;
+      if (!Array.isArray(allLessons) || allLessons.length === 0) {
+        stage.replaceChildren(
+          createEmptyStateCard('ยังไม่มีบทเรียน', 'เนื้อหาบทเรียนกำลังเตรียมพร้อมเร็วๆ นี้')
+        );
+        return;
+      }
       activeLesson =
         allLessons.find((l) => l.id === requestedId) || allLessons[0];
       session = createLessonSession(activeLesson);
       renderCurrentStep();
     } catch (err) {
       if (destroyed) return;
-      const errCard = document.createElement('div');
-      errCard.className = 'shell-card';
-      errCard.textContent = `ไม่สามารถเปิดบทเรียนได้: ${err.message}`;
-      stage.replaceChildren(errCard);
+      stage.replaceChildren(
+        createErrorStateCard(`เปิดบทเรียนไม่สำเร็จ ลองใหม่อีกทีนะ (${err.message})`, () => init())
+      );
     }
   }
 

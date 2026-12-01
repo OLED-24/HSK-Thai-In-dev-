@@ -14,6 +14,11 @@ import {
 } from '../core/progression.js';
 import { animateXpCountUp } from '../ui/motion.js';
 import { createOnboardingFlow } from '../ui/components/onboarding-view.js';
+import {
+  createLoadingCard,
+  createEmptyStateCard,
+  createErrorStateCard
+} from '../ui/components/state-cards.js';
 
 function getFlameTier(streakDays) {
   if (streakDays >= 7) return 3;
@@ -221,10 +226,7 @@ export function createHomeScreen(options = {}) {
   }
 
   async function init() {
-    const loading = document.createElement('div');
-    loading.className = 'shell-card';
-    loading.textContent = 'กำลังโหลดแผนที่การเรียน...';
-    root.replaceChildren(loading);
+    root.replaceChildren(createLoadingCard('กำลังโหลดแผนที่การเรียน...'));
 
     try {
       const [state, lessons] = await Promise.all([
@@ -232,6 +234,13 @@ export function createHomeScreen(options = {}) {
         loadLessons()
       ]);
       if (destroyed) return;
+
+      if (!Array.isArray(lessons) || lessons.length === 0) {
+        root.replaceChildren(
+          createEmptyStateCard('ยังไม่มีบทเรียน', 'เนื้อหาบทเรียนกำลังเตรียมพร้อมใช้งานเร็วๆ นี้')
+        );
+        return;
+      }
 
       if (!state.onboarding.completed) {
         const flow = createOnboardingFlow({
@@ -253,10 +262,9 @@ export function createHomeScreen(options = {}) {
       renderMapDashboard(state, lessons);
     } catch (err) {
       if (destroyed) return;
-      const errCard = document.createElement('div');
-      errCard.className = 'shell-card';
-      errCard.textContent = `โหลดหน้าแรกไม่สำเร็จ: ${err.message}`;
-      root.replaceChildren(errCard);
+      root.replaceChildren(
+        createErrorStateCard(`โหลดหน้าแรกไม่สำเร็จ ลองกดรีเฟรชอีกทีนะ (${err.message})`, () => init())
+      );
     }
   }
 

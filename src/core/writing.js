@@ -9,8 +9,8 @@ import { createReviewStore } from './review-log.js';
 import { createProgressionService } from './progression.js';
 
 export const HANZI_WRITER_VERSION = '3.7.2';
-export const HANZI_WRITER_SCRIPT_URL = `https://cdn.jsdelivr.net/npm/hanzi-writer@${HANZI_WRITER_VERSION}/dist/hanzi-writer.min.js`;
-export const HANZI_WRITER_DATA_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1';
+export const HANZI_WRITER_SCRIPT_URL = `./vendor/hanzi-writer-${HANZI_WRITER_VERSION}.min.js`;
+export const LOCAL_STROKES_URL = './data/hsk1-strokes.json';
 
 export const WRITING_MODES = Object.freeze([
   { id: 'animation', label: 'ดูวิธีเขียน' },
@@ -119,14 +119,26 @@ export function loadHanziWriterLibrary(doc = document) {
   return writerScriptPromise;
 }
 
+let cachedStrokeMap = null;
+
 /**
- * Fetches stroke JSON for a single character from pinned hanzi-writer-data@2.0.1.
+ * Fetches stroke JSON for a single character from local pinned hanzi-writer-data@2.0.1 bundle.
  */
 export async function fetchCharacterStrokeData(char, fetcher = globalThis.fetch) {
-  const url = `${HANZI_WRITER_DATA_URL}/${encodeURIComponent(char)}.json`;
-  const res = await fetcher(url);
+  if (fetcher === globalThis.fetch && cachedStrokeMap) {
+    if (cachedStrokeMap[char]) return cachedStrokeMap[char];
+    throw new Error(`ไม่มีข้อมูลลำดับขีดสำหรับตัวอักษร "${char}"`);
+  }
+  const res = await fetcher(LOCAL_STROKES_URL);
   if (!res.ok) {
     throw new Error(`ไม่มีข้อมูลลำดับขีดสำหรับตัวอักษร "${char}"`);
   }
-  return res.json();
+  const map = await res.json();
+  if (fetcher === globalThis.fetch) {
+    cachedStrokeMap = map;
+  }
+  if (!map || !map[char]) {
+    throw new Error(`ไม่มีข้อมูลลำดับขีดสำหรับตัวอักษร "${char}"`);
+  }
+  return map[char];
 }

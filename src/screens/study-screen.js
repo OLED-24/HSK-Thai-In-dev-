@@ -155,7 +155,7 @@ export function createStudyScreen(options = {}) {
     showFeedback(`บันทึก "${label}" · ทบทวนอีกครั้งใน ${intervalLabel}`);
 
     const stage = stageSlot.querySelector('.flashcard-stage');
-    const exitDelay = prefersReducedMotion() ? 90 : 150;
+    const exitDelay = prefersReducedMotion() ? 100 : 140;
     if (stage) {
       stage.classList.remove('is-entering');
       stage.classList.add('is-exiting');
@@ -257,7 +257,16 @@ export function createStudyScreen(options = {}) {
       if (destroyed) return;
       const errCard = document.createElement('div');
       errCard.className = 'shell-card';
-      errCard.textContent = `ไม่สามารถโหลดชุดคำศัพท์ได้: ${err.message}`;
+      errCard.setAttribute('role', 'alert');
+      const msg = document.createElement('p');
+      msg.className = 'shell-note';
+      msg.textContent = `โหลดคำศัพท์ไม่สำเร็จ ลองเช็กการเชื่อมต่ออีกทีนะ (${err.message})`;
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'primary-action-btn';
+      retryBtn.textContent = 'ลองใหม่อีกครั้ง';
+      retryBtn.addEventListener('click', () => startFreshSession());
+      errCard.append(msg, retryBtn);
       stageSlot.replaceChildren(errCard);
     }
   }

@@ -22,7 +22,7 @@
   /* Text hierarchy (WCAG AA compliant on dark surfaces) */
   --text-primary: #f3f6fc;
   --text-secondary: #a8b3c7;
-  --text-muted: #76839b;
+  --text-muted: #8b98b1;
   --text-on-accent: #091018;
 
   /* Brand & semantic accents */
@@ -114,15 +114,15 @@
   --feedback-wrong-border: #f97316;
   --feedback-wrong-text: #c2410c;
 
-  /* Accessible tone colors on light surfaces */
+  /* Accessible tone colors on light surfaces (WCAG AA >= 4.5:1 on white) */
   --tone-1: #dc2626;
   --tone-1-bg: rgba(220, 38, 38, 0.12);
-  --tone-2: #d97706;
-  --tone-2-bg: rgba(217, 119, 6, 0.13);
-  --tone-3: #059669;
-  --tone-3-bg: rgba(5, 150, 105, 0.12);
-  --tone-4: #2563eb;
-  --tone-4-bg: rgba(37, 99, 235, 0.12);
+  --tone-2: #b45309;
+  --tone-2-bg: rgba(180, 83, 9, 0.12);
+  --tone-3: #047857;
+  --tone-3-bg: rgba(4, 120, 87, 0.12);
+  --tone-4: #1d4ed8;
+  --tone-4-bg: rgba(29, 78, 216, 0.12);
   --tone-neutral: #4b5563;
   --tone-neutral-bg: rgba(75, 85, 99, 0.12);
 }

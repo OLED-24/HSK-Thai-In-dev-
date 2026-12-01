@@ -16,6 +16,11 @@ import {
   getWeakTonePairs
 } from '../core/tone-drill.js';
 import { createToneContoursGrid } from '../ui/components/tone-contours.js';
+import {
+  createLoadingCard,
+  createEmptyStateCard,
+  createErrorStateCard
+} from '../ui/components/state-cards.js';
 
 const CHOICE_SPECS = Object.freeze([
   { tone: 1, hint: 'สูงคงที่' },
@@ -217,23 +222,24 @@ export function createTonesScreen(options = {}) {
     qIndex = 0;
     answeredChoice = null;
     correctCount = 0;
-
-    const loading = document.createElement('div');
-    loading.className = 'shell-card';
-    loading.textContent = 'กำลังเตรียมชุดฝึกแยกโทนเสียง...';
-    drillSlot.replaceChildren(loading);
+    drillSlot.replaceChildren(createLoadingCard('กำลังเตรียมชุดฝึกแยกโทนเสียง...'));
 
     try {
       drill = await service.createDrill(DRILL_QUESTION_COUNT);
       if (destroyed) return;
+      if (!drill.questions.length) {
+        drillSlot.replaceChildren(
+          createEmptyStateCard('ยังไม่มีคำสำหรับฝึกโทน', 'กรุณาตรวจสอบชุดข้อมูลคำศัพท์ HSK 1')
+        );
+        return;
+      }
       updateHeaderIndicators(drill.stats);
       renderDrillStep();
     } catch (err) {
       if (destroyed) return;
-      const errCard = document.createElement('div');
-      errCard.className = 'shell-card';
-      errCard.textContent = `โหลดแบบฝึกโทนเสียงไม่สำเร็จ: ${err.message}`;
-      drillSlot.replaceChildren(errCard);
+      drillSlot.replaceChildren(
+        createErrorStateCard(`โหลดแบบฝึกโทนเสียงไม่สำเร็จ (${err.message})`, () => startDrill())
+      );
     }
   }
 

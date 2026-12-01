@@ -3,6 +3,19 @@
  * All functions are pure and deterministic via injected `now` (epoch ms or ISO/Date).
  */
 
+import {
+  DEFAULT_FSRS_PARAMS,
+  round6,
+  initStability,
+  initDifficulty,
+  nextIntervalDays,
+  nextDifficulty,
+  nextRecallStability,
+  nextForgetStability
+} from './fsrs-math.js';
+
+export { DEFAULT_FSRS_PARAMS };
+
 export const Rating = Object.freeze({
   Again: 1,
   Hard: 2,
@@ -19,16 +32,6 @@ export const CardState = Object.freeze({
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
-
-export const DEFAULT_FSRS_PARAMS = Object.freeze({
-  requestRetention: 0.9,
-  maximumInterval: 36500,
-  // Official FSRS v4 default weights (open-spaced-repetition/fsrs.js)
-  w: Object.freeze([
-    0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49,
-    0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61
-  ])
-});
 
 const RATING_BY_NAME = Object.freeze({
   again: Rating.Again,
@@ -56,57 +59,6 @@ export function normalizeRating(rating) {
     if (mapped) return mapped;
   }
   throw new RangeError(`Invalid rating "${rating}". Expected Again(1), Hard(2), Good(3), or Easy(4).`);
-}
-
-function clamp(val, min, max) {
-  return Math.min(Math.max(val, min), max);
-}
-
-function round6(val) {
-  return Math.round(val * 1e6) / 1e6;
-}
-
-function initStability(r, w) {
-  return round6(Math.max(w[r - 1], 0.1));
-}
-
-function initDifficulty(r, w) {
-  return round6(clamp(w[4] - w[5] * (r - 3), 1, 10));
-}
-
-function nextIntervalDays(stability, params) {
-  const raw = stability * 9 * (1 / params.requestRetention - 1);
-  return clamp(Math.round(raw), 1, params.maximumInterval);
-}
-
-function nextDifficulty(d, r, w) {
-  const delta = d - w[6] * (r - 3);
-  const reverted = w[7] * w[4] + (1 - w[7]) * delta;
-  return round6(clamp(reverted, 1, 10));
-}
-
-function nextRecallStability(d, s, retrievability, r, w) {
-  const hardPenalty = r === Rating.Hard ? w[15] : 1;
-  const easyBonus = r === Rating.Easy ? w[16] : 1;
-  const next =
-    s *
-    (1 +
-      Math.exp(w[8]) *
-        (11 - d) *
-        Math.pow(s, -w[9]) *
-        (Math.exp((1 - retrievability) * w[10]) - 1) *
-        hardPenalty *
-        easyBonus);
-  return round6(next);
-}
-
-function nextForgetStability(d, s, retrievability, w) {
-  const next =
-    w[11] *
-    Math.pow(d, -w[12]) *
-    (Math.pow(s + 1, w[13]) - 1) *
-    Math.exp((1 - retrievability) * w[14]);
-  return round6(Math.max(next, 0.1));
 }
 
 function snapshotCardState(card) {
