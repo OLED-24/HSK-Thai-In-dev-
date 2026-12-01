@@ -9,6 +9,7 @@ import { createStudyScreen } from './study-screen.js';
 import { createTonesScreen } from './tones-screen.js';
 import { createLessonScreen } from './lesson-screen.js';
 import { createWritingScreen } from './writing-screen.js';
+import { createSettingsScreen } from './settings-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -127,7 +128,9 @@ export function buildRouteTable() {
                 ? ({ query }) => createLessonScreen({ lessonId: query?.get('id') || null })
                 : spec.path === '/writing'
                   ? ({ query }) => createWritingScreen({ initialChar: query?.get('char') || null })
-                  : () => createEmptyScreen(spec)
+                  : spec.path === '/settings'
+                    ? () => createSettingsScreen()
+                    : () => createEmptyScreen(spec)
     };
   }
   return table;

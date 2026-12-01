@@ -47,3 +47,22 @@ npx serve .
 ```bash
 node --test tests/*.test.js
 ```
+
+## Offline Mode & Supabase Cloud Sync Setup (Phase 9)
+
+- **Offline PWA**: `sw.js` precaches the app shell and JSON datasets and caches audio files in `hsk-thai-audio-v1`. Progress is stored locally in `IndexedDB` (`hsk_thai_db`) with automatic one-time migration from `localStorage`.
+- **Cloud Sync Security Rule**: **Never** put `service_role` or `sb_secret_*` keys in client code. Only use your project's public URL and `anon` (publishable) key, protected by Supabase Row-Level Security (RLS).
+- **Setup Steps**:
+  1. Create a Supabase project and enable **Email** provider under *Authentication → Providers*.
+  2. Run the following SQL in the Supabase *SQL Editor*:
+     ```sql
+     create table if not exists public.user_sync_snapshots (
+       user_id uuid primary key references auth.users(id) on delete cascade,
+       payload jsonb not null default '{}'::jsonb,
+       updated_at timestamptz not null default now()
+     );
+     alter table public.user_sync_snapshots enable row level security;
+     create policy "Users manage own snapshot" on public.user_sync_snapshots
+       for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+     ```
+  3. Open `#/settings` in the app, paste your `https://YOUR_PROJECT_REF.supabase.co` URL and `anon` public key, sign up / sign in, and tap **ซิงก์ข้อมูลตอนนี้**. Append-only review logs merge across devices by union on `entry.id` so two devices never overwrite each other.

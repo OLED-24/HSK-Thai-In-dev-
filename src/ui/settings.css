@@ -1,0 +1,115 @@
+/*
+ * Phase 9 Offline banner & Settings / Cloud Sync screen styles.
+ * Rules: All colors, radii, and durations use CSS variables; animate ONLY transform & opacity.
+ */
+
+.offline-banner {
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--tone-2-bg);
+  border-bottom: 1px solid var(--tone-2);
+  color: var(--tone-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}
+
+.settings-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.settings-heading {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.settings-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.settings-input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+.settings-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--tap-min), 1fr));
+  gap: var(--space-2);
+}
+
+.sync-state-box {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}
+
+.sync-state-box[data-state="offline"] {
+  border-color: var(--tone-2);
+  background-color: var(--tone-2-bg);
+}
+
+.sync-state-box[data-state="synced"],
+.sync-state-box[data-state="conflict_merged"] {
+  border-color: var(--feedback-correct-border);
+  background-color: var(--feedback-correct-bg);
+}
+
+.sync-state-box[data-state="error"] {
+  border-color: var(--feedback-wrong-border);
+  background-color: var(--feedback-wrong-bg);
+}
+
+.setup-steps-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.code-snippet {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  overflow-x: auto;
+  color: var(--text-primary);
+}

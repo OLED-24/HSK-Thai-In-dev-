@@ -11,6 +11,10 @@ import { initMotion } from './ui/motion.js';
 import { createTopBar } from './ui/components/top-bar.js';
 import { createBottomNav } from './ui/components/bottom-nav.js';
 import { buildRouteTable } from './screens/routes.js';
+import {
+  registerAppServiceWorker,
+  createNetworkMonitor
+} from './core/offline.js';
 
 export async function bootApp(mountRoot = document.getElementById('app')) {
   if (!mountRoot) {
@@ -32,6 +36,18 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     eventBus: events
   });
 
+  const networkMonitor = createNetworkMonitor({ eventBus: events });
+  const offlineBanner = document.createElement('div');
+  offlineBanner.className = 'offline-banner';
+  offlineBanner.dataset.testid = 'global-offline-banner';
+  offlineBanner.setAttribute('role', 'status');
+  offlineBanner.textContent = 'โหมดออฟไลน์ · เรียนต่อได้ตามปกติ ความคืบหน้าถูกเก็บไว้ในเครื่องแล้ว';
+  offlineBanner.hidden = networkMonitor.isOnline();
+
+  events.on('network:change', ({ online }) => {
+    offlineBanner.hidden = online;
+  });
+
   const outlet = document.createElement('main');
   outlet.className = 'screen-outlet';
   outlet.id = 'main-content';
@@ -40,8 +56,10 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     eventBus: events
   });
 
-  shell.append(topBar, outlet, bottomNav.element);
+  shell.append(topBar, offlineBanner, outlet, bottomNav.element);
   mountRoot.replaceChildren(shell);
+
+  registerAppServiceWorker();
 
   const router = createRouter({
     routes: buildRouteTable(),

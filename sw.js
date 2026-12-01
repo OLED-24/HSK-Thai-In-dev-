@@ -1,0 +1,156 @@
+/**
+ * Phase 9 Offline Service Worker.
+ * Precaches the entire app shell and HSK 1 data, caches audio assets on demand,
+ * and serves lessons + flashcards cleanly in airplane mode.
+ */
+
+const SHELL_CACHE = 'hsk-thai-shell-v1';
+const AUDIO_CACHE = 'hsk-thai-audio-v1';
+
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-192.svg',
+  './icons/icon-512.svg',
+  './vendor/hanzi-writer-3.7.2.min.js',
+  './data/hsk1.json',
+  './data/lessons-hsk1-unit1.json',
+  './data/hsk1-strokes.json',
+  './src/app.js',
+  './src/core/audio.js',
+  './src/core/cloud-sync.js',
+  './src/core/content.js',
+  './src/core/deck.js',
+  './src/core/events.js',
+  './src/core/fsrs-math.js',
+  './src/core/idb-storage.js',
+  './src/core/lesson-engine.js',
+  './src/core/offline.js',
+  './src/core/placement.js',
+  './src/core/progression.js',
+  './src/core/review-log.js',
+  './src/core/router.js',
+  './src/core/scheduler.js',
+  './src/core/storage.js',
+  './src/core/sync-merge.js',
+  './src/core/theme.js',
+  './src/core/tone-drill.js',
+  './src/core/tones.js',
+  './src/core/writing.js',
+  './src/screens/empty-screen.js',
+  './src/screens/home-screen.js',
+  './src/screens/lesson-screen.js',
+  './src/screens/routes.js',
+  './src/screens/settings-screen.js',
+  './src/screens/study-screen.js',
+  './src/screens/tones-screen.js',
+  './src/screens/writing-screen.js',
+  './src/ui/home.css',
+  './src/ui/lesson.css',
+  './src/ui/motion.js',
+  './src/ui/settings.css',
+  './src/ui/shell.css',
+  './src/ui/study-controls.css',
+  './src/ui/study.css',
+  './src/ui/tokens.css',
+  './src/ui/tones.css',
+  './src/ui/writing.css',
+  './src/ui/components/bottom-nav.js',
+  './src/ui/components/exercise-views.js',
+  './src/ui/components/flashcard-view.js',
+  './src/ui/components/onboarding-view.js',
+  './src/ui/components/ruby-pinyin.js',
+  './src/ui/components/state-cards.js',
+  './src/ui/components/tone-contours.js',
+  './src/ui/components/top-bar.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE]);
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => !validCaches.has(k))
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+function isAudioRequest(request, url) {
+  return (
+    request.destination === 'audio' ||
+    /\.(mp3|ogg|wav|m4a|aac)$/i.test(url.pathname)
+  );
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // Never cache cloud auth or sync API endpoints
+  if (url.pathname.includes('/auth/v1') || url.pathname.includes('/rest/v1')) {
+    return;
+  }
+
+  // Dedicated cache-first audio strategy
+  if (isAudioRequest(request, url)) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const networkRes = await fetch(request);
+        if (networkRes.ok) {
+          cache.put(request, networkRes.clone());
+        }
+        return networkRes;
+      })
+    );
+    return;
+  }
+
+  // Same-origin shell & data: cache-first with background refresh, index.html fallback on navigate
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        const fetchPromise = fetch(request)
+          .then((netRes) => {
+            if (netRes && netRes.ok) {
+              cache.put(request, netRes.clone());
+            }
+            return netRes;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          return cached;
+        }
+        const netRes = await fetchPromise;
+        if (netRes) return netRes;
+
+        if (request.mode === 'navigate') {
+          const fallback = await cache.match('./index.html');
+          if (fallback) return fallback;
+        }
+        return new Response('Offline', { status: 503 });
+      })
+    );
+  }
+});

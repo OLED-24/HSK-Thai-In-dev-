@@ -4,6 +4,11 @@
  * for IndexedDB in Phase 9 requires zero changes to callers.
  */
 
+import {
+  createIndexedDbAdapter,
+  createMigratingAdapter
+} from './idb-storage.js';
+
 const DEFAULT_NAMESPACE = 'hsk_thai_v1';
 
 function assertKey(key) {
@@ -125,6 +130,7 @@ export function createStorage(adapter) {
     }
   }
   return {
+    backend: adapter.backend || 'localstorage',
     get: (key, fallback = null) => adapter.get(key, fallback),
     set: (key, value) => adapter.set(key, value),
     append: (key, item) => adapter.append(key, item),
@@ -133,15 +139,33 @@ export function createStorage(adapter) {
 }
 
 function createDefaultAdapter() {
+  let localBacking = null;
   try {
     if (typeof globalThis !== 'undefined' && globalThis.localStorage) {
       const probeKey = `${DEFAULT_NAMESPACE}:__probe__`;
       globalThis.localStorage.setItem(probeKey, '1');
       globalThis.localStorage.removeItem(probeKey);
-      return createLocalStorageAdapter();
+      localBacking = globalThis.localStorage;
     }
   } catch {
-    // Fall back to memory adapter if storage access is restricted.
+    localBacking = null;
+  }
+
+  try {
+    if (typeof globalThis !== 'undefined' && globalThis.indexedDB) {
+      const idbAdapter = createIndexedDbAdapter({ namespace: DEFAULT_NAMESPACE });
+      return createMigratingAdapter({
+        targetAdapter: idbAdapter,
+        localBacking,
+        namespace: DEFAULT_NAMESPACE
+      });
+    }
+  } catch {
+    // Fall back to localStorage or memory when IndexedDB is unavailable.
+  }
+
+  if (localBacking) {
+    return createLocalStorageAdapter({ backing: localBacking, namespace: DEFAULT_NAMESPACE });
   }
   return createMemoryStorageAdapter();
 }

@@ -301,7 +301,12 @@ export function recalculateCardFromLog(cardId, createdAt, logEntries, params = D
   let card = createCard(cardId, createdAt);
   const relevant = [...logEntries]
     .filter((entry) => entry && entry.cardId === cardId)
-    .sort((a, b) => a.timestamp - b.timestamp || a.stateAfter.reps - b.stateAfter.reps);
+    .sort(
+      (a, b) =>
+        a.timestamp - b.timestamp ||
+        a.stateAfter.reps - b.stateAfter.reps ||
+        String(a.id).localeCompare(String(b.id))
+    );
 
   for (const entry of relevant) {
     card = review(card, entry.rating, entry.timestamp, params).card;
