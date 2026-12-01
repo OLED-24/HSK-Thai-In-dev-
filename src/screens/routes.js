@@ -4,6 +4,7 @@
  */
 
 import { createEmptyScreen } from './empty-screen.js';
+import { createStudyScreen } from './study-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -111,7 +112,10 @@ export function buildRouteTable() {
     table[spec.path] = {
       title: spec.title,
       navGroup: spec.navGroup,
-      render: () => createEmptyScreen(spec)
+      render:
+        spec.path === '/study'
+          ? () => createStudyScreen()
+          : () => createEmptyScreen(spec)
     };
   }
   return table;

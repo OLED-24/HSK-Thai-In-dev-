@@ -1,0 +1,276 @@
+/**
+ * Phase 3 Flashcard Study Screen controller.
+ * Connects real FSRS scheduler + review log (Phase 1) and HSK 1 words (Phase 2)
+ * with 3D flip, pinyin display modes, Web Speech API (zh-CN), haptics, and session summary.
+ */
+
+import { storage } from '../core/storage.js';
+import { createDeckService, DEFAULT_SESSION_LIMIT } from '../core/deck.js';
+import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
+import { prefersReducedMotion } from '../ui/motion.js';
+import {
+  createStudySkeleton,
+  createFlashcardElement,
+  createRatingButtons,
+  createSessionSummaryView,
+  createEmptyDueView
+} from '../ui/components/flashcard-view.js';
+
+const PINYIN_MODES = Object.freeze([
+  { id: 'always', label: 'พินอิน: ตลอด' },
+  { id: 'tap', label: 'พินอิน: แตะดู' },
+  { id: 'hidden', label: 'พินอิน: ซ่อน' }
+]);
+
+export function createStudyScreen(options = {}) {
+  const deck = options.deck || createDeckService({ storage });
+  const speech = options.speech || createSpeechPlayer();
+
+  const root = document.createElement('section');
+  root.className = 'study-screen';
+  root.dataset.screen = '/study';
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'study-toolbar';
+
+  const progressRow = document.createElement('div');
+  progressRow.className = 'study-progress-row';
+
+  const counterEl = document.createElement('span');
+  counterEl.dataset.testid = 'session-counter';
+  counterEl.textContent = '0 / 0';
+
+  const track = document.createElement('div');
+  track.className = 'study-progress-track';
+  const fill = document.createElement('div');
+  fill.className = 'study-progress-fill';
+  track.appendChild(fill);
+  progressRow.append(counterEl, track);
+
+  const modeGroup = document.createElement('div');
+  modeGroup.className = 'pinyin-mode-group';
+  modeGroup.setAttribute('role', 'group');
+  modeGroup.setAttribute('aria-label', 'โหมดแสดงพินอิน');
+
+  const stageSlot = document.createElement('div');
+  stageSlot.className = 'study-screen';
+
+  const feedbackBar = document.createElement('div');
+  feedbackBar.className = 'feedback-bar';
+  feedbackBar.setAttribute('role', 'status');
+  feedbackBar.setAttribute('aria-live', 'polite');
+
+  const thumbZone = document.createElement('div');
+  thumbZone.className = 'thumb-zone';
+
+  let sessionData = null;
+  let currentIndex = 0;
+  let isFlipped = false;
+  let tapRevealed = false;
+  let pinyinMode = 'always';
+  let isTransitioning = false;
+  let feedbackTimer = null;
+  let destroyed = false;
+  let ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+  function syncModeButtons() {
+    modeGroup.replaceChildren();
+    for (const m of PINYIN_MODES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pinyin-mode-btn';
+      btn.dataset.pinyinMode = m.id;
+      btn.setAttribute('aria-pressed', String(pinyinMode === m.id));
+      btn.textContent = m.label;
+      btn.addEventListener('click', async () => {
+        pinyinMode = await deck.setPinyinMode(m.id);
+        tapRevealed = false;
+        syncModeButtons();
+        renderActiveStep();
+      });
+      modeGroup.appendChild(btn);
+    }
+  }
+
+  function showFeedback(message) {
+    feedbackBar.textContent = message;
+    feedbackBar.classList.add('is-visible');
+    if (feedbackTimer) clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      feedbackBar.classList.remove('is-visible');
+    }, 1400);
+  }
+
+  function updateProgressUI(total, completed) {
+    const safeTotal = Math.max(total, 1);
+    const ratio = Math.min(1, Math.max(0, completed / safeTotal));
+    fill.style.setProperty('--progress-ratio', String(ratio));
+    counterEl.textContent =
+      total > 0 ? `${Math.min(completed + 1, total)} / ${total}` : '0 / 0';
+  }
+
+  function renderThumbControls(currentItem) {
+    thumbZone.replaceChildren();
+    if (!isFlipped) {
+      const flipBtn = document.createElement('button');
+      flipBtn.type = 'button';
+      flipBtn.className = 'flip-btn';
+      flipBtn.dataset.testid = 'flip-btn';
+      flipBtn.textContent = 'พลิกดูคำตอบ';
+      flipBtn.addEventListener('click', handleFlip);
+      thumbZone.appendChild(flipBtn);
+      return;
+    }
+
+    const previews = deck.getButtonPreviews(currentItem.card);
+    const grid = createRatingButtons(previews, handleRate);
+    thumbZone.appendChild(grid);
+  }
+
+  function handleFlip() {
+    if (isTransitioning || isFlipped) return;
+    isFlipped = true;
+    triggerHaptic(10, { reducedMotion: prefersReducedMotion() });
+    const inner = stageSlot.querySelector('.flashcard-inner');
+    if (inner) {
+      inner.classList.add('is-flipped');
+      const [front, back] = inner.children;
+      if (front) front.setAttribute('aria-hidden', 'true');
+      if (back) back.setAttribute('aria-hidden', 'false');
+    }
+    const currentItem = sessionData.queue[currentIndex];
+    renderThumbControls(currentItem);
+  }
+
+  async function handleRate(rating, label, intervalLabel) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    triggerHaptic(14, { reducedMotion: prefersReducedMotion() });
+
+    const currentItem = sessionData.queue[currentIndex];
+    await deck.submitCardRating(currentItem.card, rating);
+    ratingCounts[rating] = (ratingCounts[rating] || 0) + 1;
+    speech.resetTapMemory();
+
+    showFeedback(`บันทึก "${label}" · ทบทวนอีกครั้งใน ${intervalLabel}`);
+
+    const stage = stageSlot.querySelector('.flashcard-stage');
+    const exitDelay = prefersReducedMotion() ? 90 : 150;
+    if (stage) {
+      stage.classList.remove('is-entering');
+      stage.classList.add('is-exiting');
+    }
+
+    setTimeout(() => {
+      if (destroyed) return;
+      currentIndex += 1;
+      isFlipped = false;
+      tapRevealed = false;
+      isTransitioning = false;
+      renderActiveStep();
+    }, exitDelay);
+  }
+
+  function renderActiveStep() {
+    if (!sessionData) return;
+    const total = sessionData.queue.length;
+
+    if (total === 0) {
+      toolbar.hidden = true;
+      thumbZone.replaceChildren();
+      stageSlot.replaceChildren(
+        createEmptyDueView({
+          totalActiveCards: sessionData.totalActiveCards,
+          remainingUnseenCount: sessionData.remainingUnseenCount,
+          nextDueMs: sessionData.nextDueMs,
+          nowMs: sessionData.nowMs,
+          onUnlockMore: async () => {
+            await deck.unlockNextBatch(DEFAULT_SESSION_LIMIT);
+            await startFreshSession();
+          }
+        })
+      );
+      return;
+    }
+
+    if (currentIndex >= total) {
+      toolbar.hidden = false;
+      fill.style.setProperty('--progress-ratio', '1');
+      counterEl.textContent = `${total} / ${total}`;
+      thumbZone.replaceChildren();
+      stageSlot.replaceChildren(
+        createSessionSummaryView({
+          counts: ratingCounts,
+          totalReviewed: total,
+          remainingUnseenCount: sessionData.remainingUnseenCount,
+          onContinue: () => startFreshSession(),
+          onUnlockMore: async () => {
+            await deck.unlockNextBatch(DEFAULT_SESSION_LIMIT);
+            await startFreshSession();
+          }
+        })
+      );
+      return;
+    }
+
+    toolbar.hidden = false;
+    updateProgressUI(total, currentIndex);
+
+    const currentItem = sessionData.queue[currentIndex];
+    const { stage } = createFlashcardElement({
+      word: currentItem.word,
+      pinyinMode,
+      tapRevealed,
+      isFlipped,
+      onFlip: handleFlip,
+      onSpeakWord: () =>
+        speech.speak(currentItem.word.audioRef.text, `word:${currentItem.word.id}`),
+      onSpeakExample: () =>
+        speech.speak(currentItem.word.example.hanzi, `ex:${currentItem.word.id}`),
+      onRevealPinyin: () => {
+        tapRevealed = true;
+        renderActiveStep();
+      }
+    });
+
+    stageSlot.replaceChildren(stage);
+    renderThumbControls(currentItem);
+  }
+
+  async function startFreshSession() {
+    currentIndex = 0;
+    isFlipped = false;
+    tapRevealed = false;
+    isTransitioning = false;
+    ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    stageSlot.replaceChildren(createStudySkeleton());
+    thumbZone.replaceChildren();
+
+    try {
+      pinyinMode = await deck.getPinyinMode();
+      sessionData = await deck.loadSession(DEFAULT_SESSION_LIMIT);
+      if (destroyed) return;
+      syncModeButtons();
+      renderActiveStep();
+    } catch (err) {
+      if (destroyed) return;
+      const errCard = document.createElement('div');
+      errCard.className = 'shell-card';
+      errCard.textContent = `ไม่สามารถโหลดชุดคำศัพท์ได้: ${err.message}`;
+      stageSlot.replaceChildren(errCard);
+    }
+  }
+
+  toolbar.append(progressRow, modeGroup);
+  root.append(toolbar, stageSlot, feedbackBar, thumbZone);
+  startFreshSession();
+
+  return {
+    element: root,
+    cleanup() {
+      destroyed = true;
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+    }
+  };
+}

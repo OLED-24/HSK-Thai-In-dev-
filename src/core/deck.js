@@ -1,0 +1,177 @@
+/**
+ * Study deck coordinator connecting Phase 1 scheduler + review log with Phase 2 HSK 1 data.
+ * Seeds initial cohorts of 10 cards so new users get an immediate 10-card session,
+ * and exposes due queue, rating persistence, interval formatting, and new-batch unlocking.
+ */
+
+import {
+  Rating,
+  createCard,
+  review,
+  buildDueQueue,
+  previewRatings
+} from './scheduler.js';
+import { createReviewStore } from './review-log.js';
+
+export const PINYIN_MODE_KEY = 'settings.pinyinMode';
+export const VALID_PINYIN_MODES = Object.freeze(['always', 'tap', 'hidden']);
+export const DEFAULT_SESSION_LIMIT = 10;
+
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
+
+/**
+ * Formats an interval in milliseconds into concise Thai microcopy for rating buttons.
+ * @param {number} intervalMs
+ */
+export function formatIntervalThai(intervalMs) {
+  if (!Number.isFinite(intervalMs) || intervalMs <= 0) return 'ตอนนี้';
+  if (intervalMs < HOUR_MS) {
+    const mins = Math.max(1, Math.round(intervalMs / MINUTE_MS));
+    return `${mins} นาที`;
+  }
+  if (intervalMs < DAY_MS) {
+    const hours = Math.max(1, Math.round(intervalMs / HOUR_MS));
+    return `${hours} ชม.`;
+  }
+  const days = Math.max(1, Math.round(intervalMs / DAY_MS));
+  return `${days} วัน`;
+}
+
+/**
+ * Formats time remaining until the earliest upcoming card is due.
+ * @param {number|null} nextDueMs
+ * @param {number} nowMs
+ */
+export function formatNextDueThai(nextDueMs, nowMs) {
+  if (nextDueMs === null || !Number.isFinite(nextDueMs)) {
+    return 'ยังไม่มีการ์ดรอทบทวน';
+  }
+  const diff = Math.max(0, nextDueMs - nowMs);
+  return `รอบถัดไปในอีกประมาณ ${formatIntervalThai(diff)}`;
+}
+
+let cachedHsk1Words = null;
+
+export async function fetchHsk1Words(fetcher = globalThis.fetch) {
+  if (cachedHsk1Words) return cachedHsk1Words;
+  const res = await fetcher('./data/hsk1.json');
+  if (!res.ok) {
+    throw new Error(`โหลดข้อมูลคำศัพท์ไม่สำเร็จ (HTTP ${res.status})`);
+  }
+  const data = await res.json();
+  cachedHsk1Words = data;
+  return data;
+}
+
+/**
+ * Creates a study deck service bound to storage and a word loader.
+ * @param {object} options
+ * @param {{ get: Function, set: Function, append: Function, list: Function }} options.storage
+ * @param {() => Promise<any[]>} [options.loadWords]
+ * @param {() => number} [options.clock]
+ * @param {number} [options.sessionLimit]
+ */
+export function createDeckService(options) {
+  const {
+    storage,
+    loadWords = () => fetchHsk1Words(),
+    clock = () => Date.now(),
+    sessionLimit = DEFAULT_SESSION_LIMIT
+  } = options;
+
+  const reviewStore = createReviewStore(storage);
+
+  async function ensureInitialCohort(words, nowMs) {
+    const existingMap = await reviewStore.getCardsMap();
+    const existingIds = Object.keys(existingMap);
+    if (existingIds.length > 0) {
+      return Object.values(existingMap);
+    }
+    const starterWords = words.slice(0, sessionLimit);
+    const starterCards = starterWords.map((w) => createCard(w.id, nowMs));
+    await reviewStore.saveCards(starterCards);
+    return starterCards;
+  }
+
+  async function unlockNextBatch(count = sessionLimit) {
+    const nowMs = clock();
+    const words = await loadWords();
+    const existingMap = await reviewStore.getCardsMap();
+    const unseen = words.filter((w) => !existingMap[w.id]).slice(0, count);
+    if (unseen.length === 0) return [];
+    const created = unseen.map((w) => createCard(w.id, nowMs));
+    await reviewStore.saveCards(created);
+    return created;
+  }
+
+  async function loadSession(limit = sessionLimit) {
+    const nowMs = clock();
+    const words = await loadWords();
+    const wordById = new Map(words.map((w) => [w.id, w]));
+    const allCards = await ensureInitialCohort(words, nowMs);
+    const dueCards = buildDueQueue(allCards, nowMs, limit);
+
+    const queue = dueCards
+      .map((card) => ({
+        card,
+        word: wordById.get(card.id) || null
+      }))
+      .filter((item) => item.word !== null);
+
+    const futureDueTimes = allCards
+      .filter((c) => c.due > nowMs)
+      .map((c) => c.due);
+    const nextDueMs =
+      futureDueTimes.length > 0 ? Math.min(...futureDueTimes) : null;
+
+    return {
+      queue,
+      totalActiveCards: allCards.length,
+      totalWords: words.length,
+      remainingUnseenCount: Math.max(0, words.length - allCards.length),
+      nextDueMs,
+      nowMs
+    };
+  }
+
+  async function submitCardRating(card, rating) {
+    const nowMs = clock();
+    const outcome = review(card, rating, nowMs);
+    await reviewStore.recordReview(outcome);
+    return outcome;
+  }
+
+  function getButtonPreviews(card) {
+    const nowMs = clock();
+    const raw = previewRatings(card, nowMs);
+    return {
+      [Rating.Again]: formatIntervalThai(raw[Rating.Again].intervalMs),
+      [Rating.Hard]: formatIntervalThai(raw[Rating.Hard].intervalMs),
+      [Rating.Good]: formatIntervalThai(raw[Rating.Good].intervalMs),
+      [Rating.Easy]: formatIntervalThai(raw[Rating.Easy].intervalMs)
+    };
+  }
+
+  async function getPinyinMode() {
+    const saved = await storage.get(PINYIN_MODE_KEY, 'always');
+    return VALID_PINYIN_MODES.includes(saved) ? saved : 'always';
+  }
+
+  async function setPinyinMode(mode) {
+    const resolved = VALID_PINYIN_MODES.includes(mode) ? mode : 'always';
+    await storage.set(PINYIN_MODE_KEY, resolved);
+    return resolved;
+  }
+
+  return {
+    loadSession,
+    unlockNextBatch,
+    submitCardRating,
+    getButtonPreviews,
+    getPinyinMode,
+    setPinyinMode,
+    reviewStore
+  };
+}

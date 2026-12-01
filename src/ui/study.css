@@ -1,0 +1,276 @@
+/*
+ * Phase 3 Flashcard stage, 3D flip, reduced-motion cross-fade, and card faces.
+ * Rules: All colors, radii, and durations use CSS variables; animate ONLY transform & opacity.
+ */
+
+.study-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.study-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.study-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.study-progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.study-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  transform-origin: left center;
+  transform: scaleX(var(--progress-ratio, 0));
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.pinyin-mode-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--tap-min), 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.pinyin-mode-btn {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.pinyin-mode-btn:active {
+  transform: scale(0.96);
+}
+
+.pinyin-mode-btn[aria-pressed="true"] {
+  background-color: var(--accent-primary-subtle);
+  color: var(--accent-primary);
+}
+
+/* 3D Flashcard stage */
+.flashcard-stage {
+  perspective: 1100px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+}
+
+.flashcard-stage.is-entering {
+  animation: card-spring-enter var(--duration-normal) var(--ease-spring);
+}
+
+.flashcard-stage.is-exiting {
+  animation: card-spring-exit var(--duration-fast) var(--ease-exit) forwards;
+}
+
+@keyframes card-spring-enter {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes card-spring-exit {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.97);
+  }
+}
+
+.flashcard-inner {
+  flex: 1;
+  display: grid;
+  grid-template-areas: "face";
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: face;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 296px;
+}
+
+.card-face-front {
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.flashcard-inner.is-flipped .card-face-front {
+  pointer-events: none;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.flashcard-inner.is-flipped .card-face-back {
+  pointer-events: auto;
+}
+
+/* Reduced-motion fallback: simple opacity cross-fades */
+:root[data-reduced-motion="true"] .flashcard-stage.is-entering {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}
+
+:root[data-reduced-motion="true"] .flashcard-stage.is-exiting {
+  animation: card-fade-out var(--duration-fast) var(--ease-standard) forwards;
+}
+
+:root[data-reduced-motion="true"] .flashcard-inner,
+:root[data-reduced-motion="true"] .flashcard-inner.is-flipped,
+:root[data-reduced-motion="true"] .card-face-back {
+  transform: none;
+}
+
+:root[data-reduced-motion="true"] .card-face {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+:root[data-reduced-motion="true"] .card-face-back,
+:root[data-reduced-motion="true"] .flashcard-inner.is-flipped .card-face-front {
+  opacity: 0;
+}
+
+:root[data-reduced-motion="true"] .flashcard-inner.is-flipped .card-face-back {
+  opacity: 1;
+}
+
+@keyframes card-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Front & Back typography */
+.card-meta-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.hsk-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.front-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: auto;
+}
+
+.front-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: clamp(3.25rem, 15vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.pinyin-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.pinyin-chip {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.ruby-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.ruby-unit {
+  ruby-position: over;
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.ruby-char {
+  font-family: var(--font-hanzi);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ruby-pinyin {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}

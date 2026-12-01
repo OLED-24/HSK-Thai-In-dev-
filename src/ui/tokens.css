@@ -30,6 +30,7 @@
   --accent-primary-subtle: rgba(94, 234, 212, 0.14);
   --border-subtle: #232c3d;
   --border-focus: #5eead4;
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
 
   /* Feedback colors */
   --status-success: #4ade80;
@@ -97,6 +98,7 @@
   --accent-primary-subtle: rgba(15, 118, 110, 0.11);
   --border-subtle: #dde4f0;
   --border-focus: #0f766e;
+  --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.08);
 
   --status-success: #15803d;
   --status-warning: #b45309;
