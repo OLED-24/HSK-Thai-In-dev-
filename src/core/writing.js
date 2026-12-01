@@ -1,0 +1,127 @@
+/**
+ * Phase 6 Stroke-order writing logic & Hanzi Writer 3.7.2 integration helpers.
+ * Extracts unique HSK 1 characters, grades stroke-quiz accuracy into FSRS ratings,
+ * and saves character quiz results to the append-only review log.
+ */
+
+import { Rating, createCard, review } from './scheduler.js';
+import { createReviewStore } from './review-log.js';
+
+export const HANZI_WRITER_VERSION = '3.7.2';
+export const HANZI_WRITER_SCRIPT_URL = `https://cdn.jsdelivr.net/npm/hanzi-writer@${HANZI_WRITER_VERSION}/dist/hanzi-writer.min.js`;
+export const HANZI_WRITER_DATA_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1';
+
+export const WRITING_MODES = Object.freeze([
+  { id: 'animation', label: 'ดูวิธีเขียน' },
+  { id: 'faint-guide', label: 'มีรอยจาง' },
+  { id: 'no-guide', label: 'เขียนเอง' }
+]);
+
+const CJK_REGEX = /[\u4e00-\u9fff]/;
+
+/**
+ * Extracts unique single Chinese characters in order of appearance from HSK words,
+ * attaching example word metadata (pinyin, Thai meaning, radical).
+ */
+export function buildCharacterCatalog(words) {
+  const seen = new Map();
+  for (const word of words) {
+    const chars = [...word.hanzi.simplified];
+    const markSyls = word.pinyinMarks.trim().split(/\s+/);
+    chars.forEach((ch, idx) => {
+      if (!CJK_REGEX.test(ch) || seen.has(ch)) return;
+      seen.set(ch, {
+        char: ch,
+        cardId: `char:${ch}`,
+        pinyin: markSyls[idx] || word.pinyinMarks,
+        sourceWord: word.hanzi.simplified,
+        thaiMeaning: word.thaiMeaning,
+        radical: word.radicals?.[0] || null
+      });
+    });
+  }
+  return [...seen.values()];
+}
+
+/**
+ * Maps total mistakes during a character writing quiz and mode to an FSRS rating.
+ */
+export function gradeWritingQuiz(totalMistakes, mode = 'faint-guide') {
+  const misses = Math.max(0, Number(totalMistakes) || 0);
+  if (misses === 0) {
+    return mode === 'no-guide' ? Rating.Easy : Rating.Good;
+  }
+  if (misses <= 2) {
+    return misses === 1 ? Rating.Good : Rating.Hard;
+  }
+  return Rating.Again;
+}
+
+/**
+ * Saves a completed character writing quiz into the append-only review log.
+ */
+export async function recordCharacterWritingQuiz({
+  storage,
+  char,
+  totalMistakes,
+  mode = 'faint-guide',
+  now = Date.now()
+}) {
+  if (typeof char !== 'string' || !char.trim()) {
+    throw new TypeError('Character must be a non-empty string');
+  }
+  const cardId = `char:${char.trim()}`;
+  const rating = gradeWritingQuiz(totalMistakes, mode);
+  const store = createReviewStore(storage);
+  const cardsMap = await store.getCardsMap();
+  const currentCard = cardsMap[cardId] || createCard(cardId, now);
+  const outcome = review(currentCard, rating, now);
+  await store.recordReview(outcome);
+  return { ...outcome, rating };
+}
+
+let writerScriptPromise = null;
+
+/**
+ * Dynamically loads pinned HanziWriter@3.7.2 once and returns the global constructor.
+ */
+export function loadHanziWriterLibrary(doc = document) {
+  if (typeof globalThis.HanziWriter !== 'undefined') {
+    return Promise.resolve(globalThis.HanziWriter);
+  }
+  if (writerScriptPromise) return writerScriptPromise;
+
+  writerScriptPromise = new Promise((resolve, reject) => {
+    const script = doc.createElement('script');
+    script.src = HANZI_WRITER_SCRIPT_URL;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.addEventListener('load', () => {
+      if (typeof globalThis.HanziWriter !== 'undefined') {
+        resolve(globalThis.HanziWriter);
+      } else {
+        writerScriptPromise = null;
+        reject(new Error('โหลดไลบรารี Hanzi Writer ไม่สำเร็จ'));
+      }
+    });
+    script.addEventListener('error', () => {
+      writerScriptPromise = null;
+      reject(new Error('ไม่สามารถเชื่อมต่อเพื่อโหลด Hanzi Writer ได้'));
+    });
+    doc.head.appendChild(script);
+  });
+
+  return writerScriptPromise;
+}
+
+/**
+ * Fetches stroke JSON for a single character from pinned hanzi-writer-data@2.0.1.
+ */
+export async function fetchCharacterStrokeData(char, fetcher = globalThis.fetch) {
+  const url = `${HANZI_WRITER_DATA_URL}/${encodeURIComponent(char)}.json`;
+  const res = await fetcher(url);
+  if (!res.ok) {
+    throw new Error(`ไม่มีข้อมูลลำดับขีดสำหรับตัวอักษร "${char}"`);
+  }
+  return res.json();
+}
