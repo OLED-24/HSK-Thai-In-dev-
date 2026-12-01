@@ -3,6 +3,13 @@
  * Normalizes hashes like "#/study", "#study", or "" into canonical "/study" paths.
  */
 
+export function parseHashQuery(rawHash) {
+  if (typeof rawHash !== 'string') return new URLSearchParams();
+  const qIndex = rawHash.indexOf('?');
+  if (qIndex === -1) return new URLSearchParams();
+  return new URLSearchParams(rawHash.slice(qIndex + 1));
+}
+
 export function normalizeHash(rawHash, defaultPath = '/home') {
   if (typeof rawHash !== 'string' || !rawHash.trim() || rawHash === '#' || rawHash === '#/') {
     return defaultPath;
@@ -49,19 +56,23 @@ export function createRouter(options) {
   }
 
   let currentPath = null;
+  let currentRouteKey = null;
   let currentCleanup = null;
 
   function resolve(rawHash) {
     const requested = normalizeHash(rawHash, defaultPath);
+    const query = parseHashQuery(rawHash);
     if (Object.prototype.hasOwnProperty.call(routes, requested)) {
-      return { path: requested, route: routes[requested], redirected: false };
+      return { path: requested, query, route: routes[requested], redirected: false };
     }
-    return { path: defaultPath, route: routes[defaultPath], redirected: true };
+    return { path: defaultPath, query: new URLSearchParams(), route: routes[defaultPath], redirected: true };
   }
 
   function renderCurrent() {
     const rawHash = win ? win.location.hash : `#${defaultPath}`;
-    const { path, route, redirected } = resolve(rawHash);
+    const { path, query, route, redirected } = resolve(rawHash);
+    const queryStr = query.toString();
+    const routeKey = queryStr ? `${path}?${queryStr}` : path;
 
     if (redirected && win) {
       const targetHash = `#${path}`;
@@ -70,7 +81,7 @@ export function createRouter(options) {
       }
     }
 
-    if (path === currentPath) return;
+    if (routeKey === currentRouteKey) return;
 
     if (typeof currentCleanup === 'function') {
       currentCleanup();
@@ -78,8 +89,9 @@ export function createRouter(options) {
     }
 
     currentPath = path;
+    currentRouteKey = routeKey;
     outlet.replaceChildren();
-    const result = route.render({ path });
+    const result = route.render({ path, query });
 
     if (result && typeof result === 'object' && 'element' in result) {
       outlet.appendChild(result.element);

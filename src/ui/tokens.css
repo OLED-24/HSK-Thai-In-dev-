@@ -36,6 +36,11 @@
   --status-success: #4ade80;
   --status-warning: #fbbf24;
   --status-danger: #f87171;
+  --feedback-correct-bg: #112a22;
+  --feedback-correct-border: #34d399;
+  --feedback-wrong-bg: #2d1f14;
+  --feedback-wrong-border: #fb923c;
+  --feedback-wrong-text: #fdba74;
 
   /* Tone colors (always paired with tone marks in UI, never color alone):
    * Tone 1: red, Tone 2: amber, Tone 3: green, Tone 4: blue, Neutral: gray
@@ -103,6 +108,11 @@
   --status-success: #15803d;
   --status-warning: #b45309;
   --status-danger: #b91c1c;
+  --feedback-correct-bg: #ecfdf5;
+  --feedback-correct-border: #10b981;
+  --feedback-wrong-bg: #fff7ed;
+  --feedback-wrong-border: #f97316;
+  --feedback-wrong-text: #c2410c;
 
   /* Accessible tone colors on light surfaces */
   --tone-1: #dc2626;

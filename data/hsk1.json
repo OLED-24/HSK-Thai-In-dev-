@@ -1132,10 +1132,10 @@
     "hanzi": {
       "simplified": "和"
     },
-    "pinyinNumbers": "He2",
-    "pinyinMarks": "Hé",
+    "pinyinNumbers": "he2",
+    "pinyinMarks": "hé",
     "thaiMeaning": "และ, กับ",
-    "englishMeaning": "surname He",
+    "englishMeaning": "(joining two nouns) and; together with; with (Taiwan pr. [hàn]); (math.) sum",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "conjunction",
@@ -1682,10 +1682,10 @@
     "hanzi": {
       "simplified": "冷"
     },
-    "pinyinNumbers": "Leng3",
-    "pinyinMarks": "Lěng",
+    "pinyinNumbers": "leng3",
+    "pinyinMarks": "lěng",
     "thaiMeaning": "หนาว, เย็น",
-    "englishMeaning": "surname Leng",
+    "englishMeaning": "cold",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -2170,10 +2170,10 @@
     "hanzi": {
       "simplified": "能"
     },
-    "pinyinNumbers": "Neng2",
-    "pinyinMarks": "Néng",
+    "pinyinNumbers": "neng2",
+    "pinyinMarks": "néng",
     "thaiMeaning": "สามารถ, ได้",
-    "englishMeaning": "surname Neng",
+    "englishMeaning": "can; to be able to",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2230,10 +2230,10 @@
     "hanzi": {
       "simplified": "年"
     },
-    "pinyinNumbers": "Nian2",
-    "pinyinMarks": "Nián",
+    "pinyinNumbers": "nian2",
+    "pinyinMarks": "nián",
     "thaiMeaning": "ปี",
-    "englishMeaning": "surname Nian",
+    "englishMeaning": "year",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2443,10 +2443,10 @@
       "simplified": "钱",
       "traditional": "錢"
     },
-    "pinyinNumbers": "Qian2",
-    "pinyinMarks": "Qián",
+    "pinyinNumbers": "qian2",
+    "pinyinMarks": "qián",
     "thaiMeaning": "เงิน",
-    "englishMeaning": "surname Qian",
+    "englishMeaning": "coin; money",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2626,10 +2626,10 @@
     "hanzi": {
       "simplified": "日"
     },
-    "pinyinNumbers": "Ri4",
-    "pinyinMarks": "Rì",
+    "pinyinNumbers": "ri4",
+    "pinyinMarks": "rì",
     "thaiMeaning": "วันที่, วัน",
-    "englishMeaning": "abbr. for 本, Japan",
+    "englishMeaning": "sun; day",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2656,10 +2656,10 @@
     "hanzi": {
       "simplified": "三"
     },
-    "pinyinNumbers": "San1",
-    "pinyinMarks": "Sān",
+    "pinyinNumbers": "san1",
+    "pinyinMarks": "sān",
     "thaiMeaning": "สาม (3)",
-    "englishMeaning": "surname San",
+    "englishMeaning": "three; 3",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -2929,10 +2929,10 @@
       "simplified": "书",
       "traditional": "書"
     },
-    "pinyinNumbers": "Shu1",
-    "pinyinMarks": "Shū",
+    "pinyinNumbers": "shu1",
+    "pinyinMarks": "shū",
     "thaiMeaning": "หนังสือ",
-    "englishMeaning": "abbr. for 书经",
+    "englishMeaning": "book; letter",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2990,10 +2990,10 @@
     "hanzi": {
       "simplified": "水"
     },
-    "pinyinNumbers": "Shui3",
-    "pinyinMarks": "Shuǐ",
+    "pinyinNumbers": "shui3",
+    "pinyinMarks": "shuǐ",
     "thaiMeaning": "น้ำ",
-    "englishMeaning": "surname Shui",
+    "englishMeaning": "water; river",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -4511,10 +4511,10 @@
     "hanzi": {
       "simplified": "坐"
     },
-    "pinyinNumbers": "Zuo4",
-    "pinyinMarks": "Zuò",
+    "pinyinNumbers": "zuo4",
+    "pinyinMarks": "zuò",
     "thaiMeaning": "นั่ง, โดยสาร",
-    "englishMeaning": "surname Zuo",
+    "englishMeaning": "to sit; to take a seat",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",

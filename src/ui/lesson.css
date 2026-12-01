@@ -1,0 +1,265 @@
+/*
+ * Phase 5 Lesson Player styles.
+ * Rules: All colors, radii, and durations use CSS variables; animate ONLY transform & opacity.
+ */
+
+.lesson-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lesson-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.lesson-exit-btn:active {
+  transform: scale(0.95);
+}
+
+.lesson-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.lesson-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  transform-origin: left center;
+  transform: scaleX(var(--lesson-progress, 0));
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.lesson-step-card {
+  flex: 1;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: screen-enter var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .lesson-step-card {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}
+
+.lesson-prompt {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lesson-hanzi-hero {
+  font-family: var(--font-hanzi);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  padding-block: var(--space-2);
+}
+
+.choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lesson-choice-btn {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.lesson-choice-btn:active {
+  transform: scale(0.98);
+}
+
+.lesson-choice-btn[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-subtle);
+}
+
+.pinyin-input {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Sentence ordering */
+.sentence-slot-box {
+  min-height: 64px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.word-tile-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-hanzi);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.word-tile-btn:active {
+  transform: scale(0.94);
+}
+
+.word-tile-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Match pairs */
+.match-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.match-item-btn {
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.match-item-btn[data-state="selected"] {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-subtle);
+}
+
+.match-item-btn[data-state="matched"] {
+  border-color: var(--feedback-correct-border);
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Bottom feedback bar (soft green vs soft orange) */
+.lesson-feedback-bar {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  animation: feedback-slide-up var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .lesson-feedback-bar {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}
+
+.lesson-feedback-bar.is-correct {
+  background-color: var(--feedback-correct-bg);
+  border-color: var(--feedback-correct-border);
+}
+
+.lesson-feedback-bar.is-wrong {
+  background-color: var(--feedback-wrong-bg);
+  border-color: var(--feedback-wrong-border);
+}
+
+.feedback-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lesson-feedback-bar.is-correct .feedback-heading {
+  color: var(--status-success);
+}
+
+.lesson-feedback-bar.is-wrong .feedback-heading {
+  color: var(--feedback-wrong-text);
+}
+
+.feedback-reason {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
