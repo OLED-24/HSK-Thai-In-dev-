@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Mobile-first Chinese (HSK 1-6) web app for Thai-speaking Gen Z learners",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "validate": "node src/core/validate-cli.js data/hsk1.json"
   }
 }
