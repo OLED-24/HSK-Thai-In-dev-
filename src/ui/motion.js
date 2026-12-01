@@ -104,3 +104,28 @@ export function initMotion(options = {}) {
     }
   };
 }
+
+/**
+ * Counts up a numeric text display from `fromValue` to `toValue` with zero layout reflow.
+ * Jumps immediately when prefers-reduced-motion is active.
+ */
+export function animateXpCountUp(element, fromValue, toValue, durationMs = 450) {
+  if (!element) return;
+  if (prefersReducedMotion() || fromValue === toValue || typeof requestAnimationFrame === 'undefined') {
+    element.textContent = `${toValue} XP`;
+    return;
+  }
+  const start = performance.now();
+  const delta = toValue - fromValue;
+
+  function step(now) {
+    const progress = Math.min(1, (now - start) / durationMs);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(fromValue + delta * eased);
+    element.textContent = `${current} XP`;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}

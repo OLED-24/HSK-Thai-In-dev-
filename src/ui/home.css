@@ -1,0 +1,247 @@
+/*
+ * Phase 7 Home map, XP HUD, daily goal ring, streak flame, onboarding,
+ * placement test, and <2s skippable level-complete celebration styles.
+ * Rules: All colors, radii, and durations use CSS variables; animate ONLY transform & opacity.
+ */
+
+.home-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stats-hud {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.goal-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.goal-ring-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.goal-ring-bg {
+  fill: none;
+  stroke: var(--bg-interactive);
+  stroke-width: 5;
+}
+
+.goal-ring-fill {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.hud-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-value {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.streak-cluster {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.streak-flame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  transform-origin: center bottom;
+  transition:
+    transform var(--duration-normal) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.streak-flame[data-tier="0"] {
+  opacity: 0.45;
+  transform: scale(0.92);
+}
+
+.streak-flame[data-tier="1"] {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+.streak-flame[data-tier="2"] {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.streak-flame[data-tier="3"] {
+  opacity: 1;
+  transform: scale(1.22);
+  animation: flame-pulse var(--duration-slow) var(--ease-standard) infinite alternate;
+}
+
+:root[data-reduced-motion="true"] .streak-flame[data-tier="3"] {
+  animation: none;
+  transform: none;
+}
+
+@keyframes flame-pulse {
+  from {
+    transform: scale(1.14);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+.freeze-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--tone-4-bg);
+  color: var(--tone-4);
+}
+
+/* Dominant Continue CTA */
+.continue-hero-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.continue-hero-btn:active {
+  transform: scale(0.98);
+}
+
+.continue-hero-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Vertical Zone Map */
+.zone-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.zone-heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.map-spine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.map-node-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.map-node-link:active {
+  transform: scale(0.98);
+}
+
+.map-node-link.is-boss {
+  border-color: var(--tone-2);
+  background-color: var(--tone-2-bg);
+}
+
+.map-node-link.is-completed {
+  border-color: var(--tone-3);
+}
+
+.map-node-link.is-locked {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.node-title-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.node-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.node-sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Celebration banner (<2s, skippable) */
+.celebration-banner {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--feedback-correct-border);
+  background-color: var(--feedback-correct-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  animation: feedback-slide-up var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .celebration-banner {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
+}

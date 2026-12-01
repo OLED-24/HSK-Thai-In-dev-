@@ -6,6 +6,7 @@
 
 import { Rating, createCard, review } from './scheduler.js';
 import { createReviewStore } from './review-log.js';
+import { createProgressionService } from './progression.js';
 
 export const HANZI_WRITER_VERSION = '3.7.2';
 export const HANZI_WRITER_SCRIPT_URL = `https://cdn.jsdelivr.net/npm/hanzi-writer@${HANZI_WRITER_VERSION}/dist/hanzi-writer.min.js`;
@@ -77,6 +78,10 @@ export async function recordCharacterWritingQuiz({
   const currentCard = cardsMap[cardId] || createCard(cardId, now);
   const outcome = review(currentCard, rating, now);
   await store.recordReview(outcome);
+  if (rating >= Rating.Hard) {
+    const progression = createProgressionService({ storage, clock: () => now });
+    await progression.awardXp(5);
+  }
   return { ...outcome, rating };
 }
 

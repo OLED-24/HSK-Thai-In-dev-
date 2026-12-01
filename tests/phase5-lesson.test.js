@@ -83,7 +83,7 @@ test('lesson-engine: grades all 5 exercise types purely and accurately', () => {
 test('lesson-engine: wrong answers are re-queued once at the end and every answer feeds review log', async () => {
   const raw = await readFile(resolve(process.cwd(), 'data/lessons-hsk1-unit1.json'), 'utf8');
   const lessons = JSON.parse(raw);
-  assert.equal(lessons.length, 3);
+  assert.ok(lessons.length >= 3);
   for (const lesson of lessons) {
     const check = validateLesson(lesson);
     assert.equal(check.valid, true, check.errors.join('; '));

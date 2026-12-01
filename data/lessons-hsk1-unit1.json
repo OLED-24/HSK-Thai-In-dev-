@@ -2,7 +2,9 @@
   {
     "id": "hsk1-u1-l1",
     "unit": 1,
+    "zoneTitleThai": "โซน 1 · ทักทายและคนรอบตัว",
     "order": 1,
+    "isBoss": false,
     "titleThai": "ทักทายและแนะนำตัว",
     "subtitleThai": "คำพื้นฐานที่ใช้คุยกันตั้งแต่นาทีแรก",
     "xpReward": 20,
@@ -67,7 +69,9 @@
   {
     "id": "hsk1-u1-l2",
     "unit": 1,
+    "zoneTitleThai": "โซน 1 · ทักทายและคนรอบตัว",
     "order": 2,
+    "isBoss": false,
     "titleThai": "ผู้คนและโรงเรียน",
     "subtitleThai": "บอกสถานะและแนะนำคนรอบตัว",
     "xpReward": 20,
@@ -130,7 +134,9 @@
   {
     "id": "hsk1-u1-l3",
     "unit": 1,
+    "zoneTitleThai": "โซน 1 · ทักทายและคนรอบตัว",
     "order": 3,
+    "isBoss": false,
     "titleThai": "อาหารและเครื่องดื่ม",
     "subtitleThai": "สั่งของกินของดื่มในชีวิตประจำวัน",
     "xpReward": 20,
@@ -189,6 +195,182 @@
           { "id": "p4", "hanzi": "菜 (cài)", "thai": "กับข้าว, ผัก" }
         ],
         "reasonThai": "水 = น้ำ, 茶 = ชา, 米饭 = ข้าวสวย, 菜 = กับข้าวหรือผัก"
+      }
+    ]
+  },
+  {
+    "id": "hsk1-u1-boss",
+    "unit": 1,
+    "zoneTitleThai": "โซน 1 · ทักทายและคนรอบตัว",
+    "order": 4,
+    "isBoss": true,
+    "titleThai": "บอสโซน 1: รวมมิตรบทสนทนาแรก",
+    "subtitleThai": "ผ่านด่านนี้เพื่อปลดล็อกโซนที่ 2",
+    "xpReward": 35,
+    "exercises": [
+      {
+        "id": "u1boss-e1",
+        "type": "listening_choice",
+        "wordIds": ["hsk1-086", "hsk1-031"],
+        "promptThai": "ฟังเสียงประโยคแล้วเลือกความหมายที่ตรงที่สุด",
+        "audioText": "认识你很高兴",
+        "choices": ["ยินดีที่ได้รู้จักคุณ", "ขอบคุณมากนะ", "เธอชอบดื่มชาไหม", "คุณครูมาแล้ว"],
+        "answer": "ยินดีที่ได้รู้จักคุณ",
+        "reasonThai": "Rèn shi nǐ hěn gāo xìng แปลว่า ยินดีที่ได้รู้จักคุณ"
+      },
+      {
+        "id": "u1boss-e2",
+        "type": "type_pinyin",
+        "wordIds": ["hsk1-054"],
+        "promptThai": "พิมพ์พินอินของคำว่า \"老师\" (คุณครู)",
+        "promptHanzi": "老师",
+        "hintThai": "ตัวอย่างรูปแบบ: lǎo shī หรือ lao3 shi1",
+        "answerPinyin": "lao3 shi1",
+        "acceptedPinyin": ["lao3 shi1", "lǎo shī"],
+        "answerDisplay": "lǎo shī (lao3 shi1)",
+        "reasonThai": "老 (lǎo เสียง 3) + 师 (shī เสียง 1) แปลว่า คุณครู"
+      },
+      {
+        "id": "u1boss-e3",
+        "type": "sentence_order",
+        "wordIds": ["hsk1-105", "hsk1-096", "hsk1-112", "hsk1-076"],
+        "promptThai": "เรียงประโยค \"เขาเป็นเพื่อนของฉัน\"",
+        "tileBank": ["朋友", "是", "我的", "他"],
+        "answerTokens": ["他", "是", "我的", "朋友"],
+        "reasonThai": "ประธาน (他) + เป็น (是) + ของฉัน (我的) + เพื่อน (朋友)"
+      },
+      {
+        "id": "u1boss-e4",
+        "type": "match_pairs",
+        "wordIds": ["hsk1-138", "hsk1-054", "hsk1-078", "hsk1-115"],
+        "promptThai": "จับคู่คำศัพท์เด่นประจำโซน 1",
+        "pairs": [
+          { "id": "b1", "hanzi": "再见", "thai": "ลาก่อน" },
+          { "id": "b2", "hanzi": "老师", "thai": "คุณครู" },
+          { "id": "b3", "hanzi": "苹果", "thai": "แอปเปิล" },
+          { "id": "b4", "hanzi": "喜欢", "thai": "ชอบ" }
+        ],
+        "reasonThai": "ทบทวนครบทั้งการทักทาย คนรอบตัว และของกินในโซน 1!"
+      }
+    ]
+  },
+  {
+    "id": "hsk1-u2-l1",
+    "unit": 2,
+    "zoneTitleThai": "โซน 2 · เวลาและการเดินทาง",
+    "order": 5,
+    "isBoss": false,
+    "titleThai": "วัน เวลา และนัดหมาย",
+    "subtitleThai": "ถามกี่โมง วันอะไร ได้ทันที",
+    "xpReward": 20,
+    "exercises": [
+      {
+        "id": "u2l1-e1",
+        "type": "multiple_choice",
+        "wordIds": ["hsk1-120", "hsk1-016"],
+        "promptThai": "\"现在三点\" (xiàn zài sān diǎn) แปลว่าอะไร?",
+        "promptHanzi": "现在三点",
+        "choices": ["ตอนนี้สามโมง", "พรุ่งนี้วันพุธ", "เมื่อวานห้าโมง", "รอสามนาที"],
+        "answer": "ตอนนี้สามโมง",
+        "reasonThai": "现在 = ตอนนี้, 三 = สาม, 点 = โมง"
+      },
+      {
+        "id": "u2l1-e2",
+        "type": "type_pinyin",
+        "wordIds": ["hsk1-047"],
+        "promptThai": "พิมพ์พินอินของคำว่า \"今天\" (วันนี้)",
+        "promptHanzi": "今天",
+        "hintThai": "ตัวอย่างรูปแบบ: jīn tiān หรือ jin1 tian1",
+        "answerPinyin": "jin1 tian1",
+        "acceptedPinyin": ["jin1 tian1", "jīn tiān"],
+        "answerDisplay": "jīn tiān (jin1 tian1)",
+        "reasonThai": "今天 อ่านเสียง 1 สูงคงที่ทั้งสองพยางค์ (jīn tiān)"
+      },
+      {
+        "id": "u2l1-e3",
+        "type": "sentence_order",
+        "wordIds": ["hsk1-068", "hsk1-127", "hsk1-114"],
+        "promptThai": "เรียงประโยค \"พรุ่งนี้วันศุกร์\"",
+        "tileBank": ["五", "明天", "星期"],
+        "answerTokens": ["明天", "星期", "五"],
+        "reasonThai": "明天 (พรุ่งนี้) + 星期五 (วันศุกร์ — ชาวจีนนับวันจันทร์เป็นเลข 1)"
+      }
+    ]
+  },
+  {
+    "id": "hsk1-u2-l2",
+    "unit": 2,
+    "zoneTitleThai": "โซน 2 · เวลาและการเดินทาง",
+    "order": 6,
+    "isBoss": false,
+    "titleThai": "สถานที่และการเดินทาง",
+    "subtitleThai": "บอกจุดหมายและพาหนะที่ใช้เดินทาง",
+    "xpReward": 20,
+    "exercises": [
+      {
+        "id": "u2l2-e1",
+        "type": "listening_choice",
+        "wordIds": ["hsk1-029", "hsk1-005"],
+        "promptThai": "ฟังเสียงแล้วเลือกความหมายที่ถูกต้อง",
+        "audioText": "坐飞机去北京",
+        "choices": ["นั่งเครื่องบินไปปักกิ่ง", "นั่งแท็กซี่ไปโรงเรียน", "ไปซื้อของที่ร้านค้า", "ทำงานที่โรงพยาบาล"],
+        "answer": "นั่งเครื่องบินไปปักกิ่ง",
+        "reasonThai": "坐飞机 (นั่งเครื่องบิน) + 去北京 (ไปปักกิ่ง)"
+      },
+      {
+        "id": "u2l2-e2",
+        "type": "match_pairs",
+        "wordIds": ["hsk1-130", "hsk1-089", "hsk1-134", "hsk1-012"],
+        "promptThai": "จับคู่สถานที่และพาหนะให้ถูกต้อง",
+        "pairs": [
+          { "id": "s1", "hanzi": "学校 (xué xiào)", "thai": "โรงเรียน" },
+          { "id": "s2", "hanzi": "商店 (shāng diàn)", "thai": "ร้านค้า" },
+          { "id": "s3", "hanzi": "医院 (yī yuàn)", "thai": "โรงพยาบาล" },
+          { "id": "s4", "hanzi": "出租车 (chū zū chē)", "thai": "รถแท็กซี่" }
+        ],
+        "reasonThai": "คำสถานที่และพาหนะหลักที่ใช้เดินทางจริงในชีวิตประจำวัน"
+      }
+    ]
+  },
+  {
+    "id": "hsk1-u2-boss",
+    "unit": 2,
+    "zoneTitleThai": "โซน 2 · เวลาและการเดินทาง",
+    "order": 7,
+    "isBoss": true,
+    "titleThai": "บอสโซน 2: นัดเวลาและออกเดินทาง",
+    "subtitleThai": "พิชิตด่านบอสประจำโซนที่ 2",
+    "xpReward": 40,
+    "exercises": [
+      {
+        "id": "u2boss-e1",
+        "type": "sentence_order",
+        "wordIds": ["hsk1-068", "hsk1-112", "hsk1-083", "hsk1-130"],
+        "promptThai": "เรียงประโยค \"พรุ่งนี้ฉันไปโรงเรียน\"",
+        "tileBank": ["学校", "去", "我", "明天"],
+        "answerTokens": ["明天", "我", "去", "学校"],
+        "reasonThai": "บอกเวลา (明天) + ประธาน (我) + ไป (去) + สถานที่ (学校)"
+      },
+      {
+        "id": "u2boss-e2",
+        "type": "type_pinyin",
+        "wordIds": ["hsk1-083"],
+        "promptThai": "พิมพ์พินอินของคำว่า \"去\" (ไป)",
+        "promptHanzi": "去",
+        "hintThai": "ตัวอย่างรูปแบบ: qù หรือ qu4",
+        "answerPinyin": "qu4",
+        "acceptedPinyin": ["qu4", "qù"],
+        "answerDisplay": "qù (qu4)",
+        "reasonThai": "去 อ่านว่า qù (เสียง 4) แปลว่า ไป"
+      },
+      {
+        "id": "u2boss-e3",
+        "type": "multiple_choice",
+        "wordIds": ["hsk1-012"],
+        "promptThai": "ถ้าอยากเรียก \"รถแท็กซี่\" ต้องพูดคำไหน?",
+        "choices": ["出租车 (chū zū chē)", "飞机 (fēi jī)", "火车站 (huǒ chē zhàn)", "饭馆 (fàn guǎn)"],
+        "answer": "出租车 (chū zū chē)",
+        "reasonThai": "出租车 แปลว่า รถแท็กซี่"
       }
     ]
   }

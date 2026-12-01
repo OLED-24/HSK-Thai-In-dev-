@@ -1,0 +1,271 @@
+/**
+ * Phase 7 Home Screen (#/home).
+ * Displays onboarding for first-time learners (<60s into Lesson 1),
+ * or the daily goal ring, XP count-up, streak flame + freeze shield,
+ * one dominant Continue button, and the vertical HSK 1 zone map with boss quizzes.
+ */
+
+import { storage } from '../core/storage.js';
+import { fetchHsk1Words } from '../core/deck.js';
+import { fetchLessons } from './lesson-screen.js';
+import {
+  buildMapProgress,
+  createProgressionService
+} from '../core/progression.js';
+import { animateXpCountUp } from '../ui/motion.js';
+import { createOnboardingFlow } from '../ui/components/onboarding-view.js';
+
+function getFlameTier(streakDays) {
+  if (streakDays >= 7) return 3;
+  if (streakDays >= 3) return 2;
+  if (streakDays >= 1) return 1;
+  return 0;
+}
+
+function createGoalRingSvg(todayXp, dailyGoalXp) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 48 48');
+  svg.setAttribute('class', 'goal-ring-svg');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const r = 19;
+  const circumference = 2 * Math.PI * r;
+  const ratio = Math.min(1, Math.max(0, todayXp / Math.max(dailyGoalXp, 1)));
+  const dashOffset = circumference * (1 - ratio);
+
+  const bg = document.createElementNS(ns, 'circle');
+  bg.setAttribute('cx', '24');
+  bg.setAttribute('cy', '24');
+  bg.setAttribute('r', String(r));
+  bg.setAttribute('class', 'goal-ring-bg');
+
+  const fg = document.createElementNS(ns, 'circle');
+  fg.setAttribute('cx', '24');
+  fg.setAttribute('cy', '24');
+  fg.setAttribute('r', String(r));
+  fg.setAttribute('class', 'goal-ring-fill');
+  fg.setAttribute('stroke-dasharray', String(circumference));
+  fg.setAttribute('stroke-dashoffset', String(dashOffset));
+
+  svg.append(bg, fg);
+  return svg;
+}
+
+export function createHomeScreen(options = {}) {
+  const progression = options.progression || createProgressionService({ storage });
+  const loadLessons = options.loadLessons || (() => fetchLessons());
+  const loadWords = options.loadWords || (() => fetchHsk1Words());
+
+  const root = document.createElement('section');
+  root.className = 'home-screen';
+  root.dataset.screen = '/home';
+
+  let destroyed = false;
+
+  function renderMapDashboard(state, lessons) {
+    root.replaceChildren();
+    const { nodes, continueNode } = buildMapProgress(lessons, state.completedLessonIds);
+
+    // 1. Stats HUD: Daily goal ring + Total XP + Streak flame + Freeze shield
+    const hud = document.createElement('div');
+    hud.className = 'stats-hud';
+    hud.dataset.testid = 'stats-hud';
+
+    const ringWrap = document.createElement('div');
+    ringWrap.className = 'goal-ring-wrap';
+    ringWrap.appendChild(createGoalRingSvg(state.todayXp, state.dailyGoalXp));
+
+    const xpCol = document.createElement('div');
+    xpCol.className = 'hud-metric';
+    const xpVal = document.createElement('span');
+    xpVal.className = 'hud-value';
+    xpVal.dataset.testid = 'home-total-xp';
+    animateXpCountUp(xpVal, 0, state.totalXp, 380);
+    const xpSub = document.createElement('span');
+    xpSub.className = 'hud-label';
+    xpSub.textContent = `วันนี้ ${state.todayXp}/${state.dailyGoalXp} XP`;
+    xpCol.append(xpVal, xpSub);
+    ringWrap.appendChild(xpCol);
+
+    const streakCluster = document.createElement('div');
+    streakCluster.className = 'streak-cluster';
+
+    const flame = document.createElement('span');
+    flame.className = 'streak-flame';
+    flame.dataset.tier = String(getFlameTier(state.streakDays));
+    flame.setAttribute('aria-hidden', 'true');
+    flame.textContent = '🔥';
+
+    const streakCol = document.createElement('div');
+    streakCol.className = 'hud-metric';
+    const streakVal = document.createElement('span');
+    streakVal.className = 'hud-value';
+    streakVal.dataset.testid = 'home-streak-days';
+    streakVal.textContent = `${state.streakDays} วัน`;
+    const freezeBadge = document.createElement('span');
+    freezeBadge.className = 'freeze-pill';
+    freezeBadge.title = 'เกราะกันสตรีคหลุดเมื่อพลาด 1 วัน';
+    freezeBadge.textContent = `เกราะ ${state.streakFreezes}`;
+    streakCol.append(streakVal, freezeBadge);
+
+    streakCluster.append(flame, streakCol);
+    hud.append(ringWrap, streakCluster);
+    root.appendChild(hud);
+
+    // 2. One Dominant Continue Button
+    if (continueNode) {
+      const continueLink = document.createElement('a');
+      continueLink.className = 'continue-hero-btn';
+      continueLink.dataset.testid = 'home-continue-btn';
+      continueLink.href = `#/lesson?id=${encodeURIComponent(continueNode.lesson.id)}`;
+
+      const left = document.createElement('div');
+      left.className = 'node-title-col';
+      const sub = document.createElement('span');
+      sub.className = 'continue-hero-sub';
+      sub.textContent = 'เรียนต่อจากจุดเดิม';
+      const main = document.createElement('span');
+      main.textContent = continueNode.lesson.titleThai;
+      left.append(sub, main);
+
+      const arrow = document.createElement('span');
+      arrow.textContent = 'เริ่มเลย →';
+
+      continueLink.append(left, arrow);
+      root.appendChild(continueLink);
+    }
+
+    // 3. Vertical Level Map grouped by Zone
+    const zonesMap = new Map();
+    for (const node of nodes) {
+      const zKey = node.lesson.unit;
+      if (!zonesMap.has(zKey)) {
+        zonesMap.set(zKey, {
+          title: node.lesson.zoneTitleThai || `โซน ${zKey}`,
+          items: []
+        });
+      }
+      zonesMap.get(zKey).items.push(node);
+    }
+
+    for (const [, zone] of zonesMap.entries()) {
+      const zoneCard = document.createElement('section');
+      zoneCard.className = 'zone-card';
+
+      const heading = document.createElement('h2');
+      heading.className = 'zone-heading';
+      heading.textContent = zone.title;
+
+      const spine = document.createElement('div');
+      spine.className = 'map-spine';
+
+      for (const item of zone.items) {
+        const link = document.createElement('a');
+        const classes = ['map-node-link'];
+        if (item.lesson.isBoss) classes.push('is-boss');
+        if (item.completed) classes.push('is-completed');
+        if (!item.unlocked) classes.push('is-locked');
+        link.className = classes.join(' ');
+        link.dataset.lessonNode = item.lesson.id;
+
+        if (item.unlocked) {
+          link.href = `#/lesson?id=${encodeURIComponent(item.lesson.id)}`;
+        } else {
+          link.setAttribute('aria-disabled', 'true');
+        }
+
+        const col = document.createElement('div');
+        col.className = 'node-title-col';
+        const t = document.createElement('span');
+        t.className = 'node-title';
+        t.textContent = `${item.lesson.isBoss ? '👑 ' : ''}${item.lesson.titleThai}`;
+        const s = document.createElement('span');
+        s.className = 'node-sub';
+        s.textContent = item.lesson.subtitleThai || `+${item.lesson.xpReward} XP`;
+        col.append(t, s);
+
+        const status = document.createElement('span');
+        status.className = 'hsk-pill';
+        status.textContent = item.completed
+          ? '✓ ผ่านแล้ว'
+          : item.unlocked
+            ? `+${item.lesson.xpReward} XP`
+            : 'ล็อกอยู่';
+
+        link.append(col, status);
+        spine.appendChild(link);
+      }
+
+      zoneCard.append(heading, spine);
+      root.appendChild(zoneCard);
+    }
+
+    // 4. Secondary trainer links (Writing & Placement retake)
+    const toolsNav = document.createElement('nav');
+    toolsNav.className = 'subroute-nav';
+    toolsNav.setAttribute('aria-label', 'โหมดฝึกเสริม');
+
+    const writeLink = document.createElement('a');
+    writeLink.className = 'subroute-link';
+    writeLink.href = '#/writing';
+    writeLink.textContent = '✍️ คัดลำดับขีดตัวจีน →';
+
+    const studyLink = document.createElement('a');
+    studyLink.className = 'subroute-link';
+    studyLink.href = '#/study';
+    studyLink.textContent = '🗂 ทบทวนแฟลชการ์ด →';
+
+    toolsNav.append(writeLink, studyLink);
+    root.appendChild(toolsNav);
+  }
+
+  async function init() {
+    const loading = document.createElement('div');
+    loading.className = 'shell-card';
+    loading.textContent = 'กำลังโหลดแผนที่การเรียน...';
+    root.replaceChildren(loading);
+
+    try {
+      const [state, lessons] = await Promise.all([
+        progression.getState(),
+        loadLessons()
+      ]);
+      if (destroyed) return;
+
+      if (!state.onboarding.completed) {
+        const flow = createOnboardingFlow({
+          loadWords,
+          onFinish: async ({ goal, level, dailyMinutes, unlockedLessonIds, targetLessonId }) => {
+            await progression.completeOnboarding({
+              goal,
+              level,
+              dailyMinutes,
+              unlockedLessonIds
+            });
+            window.location.hash = `#/lesson?id=${encodeURIComponent(targetLessonId)}`;
+          }
+        });
+        root.replaceChildren(flow);
+        return;
+      }
+
+      renderMapDashboard(state, lessons);
+    } catch (err) {
+      if (destroyed) return;
+      const errCard = document.createElement('div');
+      errCard.className = 'shell-card';
+      errCard.textContent = `โหลดหน้าแรกไม่สำเร็จ: ${err.message}`;
+      root.replaceChildren(errCard);
+    }
+  }
+
+  init();
+
+  return {
+    element: root,
+    cleanup() {
+      destroyed = true;
+    }
+  };
+}

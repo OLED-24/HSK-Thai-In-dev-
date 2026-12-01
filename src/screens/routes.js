@@ -4,6 +4,7 @@
  */
 
 import { createEmptyScreen } from './empty-screen.js';
+import { createHomeScreen } from './home-screen.js';
 import { createStudyScreen } from './study-screen.js';
 import { createTonesScreen } from './tones-screen.js';
 import { createLessonScreen } from './lesson-screen.js';
@@ -116,15 +117,17 @@ export function buildRouteTable() {
       title: spec.title,
       navGroup: spec.navGroup,
       render:
-        spec.path === '/study'
-          ? () => createStudyScreen()
-          : spec.path === '/tones'
-            ? () => createTonesScreen()
-            : spec.path === '/lesson'
-              ? ({ query }) => createLessonScreen({ lessonId: query?.get('id') || null })
-              : spec.path === '/writing'
-                ? ({ query }) => createWritingScreen({ initialChar: query?.get('char') || null })
-                : () => createEmptyScreen(spec)
+        spec.path === '/home'
+          ? () => createHomeScreen()
+          : spec.path === '/study'
+            ? () => createStudyScreen()
+            : spec.path === '/tones'
+              ? () => createTonesScreen()
+              : spec.path === '/lesson'
+                ? ({ query }) => createLessonScreen({ lessonId: query?.get('id') || null })
+                : spec.path === '/writing'
+                  ? ({ query }) => createWritingScreen({ initialChar: query?.get('char') || null })
+                  : () => createEmptyScreen(spec)
     };
   }
   return table;

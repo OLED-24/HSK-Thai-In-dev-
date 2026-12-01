@@ -12,6 +12,7 @@ import {
   previewRatings
 } from './scheduler.js';
 import { createReviewStore } from './review-log.js';
+import { createProgressionService } from './progression.js';
 
 export const PINYIN_MODE_KEY = 'settings.pinyinMode';
 export const VALID_PINYIN_MODES = Object.freeze(['always', 'tap', 'hidden']);
@@ -82,6 +83,7 @@ export function createDeckService(options) {
   } = options;
 
   const reviewStore = createReviewStore(storage);
+  const progression = createProgressionService({ storage, clock });
 
   async function ensureInitialCohort(words, nowMs) {
     const existingMap = await reviewStore.getCardsMap();
@@ -140,6 +142,9 @@ export function createDeckService(options) {
     const nowMs = clock();
     const outcome = review(card, rating, nowMs);
     await reviewStore.recordReview(outcome);
+    if (outcome.logEntry.rating >= Rating.Hard) {
+      await progression.awardXp(4);
+    }
     return outcome;
   }
 

@@ -7,7 +7,8 @@
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
-import { prefersReducedMotion } from '../ui/motion.js';
+import { prefersReducedMotion, animateXpCountUp } from '../ui/motion.js';
+import { createProgressionService } from '../core/progression.js';
 import {
   createLessonSession,
   answerCurrentExercise,
@@ -31,6 +32,7 @@ export function createLessonScreen(options = {}) {
   const requestedId = options.lessonId || null;
   const loadLessons = options.loadLessons || (() => fetchLessons());
   const speech = options.speech || createSpeechPlayer();
+  const progression = options.progression || createProgressionService({ storage });
 
   const root = document.createElement('section');
   root.className = 'lesson-screen';
@@ -69,6 +71,8 @@ export function createLessonScreen(options = {}) {
   let activeLesson = null;
   let session = null;
   let pendingGrade = null;
+  let completionReward = null;
+  let celebrationTimer = null;
   let destroyed = false;
 
   function syncProgress() {
@@ -121,19 +125,21 @@ export function createLessonScreen(options = {}) {
     nextBtn.className = 'primary-action-btn';
     nextBtn.dataset.testid = 'lesson-continue-btn';
     nextBtn.textContent = nextSession.completed ? 'จบบทเรียน →' : 'ข้อต่อไป →';
-    nextBtn.addEventListener('click', () => {
+    nextBtn.addEventListener('click', async () => {
       session = nextSession;
       pendingGrade = null;
       speech.resetTapMemory();
       if (session.completed) {
+        const rewardXp = activeLesson.xpReward || 20;
+        completionReward = await progression.markLessonCompleted(activeLesson.id, rewardXp);
         events.emit('lesson:complete', {
           lessonId: activeLesson.id,
-          xpReward: activeLesson.xpReward || 20,
+          xpReward: rewardXp,
           firstTryCorrect: session.firstTryCorrect,
           totalOriginal: session.totalOriginal
         });
       }
-      renderCurrentStep();
+      if (!destroyed) renderCurrentStep();
     });
 
     bar.append(heading, reason, nextBtn);
@@ -149,6 +155,37 @@ export function createLessonScreen(options = {}) {
     card.className = 'shell-card';
     card.dataset.testid = 'lesson-complete-card';
 
+    // Skippable level-complete celebration (< 2 seconds auto-dismiss)
+    const banner = document.createElement('div');
+    banner.className = 'celebration-banner';
+    banner.dataset.testid = 'level-celebration';
+
+    const celText = document.createElement('div');
+    const xpTicker = document.createElement('strong');
+    xpTicker.dataset.testid = 'celebration-xp';
+    const prevXp = completionReward ? completionReward.prevXp : 0;
+    const newXp = completionReward ? completionReward.state.totalXp : activeLesson.xpReward || 20;
+    animateXpCountUp(xpTicker, prevXp, newXp, 420);
+
+    const streakSpan = document.createElement('div');
+    streakSpan.className = 'sub-meaning';
+    const streakDays = completionReward ? completionReward.state.streakDays : 1;
+    streakSpan.textContent = `ปลดล็อกด่านถัดไปแล้ว! · สตรีค ${streakDays} วัน 🔥`;
+    celText.append(xpTicker, streakSpan);
+
+    const skipBtn = document.createElement('button');
+    skipBtn.type = 'button';
+    skipBtn.className = 'icon-btn';
+    skipBtn.dataset.testid = 'skip-celebration-btn';
+    skipBtn.textContent = 'ข้าม ✕';
+    const dismissCelebration = () => {
+      if (celebrationTimer) clearTimeout(celebrationTimer);
+      banner.hidden = true;
+    };
+    skipBtn.addEventListener('click', dismissCelebration);
+    celebrationTimer = setTimeout(dismissCelebration, 1600);
+    banner.append(celText, skipBtn);
+
     const tag = document.createElement('span');
     tag.className = 'shell-phase-tag';
     tag.textContent = 'เรียนจบบทแล้ว!';
@@ -161,7 +198,7 @@ export function createLessonScreen(options = {}) {
     note.className = 'shell-note';
     note.textContent = `ตอบถูกตั้งแต่รอบแรก ${session.firstTryCorrect} / ${session.totalOriginal} ข้อ · บันทึกผลลงตารางทบทวนเรียบร้อย`;
 
-    card.append(tag, title, note);
+    card.append(banner, tag, title, note);
 
     // Quick switcher for the 3 Unit 1 lessons + back to Home
     const nav = document.createElement('div');
@@ -241,6 +278,7 @@ export function createLessonScreen(options = {}) {
     element: root,
     cleanup() {
       destroyed = true;
+      if (celebrationTimer) clearTimeout(celebrationTimer);
     }
   };
 }
