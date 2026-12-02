@@ -7,7 +7,12 @@
 
 import { storage } from '../core/storage.js';
 import { fetchHsk1Words } from '../core/deck.js';
-import { fetchLessons } from './lesson-screen.js';
+import {
+  HSK_LEVELS,
+  fetchLevelLessons,
+  getSelectedHskLevel,
+  setSelectedHskLevel
+} from '../core/curriculum.js';
 import {
   buildMapProgress,
   createProgressionService
@@ -59,7 +64,7 @@ function createGoalRingSvg(todayXp, dailyGoalXp) {
 
 export function createHomeScreen(options = {}) {
   const progression = options.progression || createProgressionService({ storage });
-  const loadLessons = options.loadLessons || (() => fetchLessons());
+  const loadLessons = options.loadLessons || ((level) => fetchLevelLessons(level));
   const loadWords = options.loadWords || (() => fetchHsk1Words());
 
   const root = document.createElement('section');
@@ -67,6 +72,7 @@ export function createHomeScreen(options = {}) {
   root.dataset.screen = '/home';
 
   let destroyed = false;
+  let activeLevel = 1;
 
   function renderMapDashboard(state, lessons) {
     root.replaceChildren();
@@ -117,6 +123,27 @@ export function createHomeScreen(options = {}) {
     streakCluster.append(flame, streakCol);
     hud.append(ringWrap, streakCluster);
     root.appendChild(hud);
+
+    // 1b. HSK 1-6 Level Switcher
+    const levelBar = document.createElement('div');
+    levelBar.className = 'level-switcher';
+    levelBar.setAttribute('role', 'group');
+    levelBar.setAttribute('aria-label', 'เลือกระดับ HSK');
+    for (const meta of HSK_LEVELS) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'level-chip';
+      chip.dataset.hskLevel = String(meta.level);
+      chip.setAttribute('aria-pressed', String(meta.level === activeLevel));
+      chip.textContent = meta.code;
+      chip.addEventListener('click', async () => {
+        if (meta.level === activeLevel) return;
+        activeLevel = await setSelectedHskLevel(storage, meta.level);
+        init();
+      });
+      levelBar.appendChild(chip);
+    }
+    root.appendChild(levelBar);
 
     // 2. One Dominant Continue Button
     if (continueNode) {
@@ -211,6 +238,12 @@ export function createHomeScreen(options = {}) {
     toolsNav.className = 'subroute-nav';
     toolsNav.setAttribute('aria-label', 'โหมดฝึกเสริม');
 
+    const examLink = document.createElement('a');
+    examLink.className = 'subroute-link';
+    examLink.dataset.testid = 'home-exam-link';
+    examLink.href = `#/exam?level=${activeLevel}`;
+    examLink.textContent = `📝 สอบจำลอง HSK ${activeLevel} →`;
+
     const writeLink = document.createElement('a');
     writeLink.className = 'subroute-link';
     writeLink.href = '#/writing';
@@ -221,7 +254,7 @@ export function createHomeScreen(options = {}) {
     studyLink.href = '#/study';
     studyLink.textContent = '🗂 ทบทวนแฟลชการ์ด →';
 
-    toolsNav.append(writeLink, studyLink);
+    toolsNav.append(examLink, writeLink, studyLink);
     root.appendChild(toolsNav);
   }
 
@@ -229,9 +262,10 @@ export function createHomeScreen(options = {}) {
     root.replaceChildren(createLoadingCard('กำลังโหลดแผนที่การเรียน...'));
 
     try {
+      activeLevel = await getSelectedHskLevel(storage);
       const [state, lessons] = await Promise.all([
         progression.getState(),
-        loadLessons()
+        loadLessons(activeLevel)
       ]);
       if (destroyed) return;
 

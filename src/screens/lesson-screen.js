@@ -21,21 +21,19 @@ import {
   createErrorStateCard
 } from '../ui/components/state-cards.js';
 
-let cachedLessons = null;
+import {
+  fetchLevelLessons,
+  resolveLevelFromLessonId
+} from '../core/curriculum.js';
 
-export async function fetchLessons(fetcher = globalThis.fetch) {
-  if (cachedLessons) return cachedLessons;
-  const res = await fetcher('./data/lessons-hsk1-unit1.json');
-  if (!res.ok) {
-    throw new Error(`โหลดบทเรียนไม่สำเร็จ (HTTP ${res.status})`);
-  }
-  cachedLessons = await res.json();
-  return cachedLessons;
+export async function fetchLessons(level = 1, fetcher = globalThis.fetch) {
+  return fetchLevelLessons(level, fetcher);
 }
 
 export function createLessonScreen(options = {}) {
   const requestedId = options.lessonId || null;
-  const loadLessons = options.loadLessons || (() => fetchLessons());
+  const targetLevel = options.level || resolveLevelFromLessonId(requestedId);
+  const loadLessons = options.loadLessons || (() => fetchLessons(targetLevel));
   const speech = options.speech || createSpeechPlayer();
   const progression = options.progression || createProgressionService({ storage });
 

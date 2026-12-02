@@ -1,0 +1,362 @@
+[
+  {
+    "id": "hsk4-u1-l1",
+    "hskLevel": 4,
+    "unit": 4,
+    "zoneTitleThai": "HSK 4 · ความคิดเห็นและประเด็นสังคม",
+    "order": 1,
+    "isBoss": false,
+    "titleThai": "บทที่ 1: แสดงความคิดเห็นอย่างมั่นใจ",
+    "subtitleThai": "คำศัพท์ระดับกลางสำหรับการถกประเด็น",
+    "xpReward": 35,
+    "exercises": [
+      {
+        "id": "hsk4l1-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk4-001"
+        ],
+        "promptThai": "คำว่า \"爱情\" (ài qíng) แปลว่าอะไร?",
+        "promptHanzi": "爱情",
+        "promptPinyin": "ài qíng",
+        "choices": [
+          "คำนาม: romance; love (romantic)",
+          "กริยา: to arrange; to plan; to set up",
+          "คำคุณศัพท์: safe; secure; safety; security",
+          "คำวิเศษณ์: on time; before deadline; on schedule"
+        ],
+        "answer": "คำนาม: romance; love (romantic)",
+        "reasonThai": "爱情 (ài qíng) หมายถึง คำนาม: romance; love (romantic)"
+      },
+      {
+        "id": "hsk4l1-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk4-002"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "安排",
+        "choices": [
+          "爱情 (คำนาม: romance; love (romantic))",
+          "安全 (คำคุณศัพท์: safe; secure; safety; security)",
+          "按时 (คำวิเศษณ์: on time; before deadline; on schedule)",
+          "安排 (กริยา: to arrange; to plan; to set up)"
+        ],
+        "answer": "安排 (กริยา: to arrange; to plan; to set up)",
+        "reasonThai": "เสียงที่ได้ยินคือ ān pái (安排) แปลว่า กริยา: to arrange; to plan; to set up"
+      },
+      {
+        "id": "hsk4l1-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk4-003"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"安全\" (คำคุณศัพท์: safe; secure; safety; security)",
+        "promptHanzi": "安全",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "an1 quan2",
+        "acceptedPinyin": [
+          "an1 quan2",
+          "ān quán"
+        ],
+        "answerDisplay": "ān quán (an1 quan2)",
+        "reasonThai": "安全 อ่านว่า ān quán (an1 quan2)"
+      },
+      {
+        "id": "hsk4l1-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk4-004"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 按时 (คำวิเศษณ์: on time; before deadline; on schedule) ด้วยกัน\"",
+        "tileBank": [
+          "按时",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "按时"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 按时"
+      },
+      {
+        "id": "hsk4l1-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk4-004",
+          "hsk4-005",
+          "hsk4-006",
+          "hsk4-007"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 4 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "按时 (àn shí)",
+            "thai": "คำวิเศษณ์: on time; before deadline; on schedule"
+          },
+          {
+            "id": "p2",
+            "hanzi": "按照 (àn zhào)",
+            "thai": "บุพบท: according to; in accordance with; in the light of"
+          },
+          {
+            "id": "p3",
+            "hanzi": "暗 (àn)",
+            "thai": "คำคุณศัพท์: dark; to turn dark; secret; hidden"
+          },
+          {
+            "id": "p4",
+            "hanzi": "包括 (bāo kuò)",
+            "thai": "กริยา: to comprise; to include; to involve"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 4 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  },
+  {
+    "id": "hsk4-u1-l2",
+    "hskLevel": 4,
+    "unit": 4,
+    "zoneTitleThai": "HSK 4 · ความคิดเห็นและประเด็นสังคม",
+    "order": 2,
+    "isBoss": false,
+    "titleThai": "บทที่ 2: วัฒนธรรมและการทำงาน",
+    "subtitleThai": "สำนวนและคำนามทางการใน HSK 4",
+    "xpReward": 35,
+    "exercises": [
+      {
+        "id": "hsk4l2-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk4-150"
+        ],
+        "promptThai": "คำว่า \"观众\" (guān zhòng) แปลว่าอะไร?",
+        "promptHanzi": "观众",
+        "promptPinyin": "guān zhòng",
+        "choices": [
+          "คำนาม: romance; love (romantic)",
+          "กริยา: to arrange; to plan; to set up",
+          "คำคุณศัพท์: safe; secure; safety; security",
+          "คำนาม: spectators; audience; visitors (to an exhibition etc)"
+        ],
+        "answer": "คำนาม: spectators; audience; visitors (to an exhibition etc)",
+        "reasonThai": "观众 (guān zhòng) หมายถึง คำนาม: spectators; audience; visitors (to an exhibition etc)"
+      },
+      {
+        "id": "hsk4l2-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk4-151"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "管理",
+        "choices": [
+          "安排 (กริยา: to arrange; to plan; to set up)",
+          "安全 (คำคุณศัพท์: safe; secure; safety; security)",
+          "管理 (กริยา: to supervise; to manage; to administer)",
+          "爱情 (คำนาม: romance; love (romantic))"
+        ],
+        "answer": "管理 (กริยา: to supervise; to manage; to administer)",
+        "reasonThai": "เสียงที่ได้ยินคือ guǎn lǐ (管理) แปลว่า กริยา: to supervise; to manage; to administer"
+      },
+      {
+        "id": "hsk4l2-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk4-152"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"光\" (คำนาม: light; ray; bright; shiny; only; merely)",
+        "promptHanzi": "光",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "guang1",
+        "acceptedPinyin": [
+          "guang1",
+          "guāng"
+        ],
+        "answerDisplay": "guāng (guang1)",
+        "reasonThai": "光 อ่านว่า guāng (guang1)"
+      },
+      {
+        "id": "hsk4l2-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk4-153"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 广播 (กริยา: broadcast; broadcasting; to broadcast) ด้วยกัน\"",
+        "tileBank": [
+          "广播",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "广播"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 广播"
+      },
+      {
+        "id": "hsk4l2-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk4-153",
+          "hsk4-154",
+          "hsk4-155",
+          "hsk4-156"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 4 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "广播 (guǎng bō)",
+            "thai": "กริยา: broadcast; broadcasting; to broadcast"
+          },
+          {
+            "id": "p2",
+            "hanzi": "广告 (guǎng gào)",
+            "thai": "คำนาม: to advertise; a commercial; advertisement"
+          },
+          {
+            "id": "p3",
+            "hanzi": "逛 (guàng)",
+            "thai": "กริยา: to stroll; to visit"
+          },
+          {
+            "id": "p4",
+            "hanzi": "规定 (guī dìng)",
+            "thai": "คำนาม: to stipulate; to specify; to prescribe; to fix (a price); to set (a quota); regulations; rules; provisions; stipulations"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 4 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  },
+  {
+    "id": "hsk4-u1-boss",
+    "hskLevel": 4,
+    "unit": 4,
+    "zoneTitleThai": "HSK 4 · ความคิดเห็นและประเด็นสังคม",
+    "order": 3,
+    "isBoss": true,
+    "titleThai": "บอสควิซ HSK 4",
+    "subtitleThai": "ทดสอบรวมคำศัพท์และโครงสร้าง HSK 4",
+    "xpReward": 55,
+    "exercises": [
+      {
+        "id": "hsk4l3-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk4-299"
+        ],
+        "promptThai": "คำว่า \"难道\" (nán dào) แปลว่าอะไร?",
+        "promptHanzi": "难道",
+        "promptPinyin": "nán dào",
+        "choices": [
+          "กริยา: to arrange; to plan; to set up",
+          "คำคุณศัพท์: safe; secure; safety; security",
+          "คำวิเศษณ์: don't tell me ...; could it be that...?",
+          "คำนาม: romance; love (romantic)"
+        ],
+        "answer": "คำวิเศษณ์: don't tell me ...; could it be that...?",
+        "reasonThai": "难道 (nán dào) หมายถึง คำวิเศษณ์: don't tell me ...; could it be that...?"
+      },
+      {
+        "id": "hsk4l3-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk4-300"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "难受",
+        "choices": [
+          "安全 (คำคุณศัพท์: safe; secure; safety; security)",
+          "难受 (คำคุณศัพท์: to feel unwell; to suffer pain; to be difficult to bear)",
+          "爱情 (คำนาม: romance; love (romantic))",
+          "安排 (กริยา: to arrange; to plan; to set up)"
+        ],
+        "answer": "难受 (คำคุณศัพท์: to feel unwell; to suffer pain; to be difficult to bear)",
+        "reasonThai": "เสียงที่ได้ยินคือ nán shòu (难受) แปลว่า คำคุณศัพท์: to feel unwell; to suffer pain; to be difficult to bear"
+      },
+      {
+        "id": "hsk4l3-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk4-301"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"内\" (สถานที่: inside; inner; internal)",
+        "promptHanzi": "内",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "nei4",
+        "acceptedPinyin": [
+          "nei4",
+          "nèi"
+        ],
+        "answerDisplay": "nèi (nei4)",
+        "reasonThai": "内 อ่านว่า nèi (nei4)"
+      },
+      {
+        "id": "hsk4l3-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk4-302"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 内容 (คำนาม: content; substance; details) ด้วยกัน\"",
+        "tileBank": [
+          "内容",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "内容"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 内容"
+      },
+      {
+        "id": "hsk4l3-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk4-302",
+          "hsk4-303",
+          "hsk4-304",
+          "hsk4-305"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 4 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "内容 (nèi róng)",
+            "thai": "คำนาม: content; substance; details"
+          },
+          {
+            "id": "p2",
+            "hanzi": "能力 (néng lì)",
+            "thai": "คำนาม: capability; ability"
+          },
+          {
+            "id": "p3",
+            "hanzi": "年龄 (nián líng)",
+            "thai": "คำนาม: (a person's) age"
+          },
+          {
+            "id": "p4",
+            "hanzi": "农村 (nóng cūn)",
+            "thai": "คำนาม: rural area; village"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 4 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  }
+]

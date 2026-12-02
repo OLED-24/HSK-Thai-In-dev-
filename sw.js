@@ -4,7 +4,7 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v1';
+const SHELL_CACHE = 'hsk-thai-shell-v2';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 
 const PRECACHE_URLS = [
@@ -16,16 +16,23 @@ const PRECACHE_URLS = [
   './vendor/hanzi-writer-3.7.2.min.js',
   './data/hsk1.json',
   './data/lessons-hsk1-unit1.json',
+  './data/lessons-hsk2.json',
+  './data/lessons-hsk3.json',
+  './data/lessons-hsk4.json',
+  './data/lessons-hsk5.json',
+  './data/lessons-hsk6.json',
   './data/hsk1-strokes.json',
   './src/app.js',
   './src/core/audio.js',
   './src/core/cloud-sync.js',
   './src/core/content.js',
+  './src/core/curriculum.js',
   './src/core/deck.js',
   './src/core/events.js',
   './src/core/fsrs-math.js',
   './src/core/idb-storage.js',
   './src/core/lesson-engine.js',
+  './src/core/mock-exam.js',
   './src/core/offline.js',
   './src/core/placement.js',
   './src/core/progression.js',
@@ -39,6 +46,7 @@ const PRECACHE_URLS = [
   './src/core/tones.js',
   './src/core/writing.js',
   './src/screens/empty-screen.js',
+  './src/screens/exam-screen.js',
   './src/screens/home-screen.js',
   './src/screens/lesson-screen.js',
   './src/screens/routes.js',
@@ -46,6 +54,7 @@ const PRECACHE_URLS = [
   './src/screens/study-screen.js',
   './src/screens/tones-screen.js',
   './src/screens/writing-screen.js',
+  './src/ui/exam.css',
   './src/ui/home.css',
   './src/ui/lesson.css',
   './src/ui/motion.js',
@@ -57,6 +66,7 @@ const PRECACHE_URLS = [
   './src/ui/tones.css',
   './src/ui/writing.css',
   './src/ui/components/bottom-nav.js',
+  './src/ui/components/exam-views.js',
   './src/ui/components/exercise-views.js',
   './src/ui/components/flashcard-view.js',
   './src/ui/components/onboarding-view.js',

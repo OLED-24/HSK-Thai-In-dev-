@@ -245,3 +245,35 @@
 :root[data-reduced-motion="true"] .celebration-banner {
   animation: screen-fade var(--duration-fast) var(--ease-standard);
 }
+
+/* HSK 1-6 Level Switcher */
+.level-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.level-chip {
+  min-height: 48px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.level-chip:active {
+  transform: scale(0.97);
+}
+
+.level-chip[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+  color: var(--accent-primary);
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "hsk2-u1-l1",
+    "hskLevel": 2,
+    "unit": 2,
+    "zoneTitleThai": "HSK 2 · ชีวิตประจำวันและการเดินทาง",
+    "order": 1,
+    "isBoss": false,
+    "titleThai": "บทที่ 1: คำศัพท์หลักและกิจวัตร",
+    "subtitleThai": "คำที่ใช้บ่อยในชีวิตประจำวัน HSK 2",
+    "xpReward": 25,
+    "exercises": [
+      {
+        "id": "hsk2l1-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk2-001"
+        ],
+        "promptThai": "คำว่า \"吧\" (ba) แปลว่าอะไร?",
+        "promptHanzi": "吧",
+        "promptPinyin": "ba",
+        "choices": [
+          "ร้อย (100)",
+          "ช่วยเหลือ, ความช่วยเหลือ",
+          "เถอะ, นะ (คำลงท้ายชวน/คาดเดา)",
+          "สีขาว, เปล่าๆ"
+        ],
+        "answer": "เถอะ, นะ (คำลงท้ายชวน/คาดเดา)",
+        "reasonThai": "吧 (ba) หมายถึง เถอะ, นะ (คำลงท้ายชวน/คาดเดา)"
+      },
+      {
+        "id": "hsk2l1-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk2-002"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "白",
+        "choices": [
+          "帮助 (ช่วยเหลือ, ความช่วยเหลือ)",
+          "白 (สีขาว, เปล่าๆ)",
+          "吧 (เถอะ, นะ (คำลงท้ายชวน/คาดเดา))",
+          "百 (ร้อย (100))"
+        ],
+        "answer": "白 (สีขาว, เปล่าๆ)",
+        "reasonThai": "เสียงที่ได้ยินคือ bái (白) แปลว่า สีขาว, เปล่าๆ"
+      },
+      {
+        "id": "hsk2l1-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk2-003"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"百\" (ร้อย (100))",
+        "promptHanzi": "百",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "bai3",
+        "acceptedPinyin": [
+          "bai3",
+          "bǎi"
+        ],
+        "answerDisplay": "bǎi (bai3)",
+        "reasonThai": "百 อ่านว่า bǎi (bai3)"
+      },
+      {
+        "id": "hsk2l1-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk2-004"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 帮助 (ช่วยเหลือ, ความช่วยเหลือ) ด้วยกัน\"",
+        "tileBank": [
+          "帮助",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "帮助"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 帮助"
+      },
+      {
+        "id": "hsk2l1-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk2-004",
+          "hsk2-005",
+          "hsk2-006",
+          "hsk2-007"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 2 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "帮助 (bāng zhù)",
+            "thai": "ช่วยเหลือ, ความช่วยเหลือ"
+          },
+          {
+            "id": "p2",
+            "hanzi": "报纸 (bào zhǐ)",
+            "thai": "หนังสือพิมพ์"
+          },
+          {
+            "id": "p3",
+            "hanzi": "比 (bǐ)",
+            "thai": "กว่า, เปรียบเทียบ"
+          },
+          {
+            "id": "p4",
+            "hanzi": "便宜 (pián yi)",
+            "thai": "ราคาถูก"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 2 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  },
+  {
+    "id": "hsk2-u1-l2",
+    "hskLevel": 2,
+    "unit": 2,
+    "zoneTitleThai": "HSK 2 · ชีวิตประจำวันและการเดินทาง",
+    "order": 2,
+    "isBoss": false,
+    "titleThai": "บทที่ 2: การสื่อสารและอารมณ์",
+    "subtitleThai": "ขยายคลังคำถาม คำตอบ และการบรรยาย",
+    "xpReward": 25,
+    "exercises": [
+      {
+        "id": "hsk2l2-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk2-037"
+        ],
+        "promptThai": "คำว่า \"好吃\" (hǎo chī) แปลว่าอะไร?",
+        "promptHanzi": "好吃",
+        "promptPinyin": "hǎo chī",
+        "choices": [
+          "ร้อย (100)",
+          "อร่อย",
+          "เถอะ, นะ (คำลงท้ายชวน/คาดเดา)",
+          "สีขาว, เปล่าๆ"
+        ],
+        "answer": "อร่อย",
+        "reasonThai": "好吃 (hǎo chī) หมายถึง อร่อย"
+      },
+      {
+        "id": "hsk2l2-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk2-038"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "号",
+        "choices": [
+          "号 (วันที่, หมายเลข)",
+          "吧 (เถอะ, นะ (คำลงท้ายชวน/คาดเดา))",
+          "白 (สีขาว, เปล่าๆ)",
+          "百 (ร้อย (100))"
+        ],
+        "answer": "号 (วันที่, หมายเลข)",
+        "reasonThai": "เสียงที่ได้ยินคือ hào (号) แปลว่า วันที่, หมายเลข"
+      },
+      {
+        "id": "hsk2l2-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk2-039"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"黑\" (สีดำ, มืด)",
+        "promptHanzi": "黑",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "hei1",
+        "acceptedPinyin": [
+          "hei1",
+          "hēi"
+        ],
+        "answerDisplay": "hēi (hei1)",
+        "reasonThai": "黑 อ่านว่า hēi (hei1)"
+      },
+      {
+        "id": "hsk2l2-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk2-040"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 红 (สีแดง) ด้วยกัน\"",
+        "tileBank": [
+          "红",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "红"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 红"
+      },
+      {
+        "id": "hsk2l2-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk2-040",
+          "hsk2-041",
+          "hsk2-042",
+          "hsk2-043"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 2 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "红 (hóng)",
+            "thai": "สีแดง"
+          },
+          {
+            "id": "p2",
+            "hanzi": "欢迎 (huān yíng)",
+            "thai": "ยินดีต้อนรับ"
+          },
+          {
+            "id": "p3",
+            "hanzi": "回答 (huí dá)",
+            "thai": "ตอบ, คำตอบ"
+          },
+          {
+            "id": "p4",
+            "hanzi": "机场 (jī chǎng)",
+            "thai": "สนามบิน"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 2 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  },
+  {
+    "id": "hsk2-u1-boss",
+    "hskLevel": 2,
+    "unit": 2,
+    "zoneTitleThai": "HSK 2 · ชีวิตประจำวันและการเดินทาง",
+    "order": 3,
+    "isBoss": true,
+    "titleThai": "บอสควิซ HSK 2",
+    "subtitleThai": "ทดสอบรวมคำศัพท์และโครงสร้าง HSK 2",
+    "xpReward": 45,
+    "exercises": [
+      {
+        "id": "hsk2l3-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk2-073"
+        ],
+        "promptThai": "คำว่า \"您\" (nín) แปลว่าอะไร?",
+        "promptHanzi": "您",
+        "promptPinyin": "nín",
+        "choices": [
+          "ท่าน, คุณ (สุภาพ)",
+          "เถอะ, นะ (คำลงท้ายชวน/คาดเดา)",
+          "สีขาว, เปล่าๆ",
+          "ร้อย (100)"
+        ],
+        "answer": "ท่าน, คุณ (สุภาพ)",
+        "reasonThai": "您 (nín) หมายถึง ท่าน, คุณ (สุภาพ)"
+      },
+      {
+        "id": "hsk2l3-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk2-074"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "牛奶",
+        "choices": [
+          "吧 (เถอะ, นะ (คำลงท้ายชวน/คาดเดา))",
+          "白 (สีขาว, เปล่าๆ)",
+          "百 (ร้อย (100))",
+          "牛奶 (นมวัว)"
+        ],
+        "answer": "牛奶 (นมวัว)",
+        "reasonThai": "เสียงที่ได้ยินคือ niú nǎi (牛奶) แปลว่า นมวัว"
+      },
+      {
+        "id": "hsk2l3-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk2-075"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"女人\" (ผู้หญิง)",
+        "promptHanzi": "女人",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "nü3 ren2",
+        "acceptedPinyin": [
+          "nü3 ren2",
+          "nǚ rén"
+        ],
+        "answerDisplay": "nǚ rén (nü3 ren2)",
+        "reasonThai": "女人 อ่านว่า nǚ rén (nü3 ren2)"
+      },
+      {
+        "id": "hsk2l3-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk2-076"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 旁边 (ข้างๆ, ด้านข้าง) ด้วยกัน\"",
+        "tileBank": [
+          "旁边",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "旁边"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 旁边"
+      },
+      {
+        "id": "hsk2l3-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk2-076",
+          "hsk2-077",
+          "hsk2-078",
+          "hsk2-079"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 2 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "旁边 (páng biān)",
+            "thai": "ข้างๆ, ด้านข้าง"
+          },
+          {
+            "id": "p2",
+            "hanzi": "跑步 (pǎo bù)",
+            "thai": "วิ่งออกกำลังกาย"
+          },
+          {
+            "id": "p3",
+            "hanzi": "票 (piào)",
+            "thai": "ตั๋ว, บัตร"
+          },
+          {
+            "id": "p4",
+            "hanzi": "妻子 (qī zi)",
+            "thai": "ภรรยา"
+          }
+        ],
+        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 2 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+      }
+    ]
+  }
+]
