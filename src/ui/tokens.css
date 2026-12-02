@@ -2,6 +2,8 @@
  * Design tokens for HSK Thai Learning App.
  * Rule: All colors, radii, and durations live in CSS variables.
  * Dark theme is default; light theme overrides color variables cleanly.
+ * Direction: bold, high-contrast, flat colors (no gradients), layered soft shadows,
+ * tactile "depth" buttons with a compressible bottom edge.
  */
 
 :root,
@@ -11,6 +13,7 @@
   /* Font stacks: Thai + Simplified Chinese first */
   --font-sans: "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-hanzi: "Noto Sans SC", "Noto Sans Thai", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Surfaces & backgrounds */
   --bg-canvas: #0b0e14;
@@ -18,6 +21,8 @@
   --bg-elevated: #1b2230;
   --bg-interactive: #232c3d;
   --bg-interactive-hover: #2c374b;
+  --surface-glass: rgba(19, 24, 34, 0.84);
+  --backdrop-scrim: rgba(3, 6, 12, 0.66);
 
   /* Text hierarchy (WCAG AA compliant on dark surfaces) */
   --text-primary: #f3f6fc;
@@ -27,10 +32,23 @@
 
   /* Brand & semantic accents */
   --accent-primary: #5eead4;
+  --accent-primary-strong: #99f6e4;
   --accent-primary-subtle: rgba(94, 234, 212, 0.14);
+  --accent-depth: #14a08e;
   --border-subtle: #232c3d;
+  --border-strong: #34405a;
   --border-focus: #5eead4;
-  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+  --depth-neutral: #05070b;
+
+  /* Layered shadows & glow */
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 14px 32px -8px rgba(0, 0, 0, 0.5);
+  --shadow-raised:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 -12px 40px rgba(0, 0, 0, 0.5);
+  --glow-accent: 0 10px 30px -8px rgba(94, 234, 212, 0.55);
 
   /* Feedback colors */
   --status-success: #4ade80;
@@ -56,12 +74,13 @@
   --tone-neutral: #9ca3af;
   --tone-neutral-bg: rgba(156, 163, 175, 0.16);
 
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  /* Radii (16px base) */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
+  --radius-full: var(--radius-pill); /* alias: used by exam.css */
 
   /* Spacing & sizing */
   --space-1: 4px;
@@ -70,6 +89,7 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 32px;
   --tap-min: 48px;
   --shell-max-width: 480px;
   --topbar-height: 56px;
@@ -77,12 +97,19 @@
 
   /* Motion defaults (hydrated and managed by motion.js) */
   --duration-instant: 0ms;
+  --duration-press: 80ms;
   --duration-fast: 140ms;
   --duration-normal: 220ms;
+  --duration-release: 250ms;
   --duration-slow: 340ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Press feedback (scale + bottom-edge compression) */
+  --press-scale: 0.96;
+  --press-scale-soft: 0.985;
+  --press-shift: 2px;
 }
 
 :root[data-theme="light"] {
@@ -93,6 +120,8 @@
   --bg-elevated: #eef2f9;
   --bg-interactive: #e4eaf4;
   --bg-interactive-hover: #d7e0ee;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --backdrop-scrim: rgba(15, 23, 42, 0.45);
 
   --text-primary: #111827;
   --text-secondary: #435068;
@@ -100,10 +129,19 @@
   --text-on-accent: #ffffff;
 
   --accent-primary: #0f766e;
+  --accent-primary-strong: #115e59;
   --accent-primary-subtle: rgba(15, 118, 110, 0.11);
+  --accent-depth: #0a4b46;
   --border-subtle: #dde4f0;
+  --border-strong: #c3cede;
   --border-focus: #0f766e;
-  --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --depth-neutral: #c7d1e0;
+
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 10px 28px -10px rgba(15, 23, 42, 0.18);
+  --shadow-raised: 0 -10px 40px rgba(15, 23, 42, 0.18);
+  --glow-accent: 0 10px 26px -8px rgba(15, 118, 110, 0.5);
 
   --status-success: #15803d;
   --status-warning: #b45309;
@@ -127,11 +165,26 @@
   --tone-neutral-bg: rgba(75, 85, 99, 0.12);
 }
 
+/* OS-level reduced motion. `:root[data-theme]` ensures this also beats the theme blocks. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root,
+  :root[data-theme] {
+    --duration-press: 0ms;
     --duration-fast: 0ms;
     --duration-normal: 0ms;
+    --duration-release: 0ms;
     --duration-slow: 0ms;
     --ease-spring: linear;
+    --press-scale: 1;
+    --press-scale-soft: 1;
+    --press-shift: 0px;
   }
+}
+
+/* App-level reduced motion toggle (motion.js). Keeps cross-fades, removes bounce & squash. */
+:root[data-reduced-motion="true"] {
+  --ease-spring: var(--ease-standard);
+  --press-scale: 1;
+  --press-scale-soft: 1;
+  --press-shift: 0px;
 }

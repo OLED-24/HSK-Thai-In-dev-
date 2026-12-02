@@ -1,6 +1,7 @@
 /* Phase 12 AI Conversation Coach & Pronunciation Pitch Overlay */
 
 .coach-screen {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -15,33 +16,49 @@
 
 .coach-title {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.375rem;
+  font-weight: 800;
   color: var(--text-primary);
 }
 
 .coach-quota {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .coach-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-}
-
-.coach-tab-btn {
-  min-height: var(--tap-min);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
+}
+
+.coach-tab-btn {
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-tab-btn:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .coach-tab-btn[aria-pressed="true"] {
@@ -56,7 +73,13 @@
   background: var(--feedback-wrong-bg);
   border: 1px solid var(--feedback-wrong-border);
   color: var(--feedback-wrong-text);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  animation: feedback-slide-up var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .coach-error-banner {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
 }
 
 .coach-body {
@@ -73,90 +96,131 @@
 
 .coach-chip {
   min-height: var(--tap-min);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-chip:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .coach-chip[aria-pressed="true"] {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
   color: var(--text-on-accent);
+  box-shadow: 0 3px 0 var(--accent-depth);
 }
 
 .coach-thread {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  max-height: 360px;
+  gap: var(--space-3);
+  max-height: min(360px, 55vh);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
   padding: var(--space-2) 0;
 }
 
 .coach-bubble {
   max-width: 88%;
+  min-width: 0;
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 4px;
+  overflow-wrap: anywhere;
+  animation: feedback-slide-up var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .coach-bubble {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
 }
 
 .coach-bubble.is-assistant {
   align-self: flex-start;
   background: var(--bg-surface);
+  border-bottom-left-radius: var(--radius-xs);
+  box-shadow: var(--shadow-card);
 }
 
 .coach-bubble.is-user {
   align-self: flex-end;
   background: var(--accent-primary-subtle);
   border-color: var(--accent-primary);
+  border-bottom-right-radius: var(--radius-xs);
 }
 
 .coach-msg-hanzi {
   margin: 0;
   font-family: var(--font-hanzi);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .coach-msg-pinyin {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--accent-primary);
 }
 
 .coach-msg-thai {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
 .coach-mini-audio {
   align-self: flex-start;
-  min-height: 36px;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-mini-audio:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .coach-correction {
   margin-top: var(--space-1);
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .coach-correction.is-good {
@@ -176,15 +240,25 @@
 }
 
 .coach-suggestion-chip {
-  min-height: 40px;
-  padding: 0 var(--space-3);
+  min-height: var(--tap-min);
+  max-width: 100%;
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
+  border: 1px dashed var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-hanzi);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-suggestion-chip:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .coach-input-row {
@@ -194,17 +268,29 @@
 
 .coach-text-input {
   flex: 1;
+  min-width: 0;
   min-height: var(--tap-min);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
   font: inherit;
+  font-size: 1rem;
   padding: 0 var(--space-3);
+}
+
+.coach-text-input:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-subtle);
 }
 
 .coach-send-btn,
 .coach-primary-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
   min-width: 72px;
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
@@ -213,8 +299,44 @@
   background: var(--accent-primary);
   color: var(--text-on-accent);
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-depth), var(--glow-accent);
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-send-btn::after,
+.coach-primary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-release) var(--ease-standard);
+}
+
+.coach-send-btn:active,
+.coach-primary-btn:active {
+  transform: translateY(3px) scale(var(--press-scale));
+  box-shadow: 0 1px 0 var(--accent-depth), var(--glow-accent);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
+}
+
+.coach-send-btn:active::after,
+.coach-primary-btn:active::after {
+  opacity: 0.12;
+  transition-duration: var(--duration-press);
+}
+
+.coach-send-btn:disabled,
+.coach-primary-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
 }
 
 .coach-secondary-btn {
@@ -225,8 +347,19 @@
   background: var(--bg-elevated);
   color: var(--text-primary);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 3px 0 var(--depth-neutral);
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-secondary-btn:active {
+  transform: translateY(var(--press-shift)) scale(var(--press-scale));
+  box-shadow: 0 1px 0 var(--depth-neutral);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 /* PDPA & Pronunciation */
@@ -234,9 +367,11 @@
 .coach-pron-card,
 .pitch-overlay-card,
 .coach-recordings-box {
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -245,17 +380,17 @@
 
 .coach-pdpa-text {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .coach-consent-label {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: 0.86rem;
-  font-weight: 600;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--text-primary);
   min-height: var(--tap-min);
   cursor: pointer;
@@ -263,21 +398,24 @@
 
 .coach-pron-hanzi {
   font-family: var(--font-hanzi);
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .coach-pron-pinyin {
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .coach-pron-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
@@ -291,21 +429,27 @@
 }
 
 .pitch-overall-score {
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-primary);
 }
 
 .pitch-legend {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .pitch-svg {
+  display: block;
   width: 100%;
   height: auto;
   background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
 
@@ -330,15 +474,16 @@
 
 .syllable-score-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: var(--space-2);
 }
 
 .syllable-score-chip {
+  min-width: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: var(--space-2);
+  padding: var(--space-3) var(--space-2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -348,64 +493,113 @@
 
 .syllable-char {
   font-family: var(--font-hanzi);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .syllable-pinyin {
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 800;
 }
 
 .syllable-num {
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
 .syllable-tip {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
 .coach-recordings-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .coach-danger-btn {
-  min-height: 40px;
+  min-height: var(--tap-min);
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   border: 1px solid var(--status-danger);
   background: transparent;
   color: var(--status-danger);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-danger-btn:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .coach-recording-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.84rem;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
 .coach-mini-del {
-  min-width: 48px;
-  min-height: 36px;
+  flex-shrink: 0;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
   cursor: pointer;
+  transition:
+    transform var(--duration-release) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.coach-mini-del:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .coach-tab-btn:hover,
+  .coach-chip:hover,
+  .coach-mini-audio:hover,
+  .coach-suggestion-chip:hover,
+  .coach-secondary-btn:hover,
+  .coach-mini-del:hover {
+    background: var(--bg-interactive-hover);
+  }
+
+  .coach-tab-btn[aria-pressed="true"]:hover {
+    background: var(--accent-primary-subtle);
+  }
+
+  .coach-chip[aria-pressed="true"]:hover,
+  .coach-send-btn:hover,
+  .coach-primary-btn:hover {
+    background: var(--accent-primary-strong);
+  }
+
+  .coach-danger-btn:hover {
+    background: var(--tone-1-bg);
+  }
 }

@@ -5,6 +5,7 @@
 
 .study-screen {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -22,12 +23,15 @@
   justify-content: space-between;
   gap: var(--space-3);
   font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
 
 .study-progress-track {
   flex: 1;
-  height: 8px;
+  min-width: 0;
+  height: 10px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-elevated);
   overflow: hidden;
@@ -43,6 +47,7 @@
   transition: transform var(--duration-normal) var(--ease-spring);
 }
 
+/* Segmented control */
 .pinyin-mode-group {
   display: grid;
   grid-template-columns: repeat(3, minmax(var(--tap-min), 1fr));
@@ -57,24 +62,27 @@
   min-height: var(--tap-min);
   min-width: var(--tap-min);
   padding: var(--space-1) var(--space-2);
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition:
-    transform var(--duration-fast) var(--ease-standard),
+    transform var(--duration-release) var(--ease-spring),
     opacity var(--duration-fast) var(--ease-standard);
 }
 
 .pinyin-mode-btn:active {
-  transform: scale(0.96);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-standard);
 }
 
 .pinyin-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent-primary);
   background-color: var(--accent-primary-subtle);
   color: var(--accent-primary);
 }
@@ -83,6 +91,7 @@
 .flashcard-stage {
   perspective: 1100px;
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   will-change: transform, opacity;
@@ -122,6 +131,7 @@
   flex: 1;
   display: grid;
   grid-template-areas: "face";
+  grid-template-columns: minmax(0, 1fr);
   transform-style: preserve-3d;
   transition: transform var(--duration-slow) var(--ease-spring);
 }
@@ -132,18 +142,19 @@
 
 .card-face {
   grid-area: face;
+  min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  padding: var(--space-4);
+  padding: var(--space-5) var(--space-4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: 296px;
+  min-height: 304px;
 }
 
 .card-face-front {
@@ -213,10 +224,12 @@
   flex-shrink: 0;
   white-space: nowrap;
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: var(--space-1) var(--space-2);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
@@ -224,16 +237,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin-block: auto;
+  max-width: 100%;
 }
 
 .front-hanzi {
   font-family: var(--font-hanzi);
-  font-size: clamp(3.25rem, 15vw, 4.5rem);
+  font-size: clamp(3.25rem, 15vw, 4.75rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .pinyin-chip-row {
@@ -244,8 +260,9 @@
 }
 
 .pinyin-chip {
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
 }
@@ -275,4 +292,14 @@
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pinyin-mode-btn:hover {
+    background-color: var(--bg-interactive);
+  }
+
+  .pinyin-mode-btn[aria-pressed="true"]:hover {
+    background-color: var(--accent-primary-subtle);
+  }
 }

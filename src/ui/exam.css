@@ -1,11 +1,15 @@
 /* Phase 10f Timed Mock Exam Screen (#/exam) */
 .exam-screen {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
 .exam-timer-bar {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-2));
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,28 +18,45 @@
   border-radius: var(--radius-md);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
 }
 
 .exam-timer-pill {
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  font-size: 1rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-elevated);
   color: var(--accent-primary);
 }
 
+/* Urgent: slow opacity pulse (~0.8 Hz, well under 3 Hz) */
 .exam-timer-pill.is-urgent {
   color: var(--tone-1);
   background-color: var(--tone-1-bg);
+  animation: urgent-pulse 600ms var(--ease-standard) infinite alternate;
+}
+
+:root[data-reduced-motion="true"] .exam-timer-pill.is-urgent {
+  animation: none;
+}
+
+@keyframes urgent-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.65; }
 }
 
 .exam-section-pill {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.8125rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-elevated);
   color: var(--text-primary);
 }
@@ -47,7 +68,8 @@
 
 .exam-nav-row > button {
   flex: 1;
-  min-height: 48px;
+  min-width: 0;
+  min-height: var(--tap-min);
 }
 
 .exam-score-hero {
@@ -55,16 +77,23 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-4);
+  padding: var(--space-6) var(--space-4);
   border-radius: var(--radius-lg);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
   text-align: center;
+  animation: screen-enter var(--duration-normal) var(--ease-spring);
+}
+
+:root[data-reduced-motion="true"] .exam-score-hero {
+  animation: screen-fade var(--duration-fast) var(--ease-standard);
 }
 
 .exam-score-big {
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--accent-primary);
 }
@@ -84,23 +113,26 @@
 .exam-breakdown-head {
   display: flex;
   justify-content: space-between;
+  gap: var(--space-2);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .exam-bar-track {
-  height: 10px;
-  border-radius: var(--radius-full);
+  height: 12px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-elevated);
   overflow: hidden;
 }
 
 .exam-bar-fill {
   height: 100%;
+  border-radius: var(--radius-pill);
   background-color: var(--accent-primary);
   transform-origin: left center;
   transform: scaleX(var(--bar-ratio, 0));
-  transition: transform var(--duration-normal) var(--ease-standard);
+  transition: transform var(--duration-slow) var(--ease-spring);
 }
 
 .wrong-review-list {
@@ -113,6 +145,7 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--feedback-wrong-border);
+  border-inline-start-width: 4px;
   background-color: var(--feedback-wrong-bg);
   display: flex;
   flex-direction: column;
@@ -121,19 +154,27 @@
 
 .wrong-review-meta {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-secondary);
 }
 
 .wrong-review-prompt {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .wrong-review-diff {
   margin: 0;
   font-size: 0.8125rem;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-timer-pill.is-urgent {
+    animation: none;
+  }
 }
