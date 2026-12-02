@@ -89,6 +89,20 @@ export function createSpeechPlayer(options = {}) {
   return { speak, resetTapMemory };
 }
 
+let defaultPlayer = null;
+
+/**
+ * Convenience wrapper around a shared speech player for screens that only need one-tap TTS.
+ * @param {string} text
+ * @param {{ itemKey?: string }} [options]
+ */
+export function speakChinese(text, options = {}) {
+  if (!defaultPlayer) {
+    defaultPlayer = createSpeechPlayer();
+  }
+  return defaultPlayer.speak(text, options.itemKey || text);
+}
+
 /**
  * Triggers subtle haptic tap feedback where supported and allowed by motion settings.
  * @param {number} [durationMs]

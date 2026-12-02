@@ -4,7 +4,7 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v3';
+const SHELL_CACHE = 'hsk-thai-shell-v4';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 
 const PRECACHE_URLS = [
