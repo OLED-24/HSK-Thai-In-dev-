@@ -13,6 +13,7 @@ import { createSettingsScreen } from './settings-screen.js';
 import { createExamScreen } from './exam-screen.js';
 import { createReaderScreen } from './reader-screen.js';
 import { createCoachScreen } from './coach-screen.js';
+import { createLeaguesScreen } from './leagues-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -139,7 +140,9 @@ export function buildRouteTable() {
                         ? () => createReaderScreen()
                         : spec.path === '/coach'
                           ? () => createCoachScreen()
-                          : () => createEmptyScreen(spec)
+                          : spec.path === '/leagues'
+                            ? () => createLeaguesScreen()
+                            : () => createEmptyScreen(spec)
     };
   }
   return table;

@@ -4,7 +4,7 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v2';
+const SHELL_CACHE = 'hsk-thai-shell-v3';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 
 const PRECACHE_URLS = [
@@ -43,6 +43,8 @@ const PRECACHE_URLS = [
   './src/core/review-log.js',
   './src/core/router.js',
   './src/core/scheduler.js',
+  './src/core/share-card.js',
+  './src/core/social.js',
   './src/core/storage.js',
   './src/core/sync-merge.js',
   './src/core/theme.js',
@@ -54,6 +56,7 @@ const PRECACHE_URLS = [
   './src/screens/exam-screen.js',
   './src/screens/home-screen.js',
   './src/screens/lesson-screen.js',
+  './src/screens/leagues-screen.js',
   './src/screens/reader-screen.js',
   './src/screens/routes.js',
   './src/screens/settings-screen.js',
@@ -64,6 +67,7 @@ const PRECACHE_URLS = [
   './src/ui/coach.css',
   './src/ui/home.css',
   './src/ui/lesson.css',
+  './src/ui/leagues.css',
   './src/ui/motion.js',
   './src/ui/reader.css',
   './src/ui/settings.css',
