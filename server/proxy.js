@@ -10,6 +10,7 @@ import path from 'node:path';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
+const HOST = process.env.HOST || '0.0.0.0';
 const MAX_DAILY_REQUESTS_PER_USER = Number(process.env.COACH_DAILY_LIMIT || 30);
 
 const MIME_TYPES = Object.freeze({
@@ -255,7 +256,7 @@ export function createAppServer() {
 
 if (import.meta.main || process.argv[1]?.endsWith('proxy.js')) {
   const server = createAppServer();
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log(`HSK ไทย server & AI proxy running at http://localhost:${PORT}`);
+  server.listen(PORT, HOST, () => {
+    console.log(`HSK ไทย server & AI proxy running at http://localhost:${PORT} (host ${HOST})`);
   });
 }
