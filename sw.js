@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
   './src/app.js',
   './src/core/audio.js',
   './src/core/cloud-sync.js',
+  './src/core/coach.js',
   './src/core/content.js',
   './src/core/curriculum.js',
   './src/core/deck.js',
@@ -37,6 +38,7 @@ const PRECACHE_URLS = [
   './src/core/offline.js',
   './src/core/placement.js',
   './src/core/progression.js',
+  './src/core/pronunciation.js',
   './src/core/reader.js',
   './src/core/review-log.js',
   './src/core/router.js',
@@ -48,6 +50,7 @@ const PRECACHE_URLS = [
   './src/core/tones.js',
   './src/core/writing.js',
   './src/screens/empty-screen.js',
+  './src/screens/coach-screen.js',
   './src/screens/exam-screen.js',
   './src/screens/home-screen.js',
   './src/screens/lesson-screen.js',
@@ -58,6 +61,7 @@ const PRECACHE_URLS = [
   './src/screens/tones-screen.js',
   './src/screens/writing-screen.js',
   './src/ui/exam.css',
+  './src/ui/coach.css',
   './src/ui/home.css',
   './src/ui/lesson.css',
   './src/ui/motion.js',
@@ -74,6 +78,7 @@ const PRECACHE_URLS = [
   './src/ui/components/exercise-views.js',
   './src/ui/components/flashcard-view.js',
   './src/ui/components/onboarding-view.js',
+  './src/ui/components/pitch-overlay.js',
   './src/ui/components/reader-sheet.js',
   './src/ui/components/ruby-pinyin.js',
   './src/ui/components/state-cards.js',
@@ -119,8 +124,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never cache cloud auth or sync API endpoints
-  if (url.pathname.includes('/auth/v1') || url.pathname.includes('/rest/v1')) {
+  // Never cache cloud auth, sync, or AI coach proxy API endpoints
+  if (
+    url.pathname.includes('/auth/v1') ||
+    url.pathname.includes('/rest/v1') ||
+    url.pathname.startsWith('/api/')
+  ) {
     return;
   }
 

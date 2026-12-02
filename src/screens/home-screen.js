@@ -249,12 +249,18 @@ export function createHomeScreen(options = {}) {
     writeLink.href = '#/writing';
     writeLink.textContent = '✍️ คัดลำดับขีดตัวจีน →';
 
+    const coachLink = document.createElement('a');
+    coachLink.className = 'subroute-link';
+    coachLink.dataset.testid = 'home-coach-link';
+    coachLink.href = '#/coach';
+    coachLink.textContent = '🤖 โค้ชสนทนา AI & วัดโทนเสียง →';
+
     const studyLink = document.createElement('a');
     studyLink.className = 'subroute-link';
     studyLink.href = '#/study';
     studyLink.textContent = '🗂 ทบทวนแฟลชการ์ด →';
 
-    toolsNav.append(examLink, writeLink, studyLink);
+    toolsNav.append(examLink, coachLink, writeLink, studyLink);
     root.appendChild(toolsNav);
   }
 
