@@ -11,6 +11,7 @@ import { createLessonScreen } from './lesson-screen.js';
 import { createWritingScreen } from './writing-screen.js';
 import { createSettingsScreen } from './settings-screen.js';
 import { createExamScreen } from './exam-screen.js';
+import { createReaderScreen } from './reader-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -133,7 +134,9 @@ export function buildRouteTable() {
                     ? () => createSettingsScreen()
                     : spec.path === '/exam'
                       ? ({ query }) => createExamScreen({ level: query?.get('level') || 1 })
-                      : () => createEmptyScreen(spec)
+                      : spec.path === '/reader'
+                        ? () => createReaderScreen()
+                        : () => createEmptyScreen(spec)
     };
   }
   return table;

@@ -112,6 +112,12 @@ export function createDeckService(options) {
     const nowMs = clock();
     const words = await loadWords();
     const wordById = new Map(words.map((w) => [w.id, w]));
+    const savedReaderWords = (await storage.get('reader.savedWords', {})) || {};
+    for (const [id, rw] of Object.entries(savedReaderWords)) {
+      if (!wordById.has(id) && rw && rw.hanzi) {
+        wordById.set(id, rw);
+      }
+    }
     const allCards = await ensureInitialCohort(words, nowMs);
     const dueCards = buildDueQueue(allCards, nowMs, limit);
 
