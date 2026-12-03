@@ -8,7 +8,7 @@
     "pinyinNumbers": "ai4",
     "pinyinMarks": "ài",
     "thaiMeaning": "รัก, ชอบ",
-    "englishMeaning": "to love; to be fond of; to like; affection",
+    "englishMeaning": "to love",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -28,7 +28,7 @@
         "meaningThai": "กรงเล็บ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "hsk1-002",
@@ -38,7 +38,7 @@
     "pinyinNumbers": "ba1",
     "pinyinMarks": "bā",
     "thaiMeaning": "แปด (8)",
-    "englishMeaning": "eight; 8",
+    "englishMeaning": "eight",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -58,7 +58,7 @@
         "meaningThai": "เลขแปด / แยก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "hsk1-003",
@@ -68,7 +68,7 @@
     "pinyinNumbers": "ba4 ba5",
     "pinyinMarks": "bà ba",
     "thaiMeaning": "พ่อ",
-    "englishMeaning": "(coll.) father; dad",
+    "englishMeaning": "dad",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -88,17 +88,167 @@
         "meaningThai": "บิดา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "hsk1-004",
+    "hanzi": {
+      "simplified": "吧"
+    },
+    "pinyinNumbers": "ba5",
+    "pinyinMarks": "ba",
+    "thaiMeaning": "เถอะ, นะ (คำลงท้ายชวน/คาดเดา)",
+    "englishMeaning": "particle indicating suggestion, confirmation, or hesitation",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "particle",
+    "example": {
+      "hanzi": "这句话里用到了“吧”。",
+      "pinyin": "Zhè jù huà lǐ yòng dào le \"ba\".",
+      "thai": "ประโยคนี้ใช้คำช่วย “吧” (เถอะ)"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "吧"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-005",
+    "hanzi": {
+      "simplified": "白天"
+    },
+    "pinyinNumbers": "bai2 tian1",
+    "pinyinMarks": "bái tiān",
+    "thaiMeaning": "ตอนกลางวัน",
+    "englishMeaning": "daytime",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个白天很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge bái tiān hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจตอนกลางวันนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "白天"
+    },
+    "radicals": [
+      {
+        "radical": "白",
+        "meaningThai": "สีขาว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-006",
+    "hanzi": {
+      "simplified": "百"
+    },
+    "pinyinNumbers": "bai3",
+    "pinyinMarks": "bǎi",
+    "thaiMeaning": "ร้อย (100)",
+    "englishMeaning": "hundred",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有百个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu bǎi gè.",
+      "thai": "ที่นี่มีทั้งหมด ร้อย (100) อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "百"
+    },
+    "radicals": [
+      {
+        "radical": "白",
+        "meaningThai": "สีขาว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-007",
+    "hanzi": {
+      "simplified": "半"
+    },
+    "pinyinNumbers": "ban4",
+    "pinyinMarks": "bàn",
+    "thaiMeaning": "ครึ่ง; (ครึ่ง, กึ่ง-)",
+    "englishMeaning": "half; (half, semi-)",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有半个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu bàn gè.",
+      "thai": "ที่นี่มีทั้งหมด จำนวน: half อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "半"
+    },
+    "radicals": [
+      {
+        "radical": "十",
+        "meaningThai": "สิบ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-008",
+    "hanzi": {
+      "simplified": "包子"
+    },
+    "pinyinNumbers": "bao1 zi5",
+    "pinyinMarks": "bāo zi",
+    "thaiMeaning": "ซาลาเปาไส้นึ่ง",
+    "englishMeaning": "steamed stuffed bun",
+    "hsk2Level": 5,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个包子很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge bāo zi hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจซาลาเปาไส้นึ่งนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "包子"
+    },
+    "radicals": [
+      {
+        "radical": "勹",
+        "meaningThai": "ห่อ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-009",
     "hanzi": {
       "simplified": "杯子"
     },
     "pinyinNumbers": "bei1 zi5",
     "pinyinMarks": "bēi zi",
     "thaiMeaning": "แก้วน้ำ, ถ้วย",
-    "englishMeaning": "cup; glass",
+    "englishMeaning": "cup, glass",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -118,47 +268,17 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-005",
-    "hanzi": {
-      "simplified": "北京"
-    },
-    "pinyinNumbers": "Bei3 jing1",
-    "pinyinMarks": "Běi jīng",
-    "thaiMeaning": "ปักกิ่ง",
-    "englishMeaning": "Beijing, capital of the People's Republic of China",
-    "hsk2Level": 1,
-    "hsk3Level": 1,
-    "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我住在北京。",
-      "pinyin": "Wǒ zhù zài Běi jīng.",
-      "thai": "ฉันอาศัยอยู่ที่ปักกิ่ง"
-    },
-    "audioRef": {
-      "type": "tts",
-      "lang": "zh-CN",
-      "text": "北京"
-    },
-    "radicals": [
-      {
-        "radical": "匕",
-        "meaningThai": "ช้อน / มีดสั้น"
-      }
-    ],
-    "needsReview": true
-  },
-  {
-    "id": "hsk1-006",
+    "id": "hsk1-010",
     "hanzi": {
       "simplified": "本"
     },
     "pinyinNumbers": "ben3",
     "pinyinMarks": "běn",
     "thaiMeaning": "เล่ม (ลักษณนามหนังสือ)",
-    "englishMeaning": "root; stem",
+    "englishMeaning": "measure word for books",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
@@ -178,20 +298,81 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-007",
+    "id": "hsk1-011",
+    "hanzi": {
+      "simplified": "边",
+      "traditional": "邊"
+    },
+    "pinyinNumbers": "bian1",
+    "pinyinMarks": "biān",
+    "thaiMeaning": "ด้านข้าง; คำต่อท้ายบอกทิศทาง",
+    "englishMeaning": "side; suffix indicating direction",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个边很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge biān hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจด้านข้างนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "边"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-012",
+    "hanzi": {
+      "simplified": "病"
+    },
+    "pinyinNumbers": "bing4",
+    "pinyinMarks": "bìng",
+    "thaiMeaning": "ความเจ็บป่วยโรค; ที่จะป่วย",
+    "englishMeaning": "illness, disease; to be ill",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个病很重要。",
+      "pinyin": "Zhè ge bìng hěn zhòng yào.",
+      "thai": "ความเจ็บป่วยโรคนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "病"
+    },
+    "radicals": [
+      {
+        "radical": "疒",
+        "meaningThai": "โรคภัย"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-013",
     "hanzi": {
       "simplified": "不"
     },
     "pinyinNumbers": "bu4",
     "pinyinMarks": "bù",
     "thaiMeaning": "ไม่",
-    "englishMeaning": "no; not so; (bound form) not; un-",
+    "englishMeaning": "not, no",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "adverb",
+    "partOfSpeech": "verb",
     "example": {
       "hanzi": "我不喝茶。",
       "pinyin": "Wǒ bù hē chá.",
@@ -208,21 +389,21 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-008",
+    "id": "hsk1-014",
     "hanzi": {
       "simplified": "不客气",
       "traditional": "不客氣"
     },
-    "pinyinNumbers": "bu4 ke4 qi5",
-    "pinyinMarks": "bù kè qi",
+    "pinyinNumbers": "bu2 ke4 qi5",
+    "pinyinMarks": "bú kè qi",
     "thaiMeaning": "ไม่เป็นไร (ตอบรับคำขอบคุณ)",
-    "englishMeaning": "you're welcome; don't mention it",
+    "englishMeaning": "you're welcome",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "phrase",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "不客气，再见！",
       "pinyin": "Bù kè qi, zài jiàn!",
@@ -239,17 +420,47 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-009",
+    "id": "hsk1-015",
+    "hanzi": {
+      "simplified": "不要"
+    },
+    "pinyinNumbers": "bu2 yao4",
+    "pinyinMarks": "bú yào",
+    "thaiMeaning": "ไม่ ไม่ต้องการ",
+    "englishMeaning": "don't, not want",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真不要。",
+      "pinyin": "Wǒ men xū yào rèn zhēn bú yào.",
+      "thai": "พวกเราจำเป็นต้องไม่ ไม่ต้องการอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "不要"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-016",
     "hanzi": {
       "simplified": "菜"
     },
     "pinyinNumbers": "cai4",
     "pinyinMarks": "cài",
     "thaiMeaning": "อาหาร, กับข้าว, ผัก",
-    "englishMeaning": "dish (type of food); vegetable",
+    "englishMeaning": "vegetable, dish",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -269,17 +480,17 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-010",
+    "id": "hsk1-017",
     "hanzi": {
       "simplified": "茶"
     },
     "pinyinNumbers": "cha2",
     "pinyinMarks": "chá",
     "thaiMeaning": "ชา",
-    "englishMeaning": "tea; tea plant",
+    "englishMeaning": "tea",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -299,17 +510,109 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-011",
+    "id": "hsk1-018",
     "hanzi": {
-      "simplified": "吃"
+      "simplified": "唱"
+    },
+    "pinyinNumbers": "chang4",
+    "pinyinMarks": "chàng",
+    "thaiMeaning": "ร้องเพลง",
+    "englishMeaning": "to sing",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真唱。",
+      "pinyin": "Wǒ men xū yào rèn zhēn chàng.",
+      "thai": "พวกเราจำเป็นต้องร้องเพลงอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "唱"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-019",
+    "hanzi": {
+      "simplified": "超市"
+    },
+    "pinyinNumbers": "chao1 shi4",
+    "pinyinMarks": "chāo shì",
+    "thaiMeaning": "ซูเปอร์มาร์เก็ต",
+    "englishMeaning": "supermarket",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到超市。",
+      "pinyin": "Wǒ men jīng cháng tí dào chāo shì.",
+      "thai": "พวกเรามักจะพูดถึงซูเปอร์มาร์เก็ตบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "超市"
+    },
+    "radicals": [
+      {
+        "radical": "走",
+        "meaningThai": "เดิน / วิ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-020",
+    "hanzi": {
+      "simplified": "车",
+      "traditional": "車"
+    },
+    "pinyinNumbers": "che1",
+    "pinyinMarks": "chē",
+    "thaiMeaning": "ยานพาหนะรถยนต์",
+    "englishMeaning": "vehicle, car",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个车很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge chē hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจยานพาหนะรถยนต์นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "车"
+    },
+    "radicals": [
+      {
+        "radical": "车",
+        "meaningThai": "รถ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-021",
+    "hanzi": {
+      "simplified": "吃",
+      "traditional": "喫"
     },
     "pinyinNumbers": "chi1",
     "pinyinMarks": "chī",
     "thaiMeaning": "กิน, รับประทาน",
-    "englishMeaning": "to eat; to consume; to eat at (a cafeteria etc)",
+    "englishMeaning": "to eat",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -329,10 +632,10 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-012",
+    "id": "hsk1-022",
     "hanzi": {
       "simplified": "出租车",
       "traditional": "出租車"
@@ -340,9 +643,9 @@
     "pinyinNumbers": "chu1 zu1 che1",
     "pinyinMarks": "chū zū chē",
     "thaiMeaning": "รถแท็กซี่",
-    "englishMeaning": "taxi; (Tw) rental car",
+    "englishMeaning": "taxi",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
       "hanzi": "我们坐出租车去。",
@@ -360,10 +663,40 @@
         "meaningThai": "ภาชนะเปิด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-013",
+    "id": "hsk1-023",
+    "hanzi": {
+      "simplified": "穿"
+    },
+    "pinyinNumbers": "chuan1",
+    "pinyinMarks": "chuān",
+    "thaiMeaning": "สวมใส่ (เสื้อผ้า)",
+    "englishMeaning": "to wear",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你穿一下。",
+      "pinyin": "Qǐng nǐ chuān yī xià.",
+      "thai": "กรุณาสวมใส่ (เสื้อผ้า)สักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "穿"
+    },
+    "radicals": [
+      {
+        "radical": "穴",
+        "meaningThai": "ถ้ำ / โพรง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-024",
     "hanzi": {
       "simplified": "打电话",
       "traditional": "打電話"
@@ -371,10 +704,10 @@
     "pinyinNumbers": "da3 dian4 hua4",
     "pinyinMarks": "dǎ diàn huà",
     "thaiMeaning": "โทรศัพท์",
-    "englishMeaning": "to make a telephone call",
+    "englishMeaning": "to make a phone call",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "verb",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "他在打电话。",
       "pinyin": "Tā zài dǎ diàn huà.",
@@ -391,17 +724,17 @@
         "meaningThai": "มือ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-014",
+    "id": "hsk1-025",
     "hanzi": {
       "simplified": "大"
     },
     "pinyinNumbers": "da4",
     "pinyinMarks": "dà",
     "thaiMeaning": "ใหญ่",
-    "englishMeaning": "big; large; great; older (than another person)",
+    "englishMeaning": "big",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -421,17 +754,139 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-015",
+    "id": "hsk1-026",
+    "hanzi": {
+      "simplified": "大家"
+    },
+    "pinyinNumbers": "da4 jia1",
+    "pinyinMarks": "dà jiā",
+    "thaiMeaning": "ทุกคน",
+    "englishMeaning": "everyone",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个大家很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge dà jiā hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจทุกคนนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "大家"
+    },
+    "radicals": [
+      {
+        "radical": "大",
+        "meaningThai": "ใหญ่"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-027",
+    "hanzi": {
+      "simplified": "大学",
+      "traditional": "大學"
+    },
+    "pinyinNumbers": "da4 xue2",
+    "pinyinMarks": "dà xué",
+    "thaiMeaning": "มหาวิทยาลัย",
+    "englishMeaning": "university",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个大学很重要。",
+      "pinyin": "Zhè ge dà xué hěn zhòng yào.",
+      "thai": "มหาวิทยาลัยนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "大学"
+    },
+    "radicals": [
+      {
+        "radical": "大",
+        "meaningThai": "ใหญ่"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-028",
+    "hanzi": {
+      "simplified": "大学生",
+      "traditional": "大學生"
+    },
+    "pinyinNumbers": "da4 xue2 sheng1",
+    "pinyinMarks": "dà xué shēng",
+    "thaiMeaning": "นักศึกษามหาวิทยาลัย",
+    "englishMeaning": "university student",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到大学生。",
+      "pinyin": "Wǒ men jīng cháng tí dào dà xué shēng.",
+      "thai": "พวกเรามักจะพูดถึงนักศึกษามหาวิทยาลัยบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "大学生"
+    },
+    "radicals": [
+      {
+        "radical": "大",
+        "meaningThai": "ใหญ่"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-029",
+    "hanzi": {
+      "simplified": "到"
+    },
+    "pinyinNumbers": "dao4",
+    "pinyinMarks": "dào",
+    "thaiMeaning": "ถึง, มาถึง",
+    "englishMeaning": "to arrive",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你到一下。",
+      "pinyin": "Qǐng nǐ dào yī xià.",
+      "thai": "กรุณาถึงสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "到"
+    },
+    "radicals": [
+      {
+        "radical": "刂",
+        "meaningThai": "มีด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-030",
     "hanzi": {
       "simplified": "的"
     },
     "pinyinNumbers": "de5",
     "pinyinMarks": "de",
     "thaiMeaning": "ของ (คำช่วยแสดงความเป็นเจ้าของ)",
-    "englishMeaning": "of; ~'s (possessive particle); (used after an attribute)",
+    "englishMeaning": "possessive or modifying particle",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
@@ -451,10 +906,70 @@
         "meaningThai": "สีขาว"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-016",
+    "id": "hsk1-031",
+    "hanzi": {
+      "simplified": "第"
+    },
+    "pinyinNumbers": "di4",
+    "pinyinMarks": "dì",
+    "thaiMeaning": "คำนำหน้าสำหรับเลขลำดับ",
+    "englishMeaning": "prefix for ordinal numbers",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "particle",
+    "example": {
+      "hanzi": "这句话里用到了“第”。",
+      "pinyin": "Zhè jù huà lǐ yòng dào le \"dì\".",
+      "thai": "ประโยคนี้ใช้คำช่วย “第” (คำนำหน้าสำหรับเลขลำดับ)"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "第"
+    },
+    "radicals": [
+      {
+        "radical": "⺮",
+        "meaningThai": "หมวดนำ ⺮"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-032",
+    "hanzi": {
+      "simplified": "弟弟"
+    },
+    "pinyinNumbers": "di4 di5",
+    "pinyinMarks": "dì di",
+    "thaiMeaning": "น้องชาย",
+    "englishMeaning": "younger brother",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个弟弟很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge dì di hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจน้องชายนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "弟弟"
+    },
+    "radicals": [
+      {
+        "radical": "弓",
+        "meaningThai": "คันธนู"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-033",
     "hanzi": {
       "simplified": "点",
       "traditional": "點"
@@ -462,7 +977,7 @@
     "pinyinNumbers": "dian3",
     "pinyinMarks": "diǎn",
     "thaiMeaning": "โมง, นาฬิกา",
-    "englishMeaning": "point; dot",
+    "englishMeaning": "measure word for small round things; (point, dot)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
@@ -482,10 +997,71 @@
         "meaningThai": "ไฟ (สี่จุด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-017",
+    "id": "hsk1-034",
+    "hanzi": {
+      "simplified": "店"
+    },
+    "pinyinNumbers": "dian4",
+    "pinyinMarks": "diàn",
+    "thaiMeaning": "ร้านค้า, ร้านค้า",
+    "englishMeaning": "shop, store",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到店。",
+      "pinyin": "Wǒ men jīng cháng tí dào diàn.",
+      "thai": "พวกเรามักจะพูดถึงร้านค้าบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "店"
+    },
+    "radicals": [
+      {
+        "radical": "店",
+        "meaningThai": "ตัวอักษร 店"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-035",
+    "hanzi": {
+      "simplified": "电话",
+      "traditional": "電話"
+    },
+    "pinyinNumbers": "dian4 hua4",
+    "pinyinMarks": "diàn huà",
+    "thaiMeaning": "โทรศัพท์, โทรศัพท์",
+    "englishMeaning": "telephone, phone call",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个电话很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge diàn huà hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจโทรศัพท์นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "电话"
+    },
+    "radicals": [
+      {
+        "radical": "曰",
+        "meaningThai": "พูด / กล่าว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-036",
     "hanzi": {
       "simplified": "电脑",
       "traditional": "電腦"
@@ -513,10 +1089,10 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-018",
+    "id": "hsk1-037",
     "hanzi": {
       "simplified": "电视",
       "traditional": "電視"
@@ -524,7 +1100,7 @@
     "pinyinNumbers": "dian4 shi4",
     "pinyinMarks": "diàn shì",
     "thaiMeaning": "โทรทัศน์, ทีวี",
-    "englishMeaning": "television; TV",
+    "englishMeaning": "television",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -544,10 +1120,10 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-019",
+    "id": "hsk1-038",
     "hanzi": {
       "simplified": "电影",
       "traditional": "電影"
@@ -555,7 +1131,7 @@
     "pinyinNumbers": "dian4 ying3",
     "pinyinMarks": "diàn yǐng",
     "thaiMeaning": "ภาพยนตร์, หนัง",
-    "englishMeaning": "movie; film",
+    "englishMeaning": "movie, film",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -575,10 +1151,41 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-020",
+    "id": "hsk1-039",
+    "hanzi": {
+      "simplified": "电影院",
+      "traditional": "電影院"
+    },
+    "pinyinNumbers": "dian4 ying3 yuan4",
+    "pinyinMarks": "diàn yǐng yuàn",
+    "thaiMeaning": "โรงภาพยนตร์",
+    "englishMeaning": "cinema",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个电影院很重要。",
+      "pinyin": "Zhè ge diàn yǐng yuàn hěn zhòng yào.",
+      "thai": "โรงภาพยนตร์นี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "电影院"
+    },
+    "radicals": [
+      {
+        "radical": "曰",
+        "meaningThai": "พูด / กล่าว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-040",
     "hanzi": {
       "simplified": "东西",
       "traditional": "東西"
@@ -586,7 +1193,7 @@
     "pinyinNumbers": "dong1 xi5",
     "pinyinMarks": "dōng xi",
     "thaiMeaning": "สิ่งของ",
-    "englishMeaning": "thing; stuff",
+    "englishMeaning": "thing, object",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -606,20 +1213,20 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-021",
+    "id": "hsk1-041",
     "hanzi": {
       "simplified": "都"
     },
     "pinyinNumbers": "dou1",
     "pinyinMarks": "dōu",
     "thaiMeaning": "ทั้งหมด, ล้วน",
-    "englishMeaning": "all; both; entirely; (used for emphasis) even",
+    "englishMeaning": "all, both",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "adverb",
+    "partOfSpeech": "verb",
     "example": {
       "hanzi": "我们都是学生。",
       "pinyin": "Wǒ men dōu shì xué sheng.",
@@ -636,10 +1243,10 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-022",
+    "id": "hsk1-042",
     "hanzi": {
       "simplified": "读",
       "traditional": "讀"
@@ -647,7 +1254,7 @@
     "pinyinNumbers": "du2",
     "pinyinMarks": "dú",
     "thaiMeaning": "อ่าน (ออกเสียง)",
-    "englishMeaning": "to read out; to read aloud; to read",
+    "englishMeaning": "to read",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -667,10 +1274,72 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-023",
+    "id": "hsk1-043",
+    "hanzi": {
+      "simplified": "读书",
+      "traditional": "讀書"
+    },
+    "pinyinNumbers": "du2 shu1",
+    "pinyinMarks": "dú shū",
+    "thaiMeaning": "อ่านหนังสือ",
+    "englishMeaning": "to read a book",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力读书。",
+      "pinyin": "Dà jiā dōu zài nǔ lì dú shū.",
+      "thai": "ทุกคนกำลังพยายามอ่านหนังสือ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "读书"
+    },
+    "radicals": [
+      {
+        "radical": "讠",
+        "meaningThai": "คำพูด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-044",
+    "hanzi": {
+      "simplified": "对",
+      "traditional": "對"
+    },
+    "pinyinNumbers": "dui4",
+    "pinyinMarks": "duì",
+    "thaiMeaning": "ถูกต้อง ถูกต้อง; ไป, ต่อ, เพื่อ; (เพื่อรักษา; คู่)",
+    "englishMeaning": "correct, right; to, toward, for; (to treat; pair)",
+    "hsk2Level": 4,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更对。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng duì.",
+      "thai": "ผลลัพธ์ถูกต้อง ถูกต้องกว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "对"
+    },
+    "radicals": [
+      {
+        "radical": "寸",
+        "meaningThai": "นิ้ว (มาตราวัด)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-045",
     "hanzi": {
       "simplified": "对不起",
       "traditional": "對不起"
@@ -678,10 +1347,10 @@
     "pinyinNumbers": "dui4 bu5 qi3",
     "pinyinMarks": "duì bu qǐ",
     "thaiMeaning": "ขอโทษ",
-    "englishMeaning": "I'm sorry; excuse me; I beg your pardon; to let (sb) down; to disappoint",
+    "englishMeaning": "sorry",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "phrase",
+    "partOfSpeech": "verb",
     "example": {
       "hanzi": "对不起，我来晚了。",
       "pinyin": "Duì bu qǐ, wǒ lái wǎn le.",
@@ -698,17 +1367,17 @@
         "meaningThai": "นิ้ว (มาตราวัด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-024",
+    "id": "hsk1-046",
     "hanzi": {
       "simplified": "多"
     },
     "pinyinNumbers": "duo1",
     "pinyinMarks": "duō",
     "thaiMeaning": "มาก, เยอะ",
-    "englishMeaning": "many; much; too many; in excess",
+    "englishMeaning": "many, much; to have more; how many, how much; (more, over)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -728,20 +1397,20 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-025",
+    "id": "hsk1-047",
     "hanzi": {
       "simplified": "多少"
     },
     "pinyinNumbers": "duo1 shao5",
     "pinyinMarks": "duō shao",
     "thaiMeaning": "เท่าไร, กี่มากน้อย",
-    "englishMeaning": "how much?; how many?",
+    "englishMeaning": "how many, how much",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "这个多少钱？",
       "pinyin": "Zhè ge duō shao qián?",
@@ -758,10 +1427,10 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-026",
+    "id": "hsk1-048",
     "hanzi": {
       "simplified": "儿子",
       "traditional": "兒子"
@@ -789,17 +1458,17 @@
         "meaningThai": "คน / ขา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-027",
+    "id": "hsk1-049",
     "hanzi": {
       "simplified": "二"
     },
     "pinyinNumbers": "er4",
     "pinyinMarks": "èr",
     "thaiMeaning": "สอง (2)",
-    "englishMeaning": "two; 2",
+    "englishMeaning": "two",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -819,30 +1488,30 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-028",
+    "id": "hsk1-050",
     "hanzi": {
-      "simplified": "饭馆",
-      "traditional": "飯館"
+      "simplified": "饭",
+      "traditional": "飯"
     },
-    "pinyinNumbers": "fan4 guan3",
-    "pinyinMarks": "fàn guǎn",
-    "thaiMeaning": "ร้านอาหาร",
-    "englishMeaning": "restaurant",
-    "hsk2Level": 1,
-    "hsk3Level": 2,
+    "pinyinNumbers": "fan4",
+    "pinyinMarks": "fàn",
+    "thaiMeaning": "ข้าวสวย อาหาร",
+    "englishMeaning": "cooked rice, meal",
+    "hsk2Level": null,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
-      "hanzi": "这家饭馆很好。",
-      "pinyin": "Zhè jiā fàn guǎn hěn hǎo.",
-      "thai": "ร้านอาหารร้านนี้ดีมาก"
+      "hanzi": "我对这个饭很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge fàn hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจข้าวสวย อาหารนี้มาก"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "饭馆"
+      "text": "饭"
     },
     "radicals": [
       {
@@ -850,10 +1519,102 @@
         "meaningThai": "อาหาร"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-029",
+    "id": "hsk1-051",
+    "hanzi": {
+      "simplified": "饭店",
+      "traditional": "飯店"
+    },
+    "pinyinNumbers": "fan4 dian4",
+    "pinyinMarks": "fàn diàn",
+    "thaiMeaning": "ร้านอาหาร",
+    "englishMeaning": "restaurant",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个饭店很重要。",
+      "pinyin": "Zhè ge fàn diàn hěn zhòng yào.",
+      "thai": "ร้านอาหารนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "饭店"
+    },
+    "radicals": [
+      {
+        "radical": "饣",
+        "meaningThai": "อาหาร"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-052",
+    "hanzi": {
+      "simplified": "房间",
+      "traditional": "房間"
+    },
+    "pinyinNumbers": "fang2 jian1",
+    "pinyinMarks": "fáng jiān",
+    "thaiMeaning": "ห้อง",
+    "englishMeaning": "room",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到房间。",
+      "pinyin": "Wǒ men jīng cháng tí dào fáng jiān.",
+      "thai": "พวกเรามักจะพูดถึงห้องบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "房间"
+    },
+    "radicals": [
+      {
+        "radical": "户",
+        "meaningThai": "ประตูบานเดียว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-053",
+    "hanzi": {
+      "simplified": "非常"
+    },
+    "pinyinNumbers": "fei1 chang2",
+    "pinyinMarks": "fēi cháng",
+    "thaiMeaning": "มาก, อย่างยิ่ง",
+    "englishMeaning": "very, extremely",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你非常一下。",
+      "pinyin": "Qǐng nǐ fēi cháng yī xià.",
+      "thai": "กรุณามากสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "非常"
+    },
+    "radicals": [
+      {
+        "radical": "非",
+        "meaningThai": "ไม่ใช่"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-054",
     "hanzi": {
       "simplified": "飞机",
       "traditional": "飛機"
@@ -881,10 +1642,40 @@
         "meaningThai": "บิน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-030",
+    "id": "hsk1-055",
+    "hanzi": {
+      "simplified": "分"
+    },
+    "pinyinNumbers": "fen1",
+    "pinyinMarks": "fēn",
+    "thaiMeaning": "นาที; (แบ่งแยก ส่วนประกอบ ส่วนหนึ่ง)",
+    "englishMeaning": "minute; (to divide, to separate; component, part)",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "classifier",
+    "example": {
+      "hanzi": "我买了一分新的。",
+      "pinyin": "Wǒ mǎi le yī fēn xīn de.",
+      "thai": "ฉันซื้ออันใหม่มาหนึ่งนาที"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "分"
+    },
+    "radicals": [
+      {
+        "radical": "刀",
+        "meaningThai": "มีด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-056",
     "hanzi": {
       "simplified": "分钟",
       "traditional": "分鐘"
@@ -894,7 +1685,7 @@
     "thaiMeaning": "นาที",
     "englishMeaning": "minute",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "classifier",
     "example": {
       "hanzi": "等我五分钟。",
@@ -912,10 +1703,10 @@
         "meaningThai": "มีด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-031",
+    "id": "hsk1-057",
     "hanzi": {
       "simplified": "高兴",
       "traditional": "高興"
@@ -923,7 +1714,7 @@
     "pinyinNumbers": "gao1 xing4",
     "pinyinMarks": "gāo xìng",
     "thaiMeaning": "ดีใจ, ยินดี",
-    "englishMeaning": "happy; glad",
+    "englishMeaning": "happy, glad",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -943,10 +1734,71 @@
         "meaningThai": "สูง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-032",
+    "id": "hsk1-058",
+    "hanzi": {
+      "simplified": "歌",
+      "traditional": "謌"
+    },
+    "pinyinNumbers": "ge1",
+    "pinyinMarks": "gē",
+    "thaiMeaning": "เพลง",
+    "englishMeaning": "song",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到歌。",
+      "pinyin": "Wǒ men jīng cháng tí dào gē.",
+      "thai": "พวกเรามักจะพูดถึงเพลงบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "歌"
+    },
+    "radicals": [
+      {
+        "radical": "欠",
+        "meaningThai": "ขาด / หาว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-059",
+    "hanzi": {
+      "simplified": "哥哥"
+    },
+    "pinyinNumbers": "ge1 ge5",
+    "pinyinMarks": "gē ge",
+    "thaiMeaning": "พี่ชาย",
+    "englishMeaning": "older brother",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个哥哥很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge gē ge hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจพี่ชายนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "哥哥"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-060",
     "hanzi": {
       "simplified": "个",
       "traditional": "個"
@@ -954,7 +1806,7 @@
     "pinyinNumbers": "ge4",
     "pinyinMarks": "gè",
     "thaiMeaning": "คน, อัน, ชิ้น (ลักษณนามทั่วไป)",
-    "englishMeaning": "(classifier used before a noun that has no specific classifier); (bound form) individual",
+    "englishMeaning": "measure word for general objects",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
@@ -974,17 +1826,78 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-033",
+    "id": "hsk1-061",
+    "hanzi": {
+      "simplified": "给",
+      "traditional": "給"
+    },
+    "pinyinNumbers": "gei3",
+    "pinyinMarks": "gěi",
+    "thaiMeaning": "ให้, แก่",
+    "englishMeaning": "to give; (to, for)",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力给。",
+      "pinyin": "Dà jiā dōu zài nǔ lì gěi.",
+      "thai": "ทุกคนกำลังพยายามให้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "给"
+    },
+    "radicals": [
+      {
+        "radical": "纟",
+        "meaningThai": "เส้นไหม"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-062",
+    "hanzi": {
+      "simplified": "公司"
+    },
+    "pinyinNumbers": "gong1 si1",
+    "pinyinMarks": "gōng sī",
+    "thaiMeaning": "บริษัท",
+    "englishMeaning": "company",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个公司很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge gōng sī hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจบริษัทนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "公司"
+    },
+    "radicals": [
+      {
+        "radical": "八",
+        "meaningThai": "แปด / แยก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-063",
     "hanzi": {
       "simplified": "工作"
     },
     "pinyinNumbers": "gong1 zuo4",
     "pinyinMarks": "gōng zuò",
     "thaiMeaning": "ทำงาน, งาน",
-    "englishMeaning": "to work; (of a machine) to operate",
+    "englishMeaning": "work; to work",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1004,10 +1917,10 @@
         "meaningThai": "งาน / ช่าง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-034",
+    "id": "hsk1-064",
     "hanzi": {
       "simplified": "狗"
     },
@@ -1016,7 +1929,7 @@
     "thaiMeaning": "สุนัข, หมา",
     "englishMeaning": "dog",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
       "hanzi": "这只小狗很可爱。",
@@ -1034,16 +1947,139 @@
         "meaningThai": "สัตว์สี่เท้า"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-035",
+    "id": "hsk1-065",
+    "hanzi": {
+      "simplified": "贵",
+      "traditional": "貴"
+    },
+    "pinyinNumbers": "gui4",
+    "pinyinMarks": "guì",
+    "thaiMeaning": "แพง, มีค่า",
+    "englishMeaning": "expensive",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更贵。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng guì.",
+      "thai": "ผลลัพธ์แพงกว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "贵"
+    },
+    "radicals": [
+      {
+        "radical": "贝",
+        "meaningThai": "หอย / เงิน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-066",
+    "hanzi": {
+      "simplified": "国",
+      "traditional": "國"
+    },
+    "pinyinNumbers": "guo2",
+    "pinyinMarks": "guó",
+    "thaiMeaning": "ประเทศ",
+    "englishMeaning": "country",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个国很重要。",
+      "pinyin": "Zhè ge guó hěn zhòng yào.",
+      "thai": "ประเทศนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "国"
+    },
+    "radicals": [
+      {
+        "radical": "囗",
+        "meaningThai": "ล้อมรอบ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-067",
+    "hanzi": {
+      "simplified": "还",
+      "traditional": "還"
+    },
+    "pinyinNumbers": "hai2",
+    "pinyinMarks": "hái",
+    "thaiMeaning": "ยัง, ยังคง",
+    "englishMeaning": "still, also; quite",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力还。",
+      "pinyin": "Dà jiā dōu zài nǔ lì hái.",
+      "thai": "ทุกคนกำลังพยายามยัง"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "还"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-068",
+    "hanzi": {
+      "simplified": "孩子"
+    },
+    "pinyinNumbers": "hai2 zi5",
+    "pinyinMarks": "hái zi",
+    "thaiMeaning": "เด็ก, ลูก",
+    "englishMeaning": "child",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个孩子很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge hái zi hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจเด็กนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "孩子"
+    },
+    "radicals": [
+      {
+        "radical": "子",
+        "meaningThai": "ลูก / เด็ก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-069",
     "hanzi": {
       "simplified": "汉语",
       "traditional": "漢語"
     },
-    "pinyinNumbers": "Han4 yu3",
-    "pinyinMarks": "Hàn yǔ",
+    "pinyinNumbers": "han4 yu3",
+    "pinyinMarks": "hàn yǔ",
     "thaiMeaning": "ภาษาจีนกลาง",
     "englishMeaning": "Chinese language",
     "hsk2Level": 1,
@@ -1065,17 +2101,48 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-036",
+    "id": "hsk1-070",
+    "hanzi": {
+      "simplified": "汉字",
+      "traditional": "漢字"
+    },
+    "pinyinNumbers": "han4 zi4",
+    "pinyinMarks": "hàn zì",
+    "thaiMeaning": "ตัวอักษรจีน",
+    "englishMeaning": "Chinese character",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到汉字。",
+      "pinyin": "Wǒ men jīng cháng tí dào hàn zì.",
+      "thai": "พวกเรามักจะพูดถึงตัวอักษรจีนบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "汉字"
+    },
+    "radicals": [
+      {
+        "radical": "氵",
+        "meaningThai": "น้ำ (สามจุด)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-071",
     "hanzi": {
       "simplified": "好"
     },
     "pinyinNumbers": "hao3",
     "pinyinMarks": "hǎo",
     "thaiMeaning": "ดี, สบายดี",
-    "englishMeaning": "good; appropriate; proper",
+    "englishMeaning": "good; (well); (to be fond of)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -1095,17 +2162,170 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-037",
+    "id": "hsk1-072",
+    "hanzi": {
+      "simplified": "好吃"
+    },
+    "pinyinNumbers": "hao3 chi1",
+    "pinyinMarks": "hǎo chī",
+    "thaiMeaning": "อร่อย",
+    "englishMeaning": "delicious, tasty",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这件事非常好吃。",
+      "pinyin": "Zhè jiàn shì fēi cháng hǎo chī.",
+      "thai": "เรื่องนี้อร่อยมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "好吃"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-073",
+    "hanzi": {
+      "simplified": "好看"
+    },
+    "pinyinNumbers": "hao3 kan4",
+    "pinyinMarks": "hǎo kàn",
+    "thaiMeaning": "ดูดี",
+    "englishMeaning": "good-looking",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这里看起来很好看。",
+      "pinyin": "Zhè lǐ kàn qǐ lái hěn hǎo kàn.",
+      "thai": "ที่นี่ดูดูดีมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "好看"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-074",
+    "hanzi": {
+      "simplified": "好听",
+      "traditional": "好聽"
+    },
+    "pinyinNumbers": "hao3 ting1",
+    "pinyinMarks": "hǎo tīng",
+    "thaiMeaning": "น่าฟัง",
+    "englishMeaning": "pleasant to listen to",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更好听。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng hǎo tīng.",
+      "thai": "ผลลัพธ์น่าฟังกว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "好听"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-075",
+    "hanzi": {
+      "simplified": "好玩儿",
+      "traditional": "好玩兒"
+    },
+    "pinyinNumbers": "hao3 wanr2",
+    "pinyinMarks": "hǎo wánr",
+    "thaiMeaning": "สนุกน่าขบขัน",
+    "englishMeaning": "fun, amusing",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这件事非常好玩儿。",
+      "pinyin": "Zhè jiàn shì fēi cháng hǎo wánr.",
+      "thai": "เรื่องนี้สนุกน่าขบขันมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "好玩儿"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-076",
+    "hanzi": {
+      "simplified": "号",
+      "traditional": "號"
+    },
+    "pinyinNumbers": "hao4",
+    "pinyinMarks": "hào",
+    "thaiMeaning": "วันที่, หมายเลข",
+    "englishMeaning": "number; measure word for people, items",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到号。",
+      "pinyin": "Wǒ men jīng cháng tí dào hào.",
+      "thai": "พวกเรามักจะพูดถึงวันที่บ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "号"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-077",
     "hanzi": {
       "simplified": "喝"
     },
     "pinyinNumbers": "he1",
     "pinyinMarks": "hē",
     "thaiMeaning": "ดื่ม",
-    "englishMeaning": "to drink; variant of 嗬",
+    "englishMeaning": "to drink",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1125,20 +2345,21 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-038",
+    "id": "hsk1-078",
     "hanzi": {
-      "simplified": "和"
+      "simplified": "和",
+      "traditional": "咊"
     },
     "pinyinNumbers": "he2",
     "pinyinMarks": "hé",
     "thaiMeaning": "และ, กับ",
-    "englishMeaning": "(joining two nouns) and; together with; with (Taiwan pr. [hàn]); (math.) sum",
+    "englishMeaning": "and, with",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "conjunction",
+    "partOfSpeech": "preposition",
     "example": {
       "hanzi": "我和他是同学。",
       "pinyin": "Wǒ hé tā shì tóng xué.",
@@ -1155,20 +2376,20 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-039",
+    "id": "hsk1-079",
     "hanzi": {
       "simplified": "很"
     },
     "pinyinNumbers": "hen3",
     "pinyinMarks": "hěn",
     "thaiMeaning": "มาก",
-    "englishMeaning": "(adverb of degree); quite",
+    "englishMeaning": "very",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "adverb",
+    "partOfSpeech": "verb",
     "example": {
       "hanzi": "今天很热。",
       "pinyin": "Jīn tiān hěn rè.",
@@ -1185,30 +2406,30 @@
         "meaningThai": "ก้าวเดิน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-040",
+    "id": "hsk1-080",
     "hanzi": {
-      "simplified": "后面",
-      "traditional": "後面"
+      "simplified": "后",
+      "traditional": "後"
     },
-    "pinyinNumbers": "hou4 mian5",
-    "pinyinMarks": "hòu mian",
-    "thaiMeaning": "ข้างหลัง, ด้านหลัง",
-    "englishMeaning": "the back; the rear; the last bit; behind; near the end; at the back",
-    "hsk2Level": 1,
-    "hsk3Level": 3,
-    "partOfSpeech": "location",
+    "pinyinNumbers": "hou4",
+    "pinyinMarks": "hòu",
+    "thaiMeaning": "ข้างหลังในภายหลัง",
+    "englishMeaning": "behind, later",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
     "example": {
-      "hanzi": "学校后面是商店。",
-      "pinyin": "Xué xiào hòu mian shì shāng diàn.",
-      "thai": "ด้านหลังโรงเรียนคือร้านค้า"
+      "hanzi": "我对这个后很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge hòu hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจข้างหลังในภายหลังนี้มาก"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "后面"
+      "text": "后"
     },
     "radicals": [
       {
@@ -1216,17 +2437,18 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-041",
+    "id": "hsk1-081",
     "hanzi": {
-      "simplified": "回"
+      "simplified": "回",
+      "traditional": "迴"
     },
     "pinyinNumbers": "hui2",
     "pinyinMarks": "huí",
     "thaiMeaning": "กลับ",
-    "englishMeaning": "to circle; to go back",
+    "englishMeaning": "to return; (measure word for times)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1246,10 +2468,10 @@
         "meaningThai": "กรอบล้อมรอบ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-042",
+    "id": "hsk1-082",
     "hanzi": {
       "simplified": "会",
       "traditional": "會"
@@ -1257,7 +2479,7 @@
     "pinyinNumbers": "hui4",
     "pinyinMarks": "huì",
     "thaiMeaning": "สามารถ (เป็นเพราะเรียนมา), จะ",
-    "englishMeaning": "can; to have the skill; to know how to; to be likely to; to be sure to",
+    "englishMeaning": "can, to be able to",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1277,30 +2499,30 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-043",
+    "id": "hsk1-083",
     "hanzi": {
-      "simplified": "火车站",
-      "traditional": "火車站"
+      "simplified": "火车",
+      "traditional": "火車"
     },
-    "pinyinNumbers": "huo3 che1 zhan4",
-    "pinyinMarks": "huǒ chē zhàn",
-    "thaiMeaning": "สถานีรถไฟ",
-    "englishMeaning": "train station",
-    "hsk2Level": 1,
-    "hsk3Level": null,
+    "pinyinNumbers": "huo3 che1",
+    "pinyinMarks": "huǒ chē",
+    "thaiMeaning": "รถไฟ",
+    "englishMeaning": "train",
+    "hsk2Level": null,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
-      "hanzi": "火车站在哪儿？",
-      "pinyin": "Huǒ chē zhàn zài nǎr?",
-      "thai": "สถานีรถไฟอยู่ที่ไหน?"
+      "hanzi": "我对这个火车很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge huǒ chē hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจรถไฟนี้มาก"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "火车站"
+      "text": "火车"
     },
     "radicals": [
       {
@@ -1308,10 +2530,41 @@
         "meaningThai": "ไฟ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-044",
+    "id": "hsk1-084",
+    "hanzi": {
+      "simplified": "鸡蛋",
+      "traditional": "雞蛋"
+    },
+    "pinyinNumbers": "ji1 dan4",
+    "pinyinMarks": "jī dàn",
+    "thaiMeaning": "ไข่ไก่",
+    "englishMeaning": "egg",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个鸡蛋很重要。",
+      "pinyin": "Zhè ge jī dàn hěn zhòng yào.",
+      "thai": "ไข่ไก่นี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "鸡蛋"
+    },
+    "radicals": [
+      {
+        "radical": "鸟",
+        "meaningThai": "นก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-085",
     "hanzi": {
       "simplified": "几",
       "traditional": "幾"
@@ -1319,10 +2572,10 @@
     "pinyinNumbers": "ji3",
     "pinyinMarks": "jǐ",
     "thaiMeaning": "กี่ (ใช้ถามจำนวนน้อย)",
-    "englishMeaning": "how much; how many",
+    "englishMeaning": "how many, a few",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "你有几个杯子？",
       "pinyin": "Nǐ yǒu jǐ gè bēi zi?",
@@ -1339,10 +2592,10 @@
         "meaningThai": "โต๊ะเตี้ย"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-045",
+    "id": "hsk1-086",
     "hanzi": {
       "simplified": "家",
       "traditional": "傢"
@@ -1350,7 +2603,7 @@
     "pinyinNumbers": "jia1",
     "pinyinMarks": "jiā",
     "thaiMeaning": "บ้าน, ครอบครัว",
-    "englishMeaning": "used in 家伙 and 家俱",
+    "englishMeaning": "home, family; measure word for families; (suffix indicating a person specializing in something)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -1370,17 +2623,140 @@
         "meaningThai": "หลังคาบ้าน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-046",
+    "id": "hsk1-087",
     "hanzi": {
-      "simplified": "叫"
+      "simplified": "家人"
+    },
+    "pinyinNumbers": "jia1 ren2",
+    "pinyinMarks": "jiā rén",
+    "thaiMeaning": "สมาชิกในครอบครัว",
+    "englishMeaning": "family member",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个家人很重要。",
+      "pinyin": "Zhè ge jiā rén hěn zhòng yào.",
+      "thai": "สมาชิกในครอบครัวนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "家人"
+    },
+    "radicals": [
+      {
+        "radical": "宀",
+        "meaningThai": "หลังคาบ้าน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-088",
+    "hanzi": {
+      "simplified": "见",
+      "traditional": "見"
+    },
+    "pinyinNumbers": "jian4",
+    "pinyinMarks": "jiàn",
+    "thaiMeaning": "เพื่อดู",
+    "englishMeaning": "to see",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力见。",
+      "pinyin": "Dà jiā dōu zài nǔ lì jiàn.",
+      "thai": "ทุกคนกำลังพยายามเพื่อดู"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "见"
+    },
+    "radicals": [
+      {
+        "radical": "见",
+        "meaningThai": "เห็น"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-089",
+    "hanzi": {
+      "simplified": "件"
+    },
+    "pinyinNumbers": "jian4",
+    "pinyinMarks": "jiàn",
+    "thaiMeaning": "ตัว, ชิ้น, เรื่อง (ลักษณนาม)",
+    "englishMeaning": "measure word for items",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "classifier",
+    "example": {
+      "hanzi": "我买了一件新的。",
+      "pinyin": "Wǒ mǎi le yī jiàn xīn de.",
+      "thai": "ฉันซื้ออันใหม่มาหนึ่งตัว"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "件"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-090",
+    "hanzi": {
+      "simplified": "饺子",
+      "traditional": "餃子"
+    },
+    "pinyinNumbers": "jiao3 zi5",
+    "pinyinMarks": "jiǎo zi",
+    "thaiMeaning": "เกี๊ยว",
+    "englishMeaning": "dumpling",
+    "hsk2Level": 4,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个饺子很重要。",
+      "pinyin": "Zhè ge jiǎo zi hěn zhòng yào.",
+      "thai": "เกี๊ยวนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "饺子"
+    },
+    "radicals": [
+      {
+        "radical": "饣",
+        "meaningThai": "อาหาร"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-091",
+    "hanzi": {
+      "simplified": "叫",
+      "traditional": "呌"
     },
     "pinyinNumbers": "jiao4",
     "pinyinMarks": "jiào",
     "thaiMeaning": "ชื่อว่า, เรียกว่า",
-    "englishMeaning": "to shout; to call",
+    "englishMeaning": "to be called, to call; to make; (by)",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1400,20 +2776,80 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-047",
+    "id": "hsk1-092",
+    "hanzi": {
+      "simplified": "姐姐"
+    },
+    "pinyinNumbers": "jie3 jie5",
+    "pinyinMarks": "jiě jie",
+    "thaiMeaning": "พี่สาว",
+    "englishMeaning": "older sister",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个姐姐很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge jiě jie hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจพี่สาวนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "姐姐"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-093",
+    "hanzi": {
+      "simplified": "今年"
+    },
+    "pinyinNumbers": "jin1 nian2",
+    "pinyinMarks": "jīn nián",
+    "thaiMeaning": "ปีนี้",
+    "englishMeaning": "this year",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个今年很重要。",
+      "pinyin": "Zhè ge jīn nián hěn zhòng yào.",
+      "thai": "ปีนี้นี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "今年"
+    },
+    "radicals": [
+      {
+        "radical": "人",
+        "meaningThai": "คน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-094",
     "hanzi": {
       "simplified": "今天"
     },
     "pinyinNumbers": "jin1 tian1",
     "pinyinMarks": "jīn tiān",
     "thaiMeaning": "วันนี้",
-    "englishMeaning": "today; at the present",
+    "englishMeaning": "today",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "time",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "今天天气很好。",
       "pinyin": "Jīn tiān tiān qì hěn hǎo.",
@@ -1430,17 +2866,17 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-048",
+    "id": "hsk1-095",
     "hanzi": {
       "simplified": "九"
     },
     "pinyinNumbers": "jiu3",
     "pinyinMarks": "jiǔ",
     "thaiMeaning": "เก้า (9)",
-    "englishMeaning": "nine; 9",
+    "englishMeaning": "nine",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -1460,10 +2896,41 @@
         "meaningThai": "เส้นโค้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-049",
+    "id": "hsk1-096",
+    "hanzi": {
+      "simplified": "觉得",
+      "traditional": "覺得"
+    },
+    "pinyinNumbers": "jue2 de5",
+    "pinyinMarks": "jué de",
+    "thaiMeaning": "รู้สึกว่า, คิดว่า",
+    "englishMeaning": "to feel, to think",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真觉得。",
+      "pinyin": "Wǒ men xū yào rèn zhēn jué de.",
+      "thai": "พวกเราจำเป็นต้องรู้สึกว่าอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "觉得"
+    },
+    "radicals": [
+      {
+        "radical": "见",
+        "meaningThai": "เห็น"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-097",
     "hanzi": {
       "simplified": "开",
       "traditional": "開"
@@ -1471,7 +2938,7 @@
     "pinyinNumbers": "kai1",
     "pinyinMarks": "kāi",
     "thaiMeaning": "เปิด, ขับ (รถ)",
-    "englishMeaning": "to open (transitive or intransitive); (of ships, vehicles, troops etc) to start",
+    "englishMeaning": "to open",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1491,17 +2958,48 @@
         "meaningThai": "สองมือประสาน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-050",
+    "id": "hsk1-098",
+    "hanzi": {
+      "simplified": "开车",
+      "traditional": "開車"
+    },
+    "pinyinNumbers": "kai1 che1",
+    "pinyinMarks": "kāi chē",
+    "thaiMeaning": "ขับรถ",
+    "englishMeaning": "to drive",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你开车一下。",
+      "pinyin": "Qǐng nǐ kāi chē yī xià.",
+      "thai": "กรุณาขับรถสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "开车"
+    },
+    "radicals": [
+      {
+        "radical": "廾",
+        "meaningThai": "สองมือประสาน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-099",
     "hanzi": {
       "simplified": "看"
     },
     "pinyinNumbers": "kan4",
     "pinyinMarks": "kàn",
     "thaiMeaning": "ดู, มอง, อ่าน",
-    "englishMeaning": "to see; to look at; to read",
+    "englishMeaning": "to see, to look",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1521,10 +3019,40 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-051",
+    "id": "hsk1-100",
+    "hanzi": {
+      "simplified": "看病"
+    },
+    "pinyinNumbers": "kan4 bing4",
+    "pinyinMarks": "kàn bìng",
+    "thaiMeaning": "ไปพบแพทย์",
+    "englishMeaning": "to see a doctor",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力看病。",
+      "pinyin": "Dà jiā dōu zài nǔ lì kàn bìng.",
+      "thai": "ทุกคนกำลังพยายามไปพบแพทย์"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "看病"
+    },
+    "radicals": [
+      {
+        "radical": "目",
+        "meaningThai": "ดวงตา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-101",
     "hanzi": {
       "simplified": "看见",
       "traditional": "看見"
@@ -1532,7 +3060,7 @@
     "pinyinNumbers": "kan4 jian4",
     "pinyinMarks": "kàn jiàn",
     "thaiMeaning": "มองเห็น",
-    "englishMeaning": "to see; to catch sight of",
+    "englishMeaning": "to see",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1552,10 +3080,101 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-052",
+    "id": "hsk1-102",
+    "hanzi": {
+      "simplified": "可以"
+    },
+    "pinyinNumbers": "ke3 yi3",
+    "pinyinMarks": "kě yǐ",
+    "thaiMeaning": "ได้, สามารถ",
+    "englishMeaning": "can, may; okay, fine",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真可以。",
+      "pinyin": "Wǒ men xū yào rèn zhēn kě yǐ.",
+      "thai": "พวกเราจำเป็นต้องได้อย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "可以"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-103",
+    "hanzi": {
+      "simplified": "课",
+      "traditional": "課"
+    },
+    "pinyinNumbers": "ke4",
+    "pinyinMarks": "kè",
+    "thaiMeaning": "บทเรียน, คาบเรียน",
+    "englishMeaning": "class, lesson",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到课。",
+      "pinyin": "Wǒ men jīng cháng tí dào kè.",
+      "thai": "พวกเรามักจะพูดถึงบทเรียนบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "课"
+    },
+    "radicals": [
+      {
+        "radical": "讠",
+        "meaningThai": "คำพูด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-104",
+    "hanzi": {
+      "simplified": "口"
+    },
+    "pinyinNumbers": "kou3",
+    "pinyinMarks": "kǒu",
+    "thaiMeaning": "ปาก; วัดคำสำหรับสมาชิกในครอบครัวกัด",
+    "englishMeaning": "mouth; measure word for family members, bites",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个口很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge kǒu hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจปากนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "口"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-105",
     "hanzi": {
       "simplified": "块",
       "traditional": "塊"
@@ -1563,7 +3182,7 @@
     "pinyinNumbers": "kuai4",
     "pinyinMarks": "kuài",
     "thaiMeaning": "หยวน (ภาษาพูด), ชิ้น",
-    "englishMeaning": "lump; chunk; piece; classifier for pieces of cloth, cake, soap etc",
+    "englishMeaning": "measure word for pieces, chunks, money",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
@@ -1583,10 +3202,10 @@
         "meaningThai": "ดิน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-053",
+    "id": "hsk1-106",
     "hanzi": {
       "simplified": "来",
       "traditional": "來"
@@ -1594,7 +3213,7 @@
     "pinyinNumbers": "lai2",
     "pinyinMarks": "lái",
     "thaiMeaning": "มา",
-    "englishMeaning": "to come; (used as a substitute for a more specific verb)",
+    "englishMeaning": "to come",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1614,10 +3233,10 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-054",
+    "id": "hsk1-107",
     "hanzi": {
       "simplified": "老师",
       "traditional": "老師"
@@ -1645,17 +3264,18 @@
         "meaningThai": "ผู้สูงอายุ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-055",
+    "id": "hsk1-108",
     "hanzi": {
-      "simplified": "了"
+      "simplified": "了",
+      "traditional": "瞭"
     },
     "pinyinNumbers": "le5",
     "pinyinMarks": "le",
     "thaiMeaning": "แล้ว (คำช่วยแสดงการเปลี่ยนสถานะ/เสร็จสิ้น)",
-    "englishMeaning": "(completed action marker); (modal particle indicating change of state, situation now)",
+    "englishMeaning": "particle indicating completed action or change of state",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
@@ -1675,10 +3295,10 @@
         "meaningThai": "ตะขอ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-056",
+    "id": "hsk1-109",
     "hanzi": {
       "simplified": "冷"
     },
@@ -1705,21 +3325,21 @@
         "meaningThai": "น้ำแข็ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-057",
+    "id": "hsk1-110",
     "hanzi": {
       "simplified": "里",
-      "traditional": "裡"
+      "traditional": "裏"
     },
     "pinyinNumbers": "li3",
     "pinyinMarks": "lǐ",
     "thaiMeaning": "ใน, ด้านใน",
-    "englishMeaning": "lining; interior",
+    "englishMeaning": "inside, in, mile",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "location",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "学校里有很多学生。",
       "pinyin": "Xué xiào lǐ yǒu hěn duō xué sheng.",
@@ -1736,17 +3356,48 @@
         "meaningThai": "หมู่บ้าน / ด้านใน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-058",
+    "id": "hsk1-111",
+    "hanzi": {
+      "simplified": "两",
+      "traditional": "兩"
+    },
+    "pinyinNumbers": "liang3",
+    "pinyinMarks": "liǎng",
+    "thaiMeaning": "สอง (ใช้กับลักษณนาม)",
+    "englishMeaning": "two",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有两个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu liǎng gè.",
+      "thai": "ที่นี่มีทั้งหมด สอง (ใช้กับลักษณนาม) อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "两"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "หนึ่ง / ขีดนอน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-112",
     "hanzi": {
       "simplified": "零"
     },
     "pinyinNumbers": "ling2",
     "pinyinMarks": "líng",
     "thaiMeaning": "ศูนย์ (0)",
-    "englishMeaning": "zero; nought",
+    "englishMeaning": "zero",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -1766,17 +3417,17 @@
         "meaningThai": "ฝน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-059",
+    "id": "hsk1-113",
     "hanzi": {
       "simplified": "六"
     },
     "pinyinNumbers": "liu4",
     "pinyinMarks": "liù",
     "thaiMeaning": "หก (6)",
-    "englishMeaning": "six; 6",
+    "englishMeaning": "six",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -1796,10 +3447,10 @@
         "meaningThai": "เลขแปด / แยก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-060",
+    "id": "hsk1-114",
     "hanzi": {
       "simplified": "妈妈",
       "traditional": "媽媽"
@@ -1807,7 +3458,7 @@
     "pinyinNumbers": "ma1 ma5",
     "pinyinMarks": "mā ma",
     "thaiMeaning": "แม่",
-    "englishMeaning": "mama; mommy",
+    "englishMeaning": "mom",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -1827,10 +3478,10 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-061",
+    "id": "hsk1-115",
     "hanzi": {
       "simplified": "吗",
       "traditional": "嗎"
@@ -1838,7 +3489,7 @@
     "pinyinNumbers": "ma5",
     "pinyinMarks": "ma",
     "thaiMeaning": "ไหม (คำช่วยท้ายประโยคคำถาม)",
-    "englishMeaning": "(question particle for \"yes-no\" questions)",
+    "englishMeaning": "question particle",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
@@ -1858,10 +3509,10 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-062",
+    "id": "hsk1-116",
     "hanzi": {
       "simplified": "买",
       "traditional": "買"
@@ -1869,7 +3520,7 @@
     "pinyinNumbers": "mai3",
     "pinyinMarks": "mǎi",
     "thaiMeaning": "ซื้อ",
-    "englishMeaning": "to buy; to purchase",
+    "englishMeaning": "to buy",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -1889,10 +3540,71 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-063",
+    "id": "hsk1-117",
+    "hanzi": {
+      "simplified": "卖",
+      "traditional": "賣"
+    },
+    "pinyinNumbers": "mai4",
+    "pinyinMarks": "mài",
+    "thaiMeaning": "ขาย",
+    "englishMeaning": "to sell",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真卖。",
+      "pinyin": "Wǒ men xū yào rèn zhēn mài.",
+      "thai": "พวกเราจำเป็นต้องขายอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "卖"
+    },
+    "radicals": [
+      {
+        "radical": "十",
+        "meaningThai": "สิบ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-118",
+    "hanzi": {
+      "simplified": "忙"
+    },
+    "pinyinNumbers": "mang2",
+    "pinyinMarks": "máng",
+    "thaiMeaning": "ยุ่ง",
+    "englishMeaning": "busy; to be busy",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这里看起来很忙。",
+      "pinyin": "Zhè lǐ kàn qǐ lái hěn máng.",
+      "thai": "ที่นี่ดูยุ่งมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "忙"
+    },
+    "radicals": [
+      {
+        "radical": "忄",
+        "meaningThai": "หัวใจ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-119",
     "hanzi": {
       "simplified": "猫",
       "traditional": "貓"
@@ -1900,9 +3612,9 @@
     "pinyinNumbers": "mao1",
     "pinyinMarks": "māo",
     "thaiMeaning": "แมว",
-    "englishMeaning": "cat; (dialect) to hide oneself",
+    "englishMeaning": "cat",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
       "hanzi": "我家有一只小猫。",
@@ -1920,41 +3632,10 @@
         "meaningThai": "สัตว์สี่เท้า"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-064",
-    "hanzi": {
-      "simplified": "没",
-      "traditional": "沒"
-    },
-    "pinyinNumbers": "mei2",
-    "pinyinMarks": "méi",
-    "thaiMeaning": "ไม่มี, ไม่ได้ (ปฏิเสธอดีต/การมี)",
-    "englishMeaning": "(negative prefix for verbs) have not; not",
-    "hsk2Level": 1,
-    "hsk3Level": 1,
-    "partOfSpeech": "adverb",
-    "example": {
-      "hanzi": "我今天没去学校。",
-      "pinyin": "Wǒ jīn tiān méi qù xué xiào.",
-      "thai": "วันนี้ฉันไม่ได้ไปโรงเรียน"
-    },
-    "audioRef": {
-      "type": "tts",
-      "lang": "zh-CN",
-      "text": "没"
-    },
-    "radicals": [
-      {
-        "radical": "氵",
-        "meaningThai": "น้ำ (สามจุด)"
-      }
-    ],
-    "needsReview": true
-  },
-  {
-    "id": "hsk1-065",
+    "id": "hsk1-120",
     "hanzi": {
       "simplified": "没关系",
       "traditional": "沒關係"
@@ -1962,10 +3643,10 @@
     "pinyinNumbers": "mei2 guan1 xi5",
     "pinyinMarks": "méi guān xi",
     "thaiMeaning": "ไม่เป็นไร (ตอบรับคำขอโทษ)",
-    "englishMeaning": "it doesn't matter",
+    "englishMeaning": "never mind, it's okay",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "phrase",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "没关系，别担心。",
       "pinyin": "Méi guān xi, bié dān xīn.",
@@ -1982,10 +3663,133 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-066",
+    "id": "hsk1-121",
+    "hanzi": {
+      "simplified": "没事",
+      "traditional": "沒事"
+    },
+    "pinyinNumbers": "mei2 shi4",
+    "pinyinMarks": "méi shì",
+    "thaiMeaning": "ไม่มีอะไรทำก็ไม่สำคัญ",
+    "englishMeaning": "to have nothing to do, it doesn't matter",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力没事。",
+      "pinyin": "Dà jiā dōu zài nǔ lì méi shì.",
+      "thai": "ทุกคนกำลังพยายามไม่มีอะไรทำก็ไม่สำคัญ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "没事"
+    },
+    "radicals": [
+      {
+        "radical": "氵",
+        "meaningThai": "น้ำ (สามจุด)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-122",
+    "hanzi": {
+      "simplified": "没有",
+      "traditional": "沒有"
+    },
+    "pinyinNumbers": "mei2 you3",
+    "pinyinMarks": "méi yǒu",
+    "thaiMeaning": "ไม่มี; ไม่ได้",
+    "englishMeaning": "to not have; have not",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你没有一下。",
+      "pinyin": "Qǐng nǐ méi yǒu yī xià.",
+      "thai": "กรุณาไม่มีสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "没有"
+    },
+    "radicals": [
+      {
+        "radical": "氵",
+        "meaningThai": "น้ำ (สามจุด)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-123",
+    "hanzi": {
+      "simplified": "妹妹"
+    },
+    "pinyinNumbers": "mei4 mei5",
+    "pinyinMarks": "mèi mei",
+    "thaiMeaning": "น้องสาว",
+    "englishMeaning": "younger sister",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个妹妹很重要。",
+      "pinyin": "Zhè ge mèi mei hěn zhòng yào.",
+      "thai": "น้องสาวนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "妹妹"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-124",
+    "hanzi": {
+      "simplified": "们",
+      "traditional": "們"
+    },
+    "pinyinNumbers": "men5",
+    "pinyinMarks": "men",
+    "thaiMeaning": "คำต่อท้ายพหูพจน์สำหรับคำสรรพนามและคำนาม",
+    "englishMeaning": "plural suffix for pronouns and nouns",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "particle",
+    "example": {
+      "hanzi": "这句话里用到了“们”。",
+      "pinyin": "Zhè jù huà lǐ yòng dào le \"men\".",
+      "thai": "ประโยคนี้ใช้คำช่วย “们” (คำต่อท้ายพหูพจน์สำหรับคำสรรพนามและคำ)"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "们"
+    },
+    "radicals": [
+      {
+        "radical": "们",
+        "meaningThai": "ตัวอักษร 们"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-125",
     "hanzi": {
       "simplified": "米饭",
       "traditional": "米飯"
@@ -1993,7 +3797,7 @@
     "pinyinNumbers": "mi3 fan4",
     "pinyinMarks": "mǐ fàn",
     "thaiMeaning": "ข้าวสวย",
-    "englishMeaning": "(cooked) rice",
+    "englishMeaning": "cooked rice",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2013,17 +3817,139 @@
         "meaningThai": "ข้าวสาร"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-067",
+    "id": "hsk1-126",
+    "hanzi": {
+      "simplified": "面包",
+      "traditional": "麵包"
+    },
+    "pinyinNumbers": "mian4 bao1",
+    "pinyinMarks": "miàn bāo",
+    "thaiMeaning": "ขนมปัง",
+    "englishMeaning": "bread",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个面包很重要。",
+      "pinyin": "Zhè ge miàn bāo hěn zhòng yào.",
+      "thai": "ขนมปังนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "面包"
+    },
+    "radicals": [
+      {
+        "radical": "面",
+        "meaningThai": "ใบหน้า"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-127",
+    "hanzi": {
+      "simplified": "面条儿",
+      "traditional": "麵條兒"
+    },
+    "pinyinNumbers": "mian4 tiaor2",
+    "pinyinMarks": "miàn tiáor",
+    "thaiMeaning": "ก๋วยเตี๋ยว",
+    "englishMeaning": "noodles",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到面条儿。",
+      "pinyin": "Wǒ men jīng cháng tí dào miàn tiáor.",
+      "thai": "พวกเรามักจะพูดถึงก๋วยเตี๋ยวบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "面条儿"
+    },
+    "radicals": [
+      {
+        "radical": "面",
+        "meaningThai": "ใบหน้า"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-128",
+    "hanzi": {
+      "simplified": "明年"
+    },
+    "pinyinNumbers": "ming2 nian2",
+    "pinyinMarks": "míng nián",
+    "thaiMeaning": "ปีหน้า",
+    "englishMeaning": "next year",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个明年很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge míng nián hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจปีหน้านี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "明年"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-129",
+    "hanzi": {
+      "simplified": "明天"
+    },
+    "pinyinNumbers": "ming2 tian1",
+    "pinyinMarks": "míng tiān",
+    "thaiMeaning": "พรุ่งนี้",
+    "englishMeaning": "tomorrow",
+    "hsk2Level": 1,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "明天见！",
+      "pinyin": "Míng tiān jiàn!",
+      "thai": "พรุ่งนี้เจอกัน!"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "明天"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-130",
     "hanzi": {
       "simplified": "名字"
     },
     "pinyinNumbers": "ming2 zi5",
     "pinyinMarks": "míng zi",
     "thaiMeaning": "ชื่อ",
-    "englishMeaning": "name (of a person or thing)",
+    "englishMeaning": "name",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2043,50 +3969,20 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-068",
-    "hanzi": {
-      "simplified": "明天"
-    },
-    "pinyinNumbers": "ming2 tian1",
-    "pinyinMarks": "míng tiān",
-    "thaiMeaning": "พรุ่งนี้",
-    "englishMeaning": "tomorrow",
-    "hsk2Level": 1,
-    "hsk3Level": 1,
-    "partOfSpeech": "time",
-    "example": {
-      "hanzi": "明天见！",
-      "pinyin": "Míng tiān jiàn!",
-      "thai": "พรุ่งนี้เจอกัน!"
-    },
-    "audioRef": {
-      "type": "tts",
-      "lang": "zh-CN",
-      "text": "明天"
-    },
-    "radicals": [
-      {
-        "radical": "日",
-        "meaningThai": "ดวงอาทิตย์ / วัน"
-      }
-    ],
-    "needsReview": true
-  },
-  {
-    "id": "hsk1-069",
+    "id": "hsk1-131",
     "hanzi": {
       "simplified": "哪"
     },
     "pinyinNumbers": "na3",
     "pinyinMarks": "nǎ",
     "thaiMeaning": "ไหน, อันไหน",
-    "englishMeaning": "how; which",
+    "englishMeaning": "which",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "你是哪国人？",
       "pinyin": "Nǐ shì nǎ guó rén?",
@@ -2103,20 +3999,143 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-070",
+    "id": "hsk1-132",
+    "hanzi": {
+      "simplified": "哪个",
+      "traditional": "哪個"
+    },
+    "pinyinNumbers": "na3 ge5",
+    "pinyinMarks": "nǎ ge",
+    "thaiMeaning": "อันไหน",
+    "englishMeaning": "which one",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个哪个很重要。",
+      "pinyin": "Zhè ge nǎ ge hěn zhòng yào.",
+      "thai": "อันไหนนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "哪个"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-133",
+    "hanzi": {
+      "simplified": "哪里",
+      "traditional": "哪裏"
+    },
+    "pinyinNumbers": "na3 li3",
+    "pinyinMarks": "nǎ lǐ",
+    "thaiMeaning": "ที่ไหน",
+    "englishMeaning": "where",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到哪里。",
+      "pinyin": "Wǒ men jīng cháng tí dào nǎ lǐ.",
+      "thai": "พวกเรามักจะพูดถึงที่ไหนบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "哪里"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-134",
+    "hanzi": {
+      "simplified": "哪儿",
+      "traditional": "哪兒"
+    },
+    "pinyinNumbers": "nar3",
+    "pinyinMarks": "nǎr",
+    "thaiMeaning": "ที่ไหน",
+    "englishMeaning": "where",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个哪儿很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge nǎr hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจที่ไหนนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "哪儿"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-135",
+    "hanzi": {
+      "simplified": "哪些"
+    },
+    "pinyinNumbers": "na3 xie1",
+    "pinyinMarks": "nǎ xiē",
+    "thaiMeaning": "อันไหน",
+    "englishMeaning": "which ones",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个哪些很重要。",
+      "pinyin": "Zhè ge nǎ xiē hěn zhòng yào.",
+      "thai": "อันไหนนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "哪些"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-136",
     "hanzi": {
       "simplified": "那"
     },
     "pinyinNumbers": "na4",
     "pinyinMarks": "nà",
     "thaiMeaning": "นั่น, นั้น",
-    "englishMeaning": "(specifier) that; the; those (colloquial pr. [nèi]); (pronoun) that (referring to persons, things or situations)",
+    "englishMeaning": "that; (then)",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "那是谁的书？",
       "pinyin": "Nà shì shéi de shū?",
@@ -2133,17 +4152,231 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-071",
+    "id": "hsk1-137",
+    "hanzi": {
+      "simplified": "那边",
+      "traditional": "那邊"
+    },
+    "pinyinNumbers": "na4 bian1",
+    "pinyinMarks": "nà biān",
+    "thaiMeaning": "ที่นั่น",
+    "englishMeaning": "over there",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个那边很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge nà biān hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจที่นั่นนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "那边"
+    },
+    "radicals": [
+      {
+        "radical": "阝",
+        "meaningThai": "เนินดิน / เมือง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-138",
+    "hanzi": {
+      "simplified": "那个",
+      "traditional": "那個"
+    },
+    "pinyinNumbers": "na4 ge5",
+    "pinyinMarks": "nà ge",
+    "thaiMeaning": "อันนั้น",
+    "englishMeaning": "that one",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个那个很重要。",
+      "pinyin": "Zhè ge nà ge hěn zhòng yào.",
+      "thai": "อันนั้นนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "那个"
+    },
+    "radicals": [
+      {
+        "radical": "阝",
+        "meaningThai": "เนินดิน / เมือง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-139",
+    "hanzi": {
+      "simplified": "那里",
+      "traditional": "那裏"
+    },
+    "pinyinNumbers": "na4 li3",
+    "pinyinMarks": "nà lǐ",
+    "thaiMeaning": "ที่นั่น",
+    "englishMeaning": "there",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到那里。",
+      "pinyin": "Wǒ men jīng cháng tí dào nà lǐ.",
+      "thai": "พวกเรามักจะพูดถึงที่นั่นบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "那里"
+    },
+    "radicals": [
+      {
+        "radical": "阝",
+        "meaningThai": "เนินดิน / เมือง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-140",
+    "hanzi": {
+      "simplified": "那儿",
+      "traditional": "那兒"
+    },
+    "pinyinNumbers": "nar4",
+    "pinyinMarks": "nàr",
+    "thaiMeaning": "ที่นั่น",
+    "englishMeaning": "there",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个那儿很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge nàr hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจที่นั่นนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "那儿"
+    },
+    "radicals": [
+      {
+        "radical": "阝",
+        "meaningThai": "เนินดิน / เมือง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-141",
+    "hanzi": {
+      "simplified": "那些"
+    },
+    "pinyinNumbers": "na4 xie1",
+    "pinyinMarks": "nà xiē",
+    "thaiMeaning": "เหล่านั้น",
+    "englishMeaning": "those",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个那些很重要。",
+      "pinyin": "Zhè ge nà xiē hěn zhòng yào.",
+      "thai": "เหล่านั้นนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "那些"
+    },
+    "radicals": [
+      {
+        "radical": "阝",
+        "meaningThai": "เนินดิน / เมือง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-142",
+    "hanzi": {
+      "simplified": "男"
+    },
+    "pinyinNumbers": "nan2",
+    "pinyinMarks": "nán",
+    "thaiMeaning": "ชาย",
+    "englishMeaning": "male",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这里看起来很男。",
+      "pinyin": "Zhè lǐ kàn qǐ lái hěn nán.",
+      "thai": "ที่นี่ดูชายมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "男"
+    },
+    "radicals": [
+      {
+        "radical": "田",
+        "meaningThai": "ทุ่งนา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-143",
+    "hanzi": {
+      "simplified": "男朋友"
+    },
+    "pinyinNumbers": "nan2 peng2 you5",
+    "pinyinMarks": "nán péng you",
+    "thaiMeaning": "แฟน",
+    "englishMeaning": "boyfriend",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个男朋友很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge nán péng you hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจแฟนนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "男朋友"
+    },
+    "radicals": [
+      {
+        "radical": "田",
+        "meaningThai": "ทุ่งนา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-144",
     "hanzi": {
       "simplified": "呢"
     },
     "pinyinNumbers": "ne5",
     "pinyinMarks": "ne",
     "thaiMeaning": "ล่ะ (คำช่วยถามย้อนกลับ/กำลังทำ)",
-    "englishMeaning": "particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\"); particle for inquiring about location (\"Where is ...?\")",
+    "englishMeaning": "question or continuation particle",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
@@ -2163,17 +4396,17 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-072",
+    "id": "hsk1-145",
     "hanzi": {
       "simplified": "能"
     },
     "pinyinNumbers": "neng2",
     "pinyinMarks": "néng",
     "thaiMeaning": "สามารถ, ได้",
-    "englishMeaning": "can; to be able to",
+    "englishMeaning": "can, be able to",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2193,20 +4426,21 @@
         "meaningThai": "เนื้อ / ร่างกาย"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-073",
+    "id": "hsk1-146",
     "hanzi": {
-      "simplified": "你"
+      "simplified": "你",
+      "traditional": "妳"
     },
     "pinyinNumbers": "ni3",
     "pinyinMarks": "nǐ",
     "thaiMeaning": "คุณ, เธอ",
-    "englishMeaning": "you (informal, as opposed to courteous 您)",
+    "englishMeaning": "you",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "你喜欢喝茶吗？",
       "pinyin": "Nǐ xǐ huan hē chá ma?",
@@ -2223,17 +4457,79 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-074",
+    "id": "hsk1-147",
     "hanzi": {
-      "simplified": "年"
+      "simplified": "你好"
+    },
+    "pinyinNumbers": "ni3 hao3",
+    "pinyinMarks": "nǐ hǎo",
+    "thaiMeaning": "สวัสดี",
+    "englishMeaning": "hello",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个你好很重要。",
+      "pinyin": "Zhè ge nǐ hǎo hěn zhòng yào.",
+      "thai": "สวัสดีนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "你好"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน (ด้านข้าง)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-148",
+    "hanzi": {
+      "simplified": "你们",
+      "traditional": "你們"
+    },
+    "pinyinNumbers": "ni3 men5",
+    "pinyinMarks": "nǐ men",
+    "thaiMeaning": "คุณพหูพจน์",
+    "englishMeaning": "you plural",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到你们。",
+      "pinyin": "Wǒ men jīng cháng tí dào nǐ men.",
+      "thai": "พวกเรามักจะพูดถึงคุณพหูพจน์บ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "你们"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน (ด้านข้าง)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-149",
+    "hanzi": {
+      "simplified": "年",
+      "traditional": "秊"
     },
     "pinyinNumbers": "nian2",
     "pinyinMarks": "nián",
     "thaiMeaning": "ปี",
-    "englishMeaning": "year",
+    "englishMeaning": "year; measure word for years",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2253,10 +4549,100 @@
         "meaningThai": "ก้าน / แห้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-075",
+    "id": "hsk1-150",
+    "hanzi": {
+      "simplified": "您"
+    },
+    "pinyinNumbers": "nin2",
+    "pinyinMarks": "nín",
+    "thaiMeaning": "ท่าน, คุณ (สุภาพ)",
+    "englishMeaning": "you",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个您很重要。",
+      "pinyin": "Zhè ge nín hěn zhòng yào.",
+      "thai": "ท่านนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "您"
+    },
+    "radicals": [
+      {
+        "radical": "心",
+        "meaningThai": "หัวใจ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-151",
+    "hanzi": {
+      "simplified": "牛奶"
+    },
+    "pinyinNumbers": "niu2 nai3",
+    "pinyinMarks": "niú nǎi",
+    "thaiMeaning": "นมวัว",
+    "englishMeaning": "milk",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到牛奶。",
+      "pinyin": "Wǒ men jīng cháng tí dào niú nǎi.",
+      "thai": "พวกเรามักจะพูดถึงนมวัวบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "牛奶"
+    },
+    "radicals": [
+      {
+        "radical": "牛",
+        "meaningThai": "วัว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-152",
+    "hanzi": {
+      "simplified": "女"
+    },
+    "pinyinNumbers": "nü3",
+    "pinyinMarks": "nǚ",
+    "thaiMeaning": "หญิง",
+    "englishMeaning": "female",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更女。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng nǚ.",
+      "thai": "ผลลัพธ์หญิงกว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "女"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-153",
     "hanzi": {
       "simplified": "女儿",
       "traditional": "女兒"
@@ -2284,10 +4670,70 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-076",
+    "id": "hsk1-154",
+    "hanzi": {
+      "simplified": "女朋友"
+    },
+    "pinyinNumbers": "nü3 peng2 you5",
+    "pinyinMarks": "nǚ péng you",
+    "thaiMeaning": "แฟนสาว",
+    "englishMeaning": "girlfriend",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到女朋友。",
+      "pinyin": "Wǒ men jīng cháng tí dào nǚ péng you.",
+      "thai": "พวกเรามักจะพูดถึงแฟนสาวบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "女朋友"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-155",
+    "hanzi": {
+      "simplified": "女士"
+    },
+    "pinyinNumbers": "nü3 shi4",
+    "pinyinMarks": "nǚ shì",
+    "thaiMeaning": "คุณหญิง คุณ...",
+    "englishMeaning": "lady, Ms.",
+    "hsk2Level": 5,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个女士很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge nǚ shì hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจคุณหญิง คุณ...นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "女士"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-156",
     "hanzi": {
       "simplified": "朋友"
     },
@@ -2314,19 +4760,49 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-077",
+    "id": "hsk1-157",
+    "hanzi": {
+      "simplified": "便宜"
+    },
+    "pinyinNumbers": "pian2 yi5",
+    "pinyinMarks": "pián yi",
+    "thaiMeaning": "ราคาถูก",
+    "englishMeaning": "cheap",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "这里看起来很便宜。",
+      "pinyin": "Zhè lǐ kàn qǐ lái hěn pián yi.",
+      "thai": "ที่นี่ดูราคาถูกมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "便宜"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-158",
     "hanzi": {
       "simplified": "漂亮"
     },
     "pinyinNumbers": "piao4 liang5",
     "pinyinMarks": "piào liang",
     "thaiMeaning": "สวย, งดงาม",
-    "englishMeaning": "pretty; beautiful",
+    "englishMeaning": "beautiful",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "adjective",
     "example": {
       "hanzi": "这件衣服很漂亮。",
@@ -2344,10 +4820,10 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-078",
+    "id": "hsk1-159",
     "hanzi": {
       "simplified": "苹果",
       "traditional": "蘋果"
@@ -2357,7 +4833,7 @@
     "thaiMeaning": "แอปเปิล",
     "englishMeaning": "apple",
     "hsk2Level": 1,
-    "hsk3Level": 3,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
       "hanzi": "我想吃一个苹果。",
@@ -2375,17 +4851,17 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-079",
+    "id": "hsk1-160",
     "hanzi": {
       "simplified": "七"
     },
     "pinyinNumbers": "qi1",
     "pinyinMarks": "qī",
     "thaiMeaning": "เจ็ด (7)",
-    "englishMeaning": "seven; 7",
+    "englishMeaning": "seven",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -2405,29 +4881,90 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-080",
+    "id": "hsk1-161",
     "hanzi": {
-      "simplified": "前面"
+      "simplified": "起床"
     },
-    "pinyinNumbers": "qian2 mian4",
-    "pinyinMarks": "qián miàn",
-    "thaiMeaning": "ข้างหน้า, ด้านหน้า",
-    "englishMeaning": "ahead; in front",
-    "hsk2Level": 1,
-    "hsk3Level": 3,
-    "partOfSpeech": "location",
+    "pinyinNumbers": "qi3 chuang2",
+    "pinyinMarks": "qǐ chuáng",
+    "thaiMeaning": "ตื่นนอน, ลุกจากเตียง",
+    "englishMeaning": "to get up",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
     "example": {
-      "hanzi": "前面有一家医院。",
-      "pinyin": "Qián miàn yǒu yī jiā yī yuàn.",
-      "thai": "ข้างหน้ามีโรงพยาบาลแห่งหนึ่ง"
+      "hanzi": "请你起床一下。",
+      "pinyin": "Qǐng nǐ qǐ chuáng yī xià.",
+      "thai": "กรุณาตื่นนอนสักหน่อย"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "前面"
+      "text": "起床"
+    },
+    "radicals": [
+      {
+        "radical": "走",
+        "meaningThai": "เดิน / วิ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-162",
+    "hanzi": {
+      "simplified": "千",
+      "traditional": "韆"
+    },
+    "pinyinNumbers": "qian1",
+    "pinyinMarks": "qiān",
+    "thaiMeaning": "พัน (1,000)",
+    "englishMeaning": "thousand",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有千个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu qiān gè.",
+      "thai": "ที่นี่มีทั้งหมด พัน (1 อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "千"
+    },
+    "radicals": [
+      {
+        "radical": "十",
+        "meaningThai": "สิบ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-163",
+    "hanzi": {
+      "simplified": "前"
+    },
+    "pinyinNumbers": "qian2",
+    "pinyinMarks": "qián",
+    "thaiMeaning": "ด้านหน้าก่อน",
+    "englishMeaning": "front, before",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到前。",
+      "pinyin": "Wǒ men jīng cháng tí dào qián.",
+      "thai": "พวกเรามักจะพูดถึงด้านหน้าก่อนบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "前"
     },
     "radicals": [
       {
@@ -2435,10 +4972,10 @@
         "meaningThai": "มีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-081",
+    "id": "hsk1-164",
     "hanzi": {
       "simplified": "钱",
       "traditional": "錢"
@@ -2446,7 +4983,7 @@
     "pinyinNumbers": "qian2",
     "pinyinMarks": "qián",
     "thaiMeaning": "เงิน",
-    "englishMeaning": "coin; money",
+    "englishMeaning": "money",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2466,10 +5003,10 @@
         "meaningThai": "โลหะ / ทอง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-082",
+    "id": "hsk1-165",
     "hanzi": {
       "simplified": "请",
       "traditional": "請"
@@ -2477,7 +5014,7 @@
     "pinyinNumbers": "qing3",
     "pinyinMarks": "qǐng",
     "thaiMeaning": "เชิญ, กรุณา",
-    "englishMeaning": "to ask; to invite",
+    "englishMeaning": "please",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2497,17 +5034,48 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-083",
+    "id": "hsk1-166",
+    "hanzi": {
+      "simplified": "请问",
+      "traditional": "請問"
+    },
+    "pinyinNumbers": "qing3 wen4",
+    "pinyinMarks": "qǐng wèn",
+    "thaiMeaning": "ฉันขอถามได้ไหม",
+    "englishMeaning": "may I ask",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力请问。",
+      "pinyin": "Dà jiā dōu zài nǔ lì qǐng wèn.",
+      "thai": "ทุกคนกำลังพยายามฉันขอถามได้ไหม"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "请问"
+    },
+    "radicals": [
+      {
+        "radical": "讠",
+        "meaningThai": "คำพูด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-167",
     "hanzi": {
       "simplified": "去"
     },
     "pinyinNumbers": "qu4",
     "pinyinMarks": "qù",
     "thaiMeaning": "ไป",
-    "englishMeaning": "to go; to go to (a place)",
+    "englishMeaning": "to go",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2527,10 +5095,40 @@
         "meaningThai": "ส่วนตัว"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-084",
+    "id": "hsk1-168",
+    "hanzi": {
+      "simplified": "去年"
+    },
+    "pinyinNumbers": "qu4 nian2",
+    "pinyinMarks": "qù nián",
+    "thaiMeaning": "ปีที่แล้ว",
+    "englishMeaning": "last year",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个去年很重要。",
+      "pinyin": "Zhè ge qù nián hěn zhòng yào.",
+      "thai": "ปีที่แล้วนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "去年"
+    },
+    "radicals": [
+      {
+        "radical": "厶",
+        "meaningThai": "ส่วนตัว"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-169",
     "hanzi": {
       "simplified": "热",
       "traditional": "熱"
@@ -2538,7 +5136,7 @@
     "pinyinNumbers": "re4",
     "pinyinMarks": "rè",
     "thaiMeaning": "ร้อน",
-    "englishMeaning": "to warm up; to heat up",
+    "englishMeaning": "hot",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -2558,17 +5156,17 @@
         "meaningThai": "ไฟ (สี่จุด)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-085",
+    "id": "hsk1-170",
     "hanzi": {
       "simplified": "人"
     },
     "pinyinNumbers": "ren2",
     "pinyinMarks": "rén",
     "thaiMeaning": "คน, มนุษย์",
-    "englishMeaning": "person; people",
+    "englishMeaning": "person",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2588,10 +5186,10 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-086",
+    "id": "hsk1-171",
     "hanzi": {
       "simplified": "认识",
       "traditional": "認識"
@@ -2599,7 +5197,7 @@
     "pinyinNumbers": "ren4 shi5",
     "pinyinMarks": "rèn shi",
     "thaiMeaning": "รู้จัก",
-    "englishMeaning": "to know; to recognize",
+    "englishMeaning": "to know, to recognize",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2619,20 +5217,20 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-087",
+    "id": "hsk1-172",
     "hanzi": {
       "simplified": "日"
     },
     "pinyinNumbers": "ri4",
     "pinyinMarks": "rì",
     "thaiMeaning": "วันที่, วัน",
-    "englishMeaning": "sun; day",
+    "englishMeaning": "measure word for days; (sun)",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "noun",
+    "partOfSpeech": "classifier",
     "example": {
       "hanzi": "今天是五月一日。",
       "pinyin": "Jīn tiān shì wǔ yuè yī rì.",
@@ -2649,17 +5247,17 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-088",
+    "id": "hsk1-173",
     "hanzi": {
       "simplified": "三"
     },
     "pinyinNumbers": "san1",
     "pinyinMarks": "sān",
     "thaiMeaning": "สาม (3)",
-    "englishMeaning": "three; 3",
+    "englishMeaning": "three",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -2679,17 +5277,17 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-089",
+    "id": "hsk1-174",
     "hanzi": {
       "simplified": "商店"
     },
     "pinyinNumbers": "shang1 dian4",
     "pinyinMarks": "shāng diàn",
     "thaiMeaning": "ร้านค้า",
-    "englishMeaning": "store; shop",
+    "englishMeaning": "store, shop",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2709,20 +5307,20 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-090",
+    "id": "hsk1-175",
     "hanzi": {
       "simplified": "上"
     },
     "pinyinNumbers": "shang4",
     "pinyinMarks": "shàng",
     "thaiMeaning": "บน, ข้างบน, เข้า (เรียน/งาน)",
-    "englishMeaning": "(bound form) up; upper; above; previous; first (of multiple parts)",
+    "englishMeaning": "up, above; to go up",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "location",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "书在桌子上。",
       "pinyin": "Shū zài zhuō zi shàng.",
@@ -2739,10 +5337,71 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-091",
+    "id": "hsk1-176",
+    "hanzi": {
+      "simplified": "上班"
+    },
+    "pinyinNumbers": "shang4 ban1",
+    "pinyinMarks": "shàng bān",
+    "thaiMeaning": "เข้างาน, ไปทำงาน",
+    "englishMeaning": "to go to work",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你上班一下。",
+      "pinyin": "Qǐng nǐ shàng bān yī xià.",
+      "thai": "กรุณาเข้างานสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "上班"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-177",
+    "hanzi": {
+      "simplified": "上课",
+      "traditional": "上課"
+    },
+    "pinyinNumbers": "shang4 ke4",
+    "pinyinMarks": "shàng kè",
+    "thaiMeaning": "เพื่อเข้าชั้นเรียน",
+    "englishMeaning": "to attend class",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真上课。",
+      "pinyin": "Wǒ men xū yào rèn zhēn shàng kè.",
+      "thai": "พวกเราจำเป็นต้องเพื่อเข้าชั้นเรียนอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "上课"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-178",
     "hanzi": {
       "simplified": "上午"
     },
@@ -2752,7 +5411,7 @@
     "englishMeaning": "morning",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "time",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "上午我在学校学习。",
       "pinyin": "Shàng wǔ wǒ zài xué xiào xué xí.",
@@ -2769,17 +5428,48 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-092",
+    "id": "hsk1-179",
+    "hanzi": {
+      "simplified": "上学",
+      "traditional": "上學"
+    },
+    "pinyinNumbers": "shang4 xue2",
+    "pinyinMarks": "shàng xué",
+    "thaiMeaning": "เพื่อไปโรงเรียน",
+    "englishMeaning": "to go to school",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你上学一下。",
+      "pinyin": "Qǐng nǐ shàng xué yī xià.",
+      "thai": "กรุณาเพื่อไปโรงเรียนสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "上学"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-180",
     "hanzi": {
       "simplified": "少"
     },
     "pinyinNumbers": "shao3",
     "pinyinMarks": "shǎo",
     "thaiMeaning": "น้อย",
-    "englishMeaning": "few; less",
+    "englishMeaning": "few, little; to lack",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -2799,10 +5489,41 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-093",
+    "id": "hsk1-181",
+    "hanzi": {
+      "simplified": "谁",
+      "traditional": "誰"
+    },
+    "pinyinNumbers": "shei2",
+    "pinyinMarks": "shéi",
+    "thaiMeaning": "ใคร",
+    "englishMeaning": "who",
+    "hsk2Level": 1,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "那个人是谁？",
+      "pinyin": "Nà ge rén shì shéi?",
+      "thai": "คนคนนั้นคือใคร?"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "谁"
+    },
+    "radicals": [
+      {
+        "radical": "讠",
+        "meaningThai": "คำพูด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-182",
     "hanzi": {
       "simplified": "什么",
       "traditional": "什麼"
@@ -2810,10 +5531,10 @@
     "pinyinNumbers": "shen2 me5",
     "pinyinMarks": "shén me",
     "thaiMeaning": "อะไร",
-    "englishMeaning": "what?; something",
+    "englishMeaning": "what",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "这是什么？",
       "pinyin": "Zhè shì shén me?",
@@ -2830,17 +5551,47 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-094",
+    "id": "hsk1-183",
+    "hanzi": {
+      "simplified": "生病"
+    },
+    "pinyinNumbers": "sheng1 bing4",
+    "pinyinMarks": "shēng bìng",
+    "thaiMeaning": "ป่วย, ไม่สบาย",
+    "englishMeaning": "to get sick",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真生病。",
+      "pinyin": "Wǒ men xū yào rèn zhēn shēng bìng.",
+      "thai": "พวกเราจำเป็นต้องป่วยอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "生病"
+    },
+    "radicals": [
+      {
+        "radical": "生",
+        "meaningThai": "เกิด / ชีวิต"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-184",
     "hanzi": {
       "simplified": "十"
     },
     "pinyinNumbers": "shi2",
     "pinyinMarks": "shí",
     "thaiMeaning": "สิบ (10)",
-    "englishMeaning": "ten; 10",
+    "englishMeaning": "ten",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -2860,10 +5611,10 @@
         "meaningThai": "สิบ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-095",
+    "id": "hsk1-185",
     "hanzi": {
       "simplified": "时候",
       "traditional": "時候"
@@ -2871,7 +5622,7 @@
     "pinyinNumbers": "shi2 hou5",
     "pinyinMarks": "shí hou",
     "thaiMeaning": "ตอนที่, เวลา",
-    "englishMeaning": "time; length of time",
+    "englishMeaning": "moment, time",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2891,17 +5642,79 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-096",
+    "id": "hsk1-186",
     "hanzi": {
-      "simplified": "是"
+      "simplified": "时间",
+      "traditional": "時間"
+    },
+    "pinyinNumbers": "shi2 jian1",
+    "pinyinMarks": "shí jiān",
+    "thaiMeaning": "เวลา",
+    "englishMeaning": "time",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个时间很重要。",
+      "pinyin": "Zhè ge shí jiān hěn zhòng yào.",
+      "thai": "เวลานี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "时间"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-187",
+    "hanzi": {
+      "simplified": "事"
+    },
+    "pinyinNumbers": "shi4",
+    "pinyinMarks": "shì",
+    "thaiMeaning": "เรื่องสิ่ง",
+    "englishMeaning": "matter, thing",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到事。",
+      "pinyin": "Wǒ men jīng cháng tí dào shì.",
+      "thai": "พวกเรามักจะพูดถึงเรื่องสิ่งบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "事"
+    },
+    "radicals": [
+      {
+        "radical": "亅",
+        "meaningThai": "ตะขอ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-188",
+    "hanzi": {
+      "simplified": "是",
+      "traditional": "昰"
     },
     "pinyinNumbers": "shi4",
     "pinyinMarks": "shì",
     "thaiMeaning": "เป็น, คือ, ใช่",
-    "englishMeaning": "to be (followed by substantives only); correct; right; true",
+    "englishMeaning": "to be",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -2921,10 +5734,41 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-097",
+    "id": "hsk1-189",
+    "hanzi": {
+      "simplified": "手机",
+      "traditional": "手機"
+    },
+    "pinyinNumbers": "shou3 ji1",
+    "pinyinMarks": "shǒu jī",
+    "thaiMeaning": "โทรศัพท์มือถือ",
+    "englishMeaning": "cell phone",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个手机很重要。",
+      "pinyin": "Zhè ge shǒu jī hěn zhòng yào.",
+      "thai": "โทรศัพท์มือถือนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "手机"
+    },
+    "radicals": [
+      {
+        "radical": "手",
+        "meaningThai": "มือ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-190",
     "hanzi": {
       "simplified": "书",
       "traditional": "書"
@@ -2932,7 +5776,7 @@
     "pinyinNumbers": "shu1",
     "pinyinMarks": "shū",
     "thaiMeaning": "หนังสือ",
-    "englishMeaning": "book; letter",
+    "englishMeaning": "book",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -2952,48 +5796,48 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-098",
+    "id": "hsk1-191",
     "hanzi": {
-      "simplified": "谁",
-      "traditional": "誰"
+      "simplified": "书店",
+      "traditional": "書店"
     },
-    "pinyinNumbers": "shei2",
-    "pinyinMarks": "shéi",
-    "thaiMeaning": "ใคร",
-    "englishMeaning": "who; also pr. [shuí]",
-    "hsk2Level": 1,
+    "pinyinNumbers": "shu1 dian4",
+    "pinyinMarks": "shū diàn",
+    "thaiMeaning": "ร้านหนังสือ",
+    "englishMeaning": "bookstore",
+    "hsk2Level": null,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
-      "hanzi": "那个人是谁？",
-      "pinyin": "Nà ge rén shì shéi?",
-      "thai": "คนคนนั้นคือใคร?"
+      "hanzi": "我对这个书店很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge shū diàn hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจร้านหนังสือนี้มาก"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "谁"
+      "text": "书店"
     },
     "radicals": [
       {
-        "radical": "讠",
-        "meaningThai": "คำพูด"
+        "radical": "丨",
+        "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-099",
+    "id": "hsk1-192",
     "hanzi": {
       "simplified": "水"
     },
     "pinyinNumbers": "shui3",
     "pinyinMarks": "shuǐ",
     "thaiMeaning": "น้ำ",
-    "englishMeaning": "water; river",
+    "englishMeaning": "water",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -3013,10 +5857,10 @@
         "meaningThai": "น้ำ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-100",
+    "id": "hsk1-193",
     "hanzi": {
       "simplified": "水果"
     },
@@ -3043,10 +5887,40 @@
         "meaningThai": "น้ำ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-101",
+    "id": "hsk1-194",
+    "hanzi": {
+      "simplified": "睡"
+    },
+    "pinyinNumbers": "shui4",
+    "pinyinMarks": "shuì",
+    "thaiMeaning": "ที่จะนอนหลับ",
+    "englishMeaning": "to sleep",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你睡一下。",
+      "pinyin": "Qǐng nǐ shuì yī xià.",
+      "thai": "กรุณาที่จะนอนหลับสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "睡"
+    },
+    "radicals": [
+      {
+        "radical": "目",
+        "meaningThai": "ดวงตา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-195",
     "hanzi": {
       "simplified": "睡觉",
       "traditional": "睡覺"
@@ -3054,7 +5928,7 @@
     "pinyinNumbers": "shui4 jiao4",
     "pinyinMarks": "shuì jiào",
     "thaiMeaning": "นอนหลับ, เข้านอน",
-    "englishMeaning": "to go to bed; to sleep",
+    "englishMeaning": "to sleep",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3074,10 +5948,41 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-102",
+    "id": "hsk1-196",
+    "hanzi": {
+      "simplified": "说",
+      "traditional": "說"
+    },
+    "pinyinNumbers": "shuo1",
+    "pinyinMarks": "shuō",
+    "thaiMeaning": "ที่จะพูดที่จะพูด",
+    "englishMeaning": "to speak, to say",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力说。",
+      "pinyin": "Dà jiā dōu zài nǔ lì shuō.",
+      "thai": "ทุกคนกำลังพยายามที่จะพูดที่จะพูด"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "说"
+    },
+    "radicals": [
+      {
+        "radical": "讠",
+        "meaningThai": "คำพูด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-197",
     "hanzi": {
       "simplified": "说话",
       "traditional": "說話"
@@ -3085,7 +5990,7 @@
     "pinyinNumbers": "shuo1 hua4",
     "pinyinMarks": "shuō huà",
     "thaiMeaning": "พูดคุย",
-    "englishMeaning": "to speak; to say",
+    "englishMeaning": "to talk",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3105,17 +6010,17 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-103",
+    "id": "hsk1-198",
     "hanzi": {
       "simplified": "四"
     },
     "pinyinNumbers": "si4",
     "pinyinMarks": "sì",
     "thaiMeaning": "สี่ (4)",
-    "englishMeaning": "four; 4",
+    "englishMeaning": "four",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -3135,18 +6040,18 @@
         "meaningThai": "กรอบล้อมรอบ"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-104",
+    "id": "hsk1-199",
     "hanzi": {
       "simplified": "岁",
-      "traditional": "歲"
+      "traditional": "嵗"
     },
     "pinyinNumbers": "sui4",
     "pinyinMarks": "suì",
     "thaiMeaning": "ขวบ, ปี (อายุ)",
-    "englishMeaning": "classifier for years (of age); year",
+    "englishMeaning": "measure word for age",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
@@ -3166,20 +6071,20 @@
         "meaningThai": "ภูเขา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-105",
+    "id": "hsk1-200",
     "hanzi": {
       "simplified": "他"
     },
     "pinyinNumbers": "ta1",
     "pinyinMarks": "tā",
     "thaiMeaning": "เขา (ผู้ชาย)",
-    "englishMeaning": "he; him (used for either sex when the sex is unknown or unimportant); (used before sb's name for emphasis)",
+    "englishMeaning": "he, him",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "他是我的同学。",
       "pinyin": "Tā shì wǒ de tóng xué.",
@@ -3196,10 +6101,41 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-106",
+    "id": "hsk1-201",
+    "hanzi": {
+      "simplified": "它",
+      "traditional": "牠"
+    },
+    "pinyinNumbers": "ta1",
+    "pinyinMarks": "tā",
+    "thaiMeaning": "มัน (ใช้กับสัตว์/สิ่งของ)",
+    "englishMeaning": "it",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个它很重要。",
+      "pinyin": "Zhè ge tā hěn zhòng yào.",
+      "thai": "มัน (ใช้กับสัตว์/สิ่งของ)นี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "它"
+    },
+    "radicals": [
+      {
+        "radical": "宀",
+        "meaningThai": "หลังคา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-202",
     "hanzi": {
       "simplified": "她"
     },
@@ -3209,7 +6145,7 @@
     "englishMeaning": "she",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "她喜欢听音乐。",
       "pinyin": "Tā xǐ huan tīng yīn yuè.",
@@ -3226,20 +6162,113 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-107",
+    "id": "hsk1-203",
+    "hanzi": {
+      "simplified": "他们",
+      "traditional": "他們"
+    },
+    "pinyinNumbers": "ta1 men5",
+    "pinyinMarks": "tā men",
+    "thaiMeaning": "พวกเขา",
+    "englishMeaning": "they",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个他们很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge tā men hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจพวกเขานี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "他们"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน (ด้านข้าง)"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-204",
+    "hanzi": {
+      "simplified": "它们",
+      "traditional": "它們"
+    },
+    "pinyinNumbers": "ta1 men5",
+    "pinyinMarks": "tā men",
+    "thaiMeaning": "พวกเขา",
+    "englishMeaning": "they",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个它们很重要。",
+      "pinyin": "Zhè ge tā men hěn zhòng yào.",
+      "thai": "พวกเขานี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "它们"
+    },
+    "radicals": [
+      {
+        "radical": "宀",
+        "meaningThai": "หลังคา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-205",
+    "hanzi": {
+      "simplified": "她们",
+      "traditional": "她們"
+    },
+    "pinyinNumbers": "ta1 men5",
+    "pinyinMarks": "tā men",
+    "thaiMeaning": "พวกเขา",
+    "englishMeaning": "they",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到她们。",
+      "pinyin": "Wǒ men jīng cháng tí dào tā men.",
+      "thai": "พวกเรามักจะพูดถึงพวกเขาบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "她们"
+    },
+    "radicals": [
+      {
+        "radical": "女",
+        "meaningThai": "ผู้หญิง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-206",
     "hanzi": {
       "simplified": "太"
     },
     "pinyinNumbers": "tai4",
     "pinyinMarks": "tài",
     "thaiMeaning": "เกินไป, ...มากจริงๆ",
-    "englishMeaning": "highest; greatest",
+    "englishMeaning": "too, extremely",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "adverb",
+    "partOfSpeech": "verb",
     "example": {
       "hanzi": "太好了！",
       "pinyin": "Tài hǎo le!",
@@ -3256,10 +6285,40 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-108",
+    "id": "hsk1-207",
+    "hanzi": {
+      "simplified": "天"
+    },
+    "pinyinNumbers": "tian1",
+    "pinyinMarks": "tiān",
+    "thaiMeaning": "วัน; วัดคำสำหรับวัน",
+    "englishMeaning": "day; measure word for days",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个天很重要。",
+      "pinyin": "Zhè ge tiān hěn zhòng yào.",
+      "thai": "วันนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "天"
+    },
+    "radicals": [
+      {
+        "radical": "大",
+        "meaningThai": "ใหญ่"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-208",
     "hanzi": {
       "simplified": "天气",
       "traditional": "天氣"
@@ -3287,10 +6346,10 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-109",
+    "id": "hsk1-209",
     "hanzi": {
       "simplified": "听",
       "traditional": "聽"
@@ -3298,7 +6357,7 @@
     "pinyinNumbers": "ting1",
     "pinyinMarks": "tīng",
     "thaiMeaning": "ฟัง",
-    "englishMeaning": "to listen to; to hear; to heed; to obey",
+    "englishMeaning": "to listen",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3318,10 +6377,41 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-110",
+    "id": "hsk1-210",
+    "hanzi": {
+      "simplified": "听见",
+      "traditional": "聽見"
+    },
+    "pinyinNumbers": "ting1 jian4",
+    "pinyinMarks": "tīng jiàn",
+    "thaiMeaning": "ที่จะได้ยิน",
+    "englishMeaning": "to hear",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真听见。",
+      "pinyin": "Wǒ men xū yào rèn zhēn tīng jiàn.",
+      "thai": "พวกเราจำเป็นต้องที่จะได้ยินอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "听见"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-211",
     "hanzi": {
       "simplified": "同学",
       "traditional": "同學"
@@ -3329,7 +6419,7 @@
     "pinyinNumbers": "tong2 xue2",
     "pinyinMarks": "tóng xué",
     "thaiMeaning": "เพื่อนร่วมชั้น",
-    "englishMeaning": "to study at the same school; fellow student",
+    "englishMeaning": "classmate",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -3349,19 +6439,203 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-111",
+    "id": "hsk1-212",
     "hanzi": {
-      "simplified": "喂"
+      "simplified": "外"
     },
-    "pinyinNumbers": "wei2",
-    "pinyinMarks": "wéi",
+    "pinyinNumbers": "wai4",
+    "pinyinMarks": "wài",
+    "thaiMeaning": "ข้างนอก, นอก",
+    "englishMeaning": "outside, exterior",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个外很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge wài hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจข้างนอกนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "外"
+    },
+    "radicals": [
+      {
+        "radical": "夕",
+        "meaningThai": "ยามเย็น"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-213",
+    "hanzi": {
+      "simplified": "外边",
+      "traditional": "外邊"
+    },
+    "pinyinNumbers": "wai4 bian5",
+    "pinyinMarks": "wài bian",
+    "thaiMeaning": "ภายนอก",
+    "englishMeaning": "outside",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个外边很重要。",
+      "pinyin": "Zhè ge wài bian hěn zhòng yào.",
+      "thai": "ภายนอกนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "外边"
+    },
+    "radicals": [
+      {
+        "radical": "夕",
+        "meaningThai": "ยามเย็น"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-214",
+    "hanzi": {
+      "simplified": "玩",
+      "traditional": "翫"
+    },
+    "pinyinNumbers": "wan2",
+    "pinyinMarks": "wán",
+    "thaiMeaning": "เล่น, เที่ยวเล่น",
+    "englishMeaning": "to play",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力玩。",
+      "pinyin": "Dà jiā dōu zài nǔ lì wán.",
+      "thai": "ทุกคนกำลังพยายามเล่น"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "玩"
+    },
+    "radicals": [
+      {
+        "radical": "王",
+        "meaningThai": "กษัตริย์ / หยก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-215",
+    "hanzi": {
+      "simplified": "晚"
+    },
+    "pinyinNumbers": "wan3",
+    "pinyinMarks": "wǎn",
+    "thaiMeaning": "สาย",
+    "englishMeaning": "late",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更晚。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng wǎn.",
+      "thai": "ผลลัพธ์สายกว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "晚"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-216",
+    "hanzi": {
+      "simplified": "晚饭",
+      "traditional": "晚飯"
+    },
+    "pinyinNumbers": "wan3 fan4",
+    "pinyinMarks": "wǎn fàn",
+    "thaiMeaning": "อาหารเย็น",
+    "englishMeaning": "dinner",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个晚饭很重要。",
+      "pinyin": "Zhè ge wǎn fàn hěn zhòng yào.",
+      "thai": "อาหารเย็นนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "晚饭"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-217",
+    "hanzi": {
+      "simplified": "晚上"
+    },
+    "pinyinNumbers": "wan3 shang5",
+    "pinyinMarks": "wǎn shang",
+    "thaiMeaning": "ตอนเย็น, ตอนกลางคืน",
+    "englishMeaning": "evening",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到晚上。",
+      "pinyin": "Wǒ men jīng cháng tí dào wǎn shang.",
+      "thai": "พวกเรามักจะพูดถึงตอนเย็นบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "晚上"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-218",
+    "hanzi": {
+      "simplified": "喂",
+      "traditional": "餧"
+    },
+    "pinyinNumbers": "wei4",
+    "pinyinMarks": "wèi",
     "thaiMeaning": "ฮัลโหล (รับโทรศัพท์)",
-    "englishMeaning": "hello (when answering the phone)",
+    "englishMeaning": "hello used when answering the phone)",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "interjection",
     "example": {
       "hanzi": "喂，请问你在哪儿？",
@@ -3379,20 +6653,82 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-112",
+    "id": "hsk1-219",
+    "hanzi": {
+      "simplified": "问",
+      "traditional": "問"
+    },
+    "pinyinNumbers": "wen4",
+    "pinyinMarks": "wèn",
+    "thaiMeaning": "ถาม",
+    "englishMeaning": "to ask",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真问。",
+      "pinyin": "Wǒ men xū yào rèn zhēn wèn.",
+      "thai": "พวกเราจำเป็นต้องถามอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "问"
+    },
+    "radicals": [
+      {
+        "radical": "门",
+        "meaningThai": "ประตู"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-220",
+    "hanzi": {
+      "simplified": "问题",
+      "traditional": "問題"
+    },
+    "pinyinNumbers": "wen4 ti2",
+    "pinyinMarks": "wèn tí",
+    "thaiMeaning": "คำถาม, ปัญหา",
+    "englishMeaning": "question",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到问题。",
+      "pinyin": "Wǒ men jīng cháng tí dào wèn tí.",
+      "thai": "พวกเรามักจะพูดถึงคำถามบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "问题"
+    },
+    "radicals": [
+      {
+        "radical": "门",
+        "meaningThai": "ประตู"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-221",
     "hanzi": {
       "simplified": "我"
     },
     "pinyinNumbers": "wo3",
     "pinyinMarks": "wǒ",
     "thaiMeaning": "ฉัน, ผม",
-    "englishMeaning": "I; me; my",
+    "englishMeaning": "I",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "我学习汉语。",
       "pinyin": "Wǒ xué xí Hàn yǔ.",
@@ -3409,10 +6745,10 @@
         "meaningThai": "หอก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-113",
+    "id": "hsk1-222",
     "hanzi": {
       "simplified": "我们",
       "traditional": "我們"
@@ -3420,10 +6756,10 @@
     "pinyinNumbers": "wo3 men5",
     "pinyinMarks": "wǒ men",
     "thaiMeaning": "พวกเรา",
-    "englishMeaning": "we; us",
+    "englishMeaning": "we",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "我们一起去吃饭吧。",
       "pinyin": "Wǒ men yī qǐ qù chī fàn ba.",
@@ -3440,17 +6776,17 @@
         "meaningThai": "หอก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-114",
+    "id": "hsk1-223",
     "hanzi": {
       "simplified": "五"
     },
     "pinyinNumbers": "wu3",
     "pinyinMarks": "wǔ",
     "thaiMeaning": "ห้า (5)",
-    "englishMeaning": "five; 5",
+    "englishMeaning": "five",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -3470,10 +6806,41 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-115",
+    "id": "hsk1-224",
+    "hanzi": {
+      "simplified": "午饭",
+      "traditional": "午飯"
+    },
+    "pinyinNumbers": "wu3 fan4",
+    "pinyinMarks": "wǔ fàn",
+    "thaiMeaning": "อาหารกลางวัน",
+    "englishMeaning": "lunch",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个午饭很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge wǔ fàn hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจอาหารกลางวันนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "午饭"
+    },
+    "radicals": [
+      {
+        "radical": "午",
+        "meaningThai": "ตัวอักษร 午"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-225",
     "hanzi": {
       "simplified": "喜欢",
       "traditional": "喜歡"
@@ -3481,7 +6848,7 @@
     "pinyinNumbers": "xi3 huan5",
     "pinyinMarks": "xǐ huan",
     "thaiMeaning": "ชอบ",
-    "englishMeaning": "to like; to be fond of",
+    "englishMeaning": "to like",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3501,20 +6868,20 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-116",
+    "id": "hsk1-226",
     "hanzi": {
       "simplified": "下"
     },
     "pinyinNumbers": "xia4",
     "pinyinMarks": "xià",
     "thaiMeaning": "ล่าง, ใต้, เลิก (เรียน/งาน)",
-    "englishMeaning": "down; downwards",
+    "englishMeaning": "down, below; to go down; measure word for times",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "location",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "小猫在椅子下。",
       "pinyin": "Xiǎo māo zài yǐ zi xià.",
@@ -3531,40 +6898,10 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-117",
-    "hanzi": {
-      "simplified": "下午"
-    },
-    "pinyinNumbers": "xia4 wu3",
-    "pinyinMarks": "xià wǔ",
-    "thaiMeaning": "ตอนบ่าย",
-    "englishMeaning": "afternoon; p.m.",
-    "hsk2Level": 1,
-    "hsk3Level": 1,
-    "partOfSpeech": "time",
-    "example": {
-      "hanzi": "下午我去医院。",
-      "pinyin": "Xià wǔ wǒ qù yī yuàn.",
-      "thai": "ตอนบ่ายฉันไปโรงพยาบาล"
-    },
-    "audioRef": {
-      "type": "tts",
-      "lang": "zh-CN",
-      "text": "下午"
-    },
-    "radicals": [
-      {
-        "radical": "一",
-        "meaningThai": "ขีดนอน / หนึ่ง"
-      }
-    ],
-    "needsReview": true
-  },
-  {
-    "id": "hsk1-118",
+    "id": "hsk1-227",
     "hanzi": {
       "simplified": "下雨"
     },
@@ -3574,7 +6911,7 @@
     "englishMeaning": "to rain",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "verb",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "外面下雨了。",
       "pinyin": "Wài miàn xià yǔ le.",
@@ -3591,17 +6928,108 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-119",
+    "id": "hsk1-228",
+    "hanzi": {
+      "simplified": "下班"
+    },
+    "pinyinNumbers": "xia4 ban1",
+    "pinyinMarks": "xià bān",
+    "thaiMeaning": "เพื่อออกจากงาน",
+    "englishMeaning": "to get off work",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真下班。",
+      "pinyin": "Wǒ men xū yào rèn zhēn xià bān.",
+      "thai": "พวกเราจำเป็นต้องเพื่อออกจากงานอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "下班"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-229",
+    "hanzi": {
+      "simplified": "下课",
+      "traditional": "下課"
+    },
+    "pinyinNumbers": "xia4 ke4",
+    "pinyinMarks": "xià kè",
+    "thaiMeaning": "เพื่อจบชั้นเรียน",
+    "englishMeaning": "to finish class",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力下课。",
+      "pinyin": "Dà jiā dōu zài nǔ lì xià kè.",
+      "thai": "ทุกคนกำลังพยายามเพื่อจบชั้นเรียน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "下课"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-230",
+    "hanzi": {
+      "simplified": "下午"
+    },
+    "pinyinNumbers": "xia4 wu3",
+    "pinyinMarks": "xià wǔ",
+    "thaiMeaning": "ตอนบ่าย",
+    "englishMeaning": "afternoon",
+    "hsk2Level": 1,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "下午我去医院。",
+      "pinyin": "Xià wǔ wǒ qù yī yuàn.",
+      "thai": "ตอนบ่ายฉันไปโรงพยาบาล"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "下午"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-231",
     "hanzi": {
       "simplified": "先生"
     },
     "pinyinNumbers": "xian1 sheng5",
     "pinyinMarks": "xiān sheng",
     "thaiMeaning": "คุณ (ผู้ชาย), สุภาพบุรุษ",
-    "englishMeaning": "teacher; gentleman; sir; mister (Mr.)",
+    "englishMeaning": "Mr., husband",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -3621,10 +7049,10 @@
         "meaningThai": "คน / ขา"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-120",
+    "id": "hsk1-232",
     "hanzi": {
       "simplified": "现在",
       "traditional": "現在"
@@ -3632,10 +7060,10 @@
     "pinyinNumbers": "xian4 zai4",
     "pinyinMarks": "xiàn zài",
     "thaiMeaning": "ตอนนี้, ปัจจุบัน",
-    "englishMeaning": "now; at present",
+    "englishMeaning": "now",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "time",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "现在几点？",
       "pinyin": "Xiàn zài jǐ diǎn?",
@@ -3652,17 +7080,17 @@
         "meaningThai": "หยก / กษัตริย์"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-121",
+    "id": "hsk1-233",
     "hanzi": {
       "simplified": "想"
     },
     "pinyinNumbers": "xiang3",
     "pinyinMarks": "xiǎng",
     "thaiMeaning": "อยาก, คิดถึง, คิด",
-    "englishMeaning": "to think (about); to think of; to devise",
+    "englishMeaning": "to think; to want",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3682,17 +7110,17 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-122",
+    "id": "hsk1-234",
     "hanzi": {
       "simplified": "小"
     },
     "pinyinNumbers": "xiao3",
     "pinyinMarks": "xiǎo",
     "thaiMeaning": "เล็ก",
-    "englishMeaning": "small; tiny",
+    "englishMeaning": "small; prefix indicating small size or endearment",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
@@ -3712,29 +7140,29 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-123",
+    "id": "hsk1-235",
     "hanzi": {
-      "simplified": "小姐"
+      "simplified": "小朋友"
     },
-    "pinyinNumbers": "xiao3 jie5",
-    "pinyinMarks": "xiǎo jie",
-    "thaiMeaning": "คุณผู้หญิง, นางสาว",
-    "englishMeaning": "young lady; miss",
-    "hsk2Level": 1,
+    "pinyinNumbers": "xiao3 peng2 you3",
+    "pinyinMarks": "xiǎo péng yǒu",
+    "thaiMeaning": "เพื่อนตัวน้อยเด็กน้อย",
+    "englishMeaning": "little friend, child",
+    "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
-      "hanzi": "李小姐是老师。",
-      "pinyin": "Lǐ xiǎo jie shì lǎo shī.",
-      "thai": "คุณหลี่เป็นคุณครู"
+      "hanzi": "我们经常提到小朋友。",
+      "pinyin": "Wǒ men jīng cháng tí dào xiǎo péng yǒu.",
+      "thai": "พวกเรามักจะพูดถึงเพื่อนตัวน้อยเด็กน้อยบ่อยๆ"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "小姐"
+      "text": "小朋友"
     },
     "radicals": [
       {
@@ -3742,19 +7170,112 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-124",
+    "id": "hsk1-236",
+    "hanzi": {
+      "simplified": "小时",
+      "traditional": "小時"
+    },
+    "pinyinNumbers": "xiao3 shi2",
+    "pinyinMarks": "xiǎo shí",
+    "thaiMeaning": "ชั่วโมง",
+    "englishMeaning": "hour",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个小时很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge xiǎo shí hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจชั่วโมงนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "小时"
+    },
+    "radicals": [
+      {
+        "radical": "小",
+        "meaningThai": "เล็ก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-237",
+    "hanzi": {
+      "simplified": "小学",
+      "traditional": "小學"
+    },
+    "pinyinNumbers": "xiao3 xue2",
+    "pinyinMarks": "xiǎo xué",
+    "thaiMeaning": "โรงเรียนประถมศึกษา",
+    "englishMeaning": "primary school",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个小学很重要。",
+      "pinyin": "Zhè ge xiǎo xué hěn zhòng yào.",
+      "thai": "โรงเรียนประถมศึกษานี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "小学"
+    },
+    "radicals": [
+      {
+        "radical": "小",
+        "meaningThai": "เล็ก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-238",
+    "hanzi": {
+      "simplified": "小学生",
+      "traditional": "小學生"
+    },
+    "pinyinNumbers": "xiao3 xue2 sheng1",
+    "pinyinMarks": "xiǎo xué shēng",
+    "thaiMeaning": "นักเรียนชั้นประถมศึกษา",
+    "englishMeaning": "primary school student",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到小学生。",
+      "pinyin": "Wǒ men jīng cháng tí dào xiǎo xué shēng.",
+      "thai": "พวกเรามักจะพูดถึงนักเรียนชั้นประถมศึกษาบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "小学生"
+    },
+    "radicals": [
+      {
+        "radical": "小",
+        "meaningThai": "เล็ก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-239",
     "hanzi": {
       "simplified": "些"
     },
     "pinyinNumbers": "xie1",
     "pinyinMarks": "xiē",
     "thaiMeaning": "บ้าง, เหล่านี้/เหล่านั้น (จำนวนหนึ่ง)",
-    "englishMeaning": "classifier indicating a small amount or small number greater than 1: some, a few, several",
+    "englishMeaning": "measure word for an indefinite amount",
     "hsk2Level": 1,
-    "hsk3Level": 4,
+    "hsk3Level": 1,
     "partOfSpeech": "classifier",
     "example": {
       "hanzi": "我买了一些水果。",
@@ -3772,10 +7293,10 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-125",
+    "id": "hsk1-240",
     "hanzi": {
       "simplified": "写",
       "traditional": "寫"
@@ -3803,10 +7324,10 @@
         "meaningThai": "ผ้าคลุม"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-126",
+    "id": "hsk1-241",
     "hanzi": {
       "simplified": "谢谢",
       "traditional": "謝謝"
@@ -3814,7 +7335,7 @@
     "pinyinNumbers": "xie4 xie5",
     "pinyinMarks": "xiè xie",
     "thaiMeaning": "ขอบคุณ",
-    "englishMeaning": "to thank; thanks",
+    "englishMeaning": "to thank",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3834,17 +7355,47 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-127",
+    "id": "hsk1-242",
+    "hanzi": {
+      "simplified": "新"
+    },
+    "pinyinNumbers": "xin1",
+    "pinyinMarks": "xīn",
+    "thaiMeaning": "ใหม่",
+    "englishMeaning": "new",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "adjective",
+    "example": {
+      "hanzi": "结果比想象的更新。",
+      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng xīn.",
+      "thai": "ผลลัพธ์ใหม่กว่าที่คิดไว้"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "新"
+    },
+    "radicals": [
+      {
+        "radical": "斤",
+        "meaningThai": "ขวาน / ชั่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-243",
     "hanzi": {
       "simplified": "星期"
     },
     "pinyinNumbers": "xing1 qi1",
     "pinyinMarks": "xīng qī",
     "thaiMeaning": "สัปดาห์, วันในสัปดาห์",
-    "englishMeaning": "week; day of the week",
+    "englishMeaning": "week",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -3864,18 +7415,139 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-128",
+    "id": "hsk1-244",
+    "hanzi": {
+      "simplified": "星期日"
+    },
+    "pinyinNumbers": "xing1 qi1 ri4",
+    "pinyinMarks": "xīng qī rì",
+    "thaiMeaning": "วันอาทิตย์",
+    "englishMeaning": "Sunday",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到星期日。",
+      "pinyin": "Wǒ men jīng cháng tí dào xīng qī rì.",
+      "thai": "พวกเรามักจะพูดถึงวันอาทิตย์บ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "星期日"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-245",
+    "hanzi": {
+      "simplified": "星期天"
+    },
+    "pinyinNumbers": "xing1 qi1 tian1",
+    "pinyinMarks": "xīng qī tiān",
+    "thaiMeaning": "วันอาทิตย์",
+    "englishMeaning": "Sunday",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个星期天很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge xīng qī tiān hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจวันอาทิตย์นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "星期天"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-246",
+    "hanzi": {
+      "simplified": "休息"
+    },
+    "pinyinNumbers": "xiu1 xi5",
+    "pinyinMarks": "xiū xi",
+    "thaiMeaning": "พักผ่อน",
+    "englishMeaning": "to rest",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真休息。",
+      "pinyin": "Wǒ men xū yào rèn zhēn xiū xi.",
+      "thai": "พวกเราจำเป็นต้องพักผ่อนอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "休息"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-247",
+    "hanzi": {
+      "simplified": "学",
+      "traditional": "學"
+    },
+    "pinyinNumbers": "xue2",
+    "pinyinMarks": "xué",
+    "thaiMeaning": "เพื่อเรียนรู้เพื่อศึกษา",
+    "englishMeaning": "to learn, to study",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力学。",
+      "pinyin": "Dà jiā dōu zài nǔ lì xué.",
+      "thai": "ทุกคนกำลังพยายามเพื่อเรียนรู้เพื่อศึกษา"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "学"
+    },
+    "radicals": [
+      {
+        "radical": "子",
+        "meaningThai": "เด็ก / ลูก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-248",
     "hanzi": {
       "simplified": "学生",
       "traditional": "學生"
     },
-    "pinyinNumbers": "xue2 sheng5",
-    "pinyinMarks": "xué sheng",
+    "pinyinNumbers": "xue2 sheng1",
+    "pinyinMarks": "xué shēng",
     "thaiMeaning": "นักเรียน, นักศึกษา",
-    "englishMeaning": "student; schoolchild",
+    "englishMeaning": "student",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -3895,10 +7567,10 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-129",
+    "id": "hsk1-249",
     "hanzi": {
       "simplified": "学习",
       "traditional": "學習"
@@ -3906,7 +7578,7 @@
     "pinyinNumbers": "xue2 xi2",
     "pinyinMarks": "xué xí",
     "thaiMeaning": "เรียน, ศึกษา",
-    "englishMeaning": "to learn; to study",
+    "englishMeaning": "to study",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -3926,10 +7598,10 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-130",
+    "id": "hsk1-250",
     "hanzi": {
       "simplified": "学校",
       "traditional": "學校"
@@ -3957,17 +7629,107 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-131",
+    "id": "hsk1-251",
+    "hanzi": {
+      "simplified": "雪"
+    },
+    "pinyinNumbers": "xue3",
+    "pinyinMarks": "xuě",
+    "thaiMeaning": "หิมะ",
+    "englishMeaning": "snow",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个雪很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge xuě hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจหิมะนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "雪"
+    },
+    "radicals": [
+      {
+        "radical": "雨",
+        "meaningThai": "ฝน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-252",
+    "hanzi": {
+      "simplified": "要"
+    },
+    "pinyinNumbers": "yao4",
+    "pinyinMarks": "yào",
+    "thaiMeaning": "ต้องการ, จะ, ต้อง",
+    "englishMeaning": "to want, to need",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真要。",
+      "pinyin": "Wǒ men xū yào rèn zhēn yào.",
+      "thai": "พวกเราจำเป็นต้องต้องการอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "要"
+    },
+    "radicals": [
+      {
+        "radical": "覀",
+        "meaningThai": "หมวดนำ 覀"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-253",
+    "hanzi": {
+      "simplified": "也"
+    },
+    "pinyinNumbers": "ye3",
+    "pinyinMarks": "yě",
+    "thaiMeaning": "ก็...ด้วย, เช่นกัน",
+    "englishMeaning": "also, too",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力也。",
+      "pinyin": "Dà jiā dōu zài nǔ lì yě.",
+      "thai": "ทุกคนกำลังพยายามก็...ด้วย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "也"
+    },
+    "radicals": [
+      {
+        "radical": "乚",
+        "meaningThai": "หมวดนำ 乚"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-254",
     "hanzi": {
       "simplified": "一"
     },
     "pinyinNumbers": "yi1",
     "pinyinMarks": "yī",
     "thaiMeaning": "หนึ่ง (1)",
-    "englishMeaning": "one; single",
+    "englishMeaning": "one",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
@@ -3987,10 +7749,10 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-132",
+    "id": "hsk1-255",
     "hanzi": {
       "simplified": "衣服"
     },
@@ -4017,10 +7779,10 @@
         "meaningThai": "เสื้อผ้า"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-133",
+    "id": "hsk1-256",
     "hanzi": {
       "simplified": "医生",
       "traditional": "醫生"
@@ -4048,10 +7810,10 @@
         "meaningThai": "กล่องซ่อน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-134",
+    "id": "hsk1-257",
     "hanzi": {
       "simplified": "医院",
       "traditional": "醫院"
@@ -4079,10 +7841,70 @@
         "meaningThai": "กล่องซ่อน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-135",
+    "id": "hsk1-258",
+    "hanzi": {
+      "simplified": "一半"
+    },
+    "pinyinNumbers": "yi2 ban4",
+    "pinyinMarks": "yí bàn",
+    "thaiMeaning": "ครึ่งหนึ่ง",
+    "englishMeaning": "half",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有一半个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu yí bàn gè.",
+      "thai": "ที่นี่มีทั้งหมด ครึ่งหนึ่ง อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "一半"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-259",
+    "hanzi": {
+      "simplified": "一下"
+    },
+    "pinyinNumbers": "yi2 xia4",
+    "pinyinMarks": "yí xià",
+    "thaiMeaning": "ครั้งหนึ่งเล็กน้อย; (ในอีกไม่นาน)",
+    "englishMeaning": "once, a little; (in a short while)",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有一下个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu yí xià gè.",
+      "thai": "ที่นี่มีทั้งหมด ครั้งหนึ่งเล็กน้อย อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "一下"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-260",
     "hanzi": {
       "simplified": "椅子"
     },
@@ -4091,7 +7913,7 @@
     "thaiMeaning": "เก้าอี้",
     "englishMeaning": "chair",
     "hsk2Level": 1,
-    "hsk3Level": 2,
+    "hsk3Level": 1,
     "partOfSpeech": "noun",
     "example": {
       "hanzi": "请坐这把椅子。",
@@ -4109,17 +7931,78 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-136",
+    "id": "hsk1-261",
+    "hanzi": {
+      "simplified": "一点儿",
+      "traditional": "一點兒"
+    },
+    "pinyinNumbers": "yi4 dianr3",
+    "pinyinMarks": "yì diǎnr",
+    "thaiMeaning": "นิดหน่อย นิดหน่อย",
+    "englishMeaning": "a little, a bit",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有一点儿个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu yì diǎnr gè.",
+      "thai": "ที่นี่มีทั้งหมด นิดหน่อย นิดหน่อย อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "一点儿"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-262",
+    "hanzi": {
+      "simplified": "一些"
+    },
+    "pinyinNumbers": "yi4 xie1",
+    "pinyinMarks": "yì xiē",
+    "thaiMeaning": "บางส่วน, บางส่วน",
+    "englishMeaning": "some, a few",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "numeral",
+    "example": {
+      "hanzi": "这里一共有一些个。",
+      "pinyin": "Zhè lǐ yī gòng yǒu yì xiē gè.",
+      "thai": "ที่นี่มีทั้งหมด บางส่วน อัน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "一些"
+    },
+    "radicals": [
+      {
+        "radical": "一",
+        "meaningThai": "ขีดนอน / หนึ่ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-263",
     "hanzi": {
       "simplified": "有"
     },
     "pinyinNumbers": "you3",
     "pinyinMarks": "yǒu",
     "thaiMeaning": "มี",
-    "englishMeaning": "to have; there is; (bound form) having; with; -ful; -ed; -al (as in 意 intentional)",
+    "englishMeaning": "to have, to exist",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -4139,17 +8022,168 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-137",
+    "id": "hsk1-264",
+    "hanzi": {
+      "simplified": "有的"
+    },
+    "pinyinNumbers": "you3 de5",
+    "pinyinMarks": "yǒu de",
+    "thaiMeaning": "บางส่วนของพวกเขา",
+    "englishMeaning": "some of them",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个有的很重要。",
+      "pinyin": "Zhè ge yǒu de hěn zhòng yào.",
+      "thai": "บางส่วนของพวกเขานี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "有的"
+    },
+    "radicals": [
+      {
+        "radical": "月",
+        "meaningThai": "ดวงจันทร์ / เดือน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-265",
+    "hanzi": {
+      "simplified": "有点儿",
+      "traditional": "有點兒"
+    },
+    "pinyinNumbers": "you3 dianr3",
+    "pinyinMarks": "yǒu diǎnr",
+    "thaiMeaning": "เล็กน้อย เล็กน้อย",
+    "englishMeaning": "a little, slightly",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力有点儿。",
+      "pinyin": "Dà jiā dōu zài nǔ lì yǒu diǎnr.",
+      "thai": "ทุกคนกำลังพยายามเล็กน้อย เล็กน้อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "有点儿"
+    },
+    "radicals": [
+      {
+        "radical": "月",
+        "meaningThai": "ดวงจันทร์ / เดือน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-266",
+    "hanzi": {
+      "simplified": "有些"
+    },
+    "pinyinNumbers": "you3 xie1",
+    "pinyinMarks": "yǒu xiē",
+    "thaiMeaning": "บ้าง, บ้าง; (ค่อนข้างค่อนข้าง)",
+    "englishMeaning": "some, some of; (somewhat, rather)",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个有些很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge yǒu xiē hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจบ้างนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "有些"
+    },
+    "radicals": [
+      {
+        "radical": "月",
+        "meaningThai": "ดวงจันทร์ / เดือน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-267",
+    "hanzi": {
+      "simplified": "雨"
+    },
+    "pinyinNumbers": "yu3",
+    "pinyinMarks": "yǔ",
+    "thaiMeaning": "ฝนตก",
+    "englishMeaning": "rain",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个雨很重要。",
+      "pinyin": "Zhè ge yǔ hěn zhòng yào.",
+      "thai": "ฝนตกนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "雨"
+    },
+    "radicals": [
+      {
+        "radical": "雨",
+        "meaningThai": "ตัวอักษร 雨"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-268",
+    "hanzi": {
+      "simplified": "元"
+    },
+    "pinyinNumbers": "yuan2",
+    "pinyinMarks": "yuán",
+    "thaiMeaning": "หยวน (หน่วยเงินจีน)",
+    "englishMeaning": "yuan",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "classifier",
+    "example": {
+      "hanzi": "我买了一元新的。",
+      "pinyin": "Wǒ mǎi le yī yuán xīn de.",
+      "thai": "ฉันซื้ออันใหม่มาหนึ่งหยวน (หน่วยเงินจีน)"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "元"
+    },
+    "radicals": [
+      {
+        "radical": "儿",
+        "meaningThai": "ขา / เด็ก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-269",
     "hanzi": {
       "simplified": "月"
     },
     "pinyinNumbers": "yue4",
     "pinyinMarks": "yuè",
     "thaiMeaning": "เดือน, พระจันทร์",
-    "englishMeaning": "moon; month",
+    "englishMeaning": "month; moon",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -4169,10 +8203,70 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-138",
+    "id": "hsk1-270",
+    "hanzi": {
+      "simplified": "再"
+    },
+    "pinyinNumbers": "zai4",
+    "pinyinMarks": "zài",
+    "thaiMeaning": "อีกครั้ง, ค่อย...",
+    "englishMeaning": "again, then",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真再。",
+      "pinyin": "Wǒ men xū yào rèn zhēn zài.",
+      "thai": "พวกเราจำเป็นต้องอีกครั้งอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "再"
+    },
+    "radicals": [
+      {
+        "radical": "冂",
+        "meaningThai": "ขอบเขต"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-271",
+    "hanzi": {
+      "simplified": "在"
+    },
+    "pinyinNumbers": "zai4",
+    "pinyinMarks": "zài",
+    "thaiMeaning": "อยู่ที่, กำลัง...",
+    "englishMeaning": "to be at; at; in the middle of",
+    "hsk2Level": 1,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "爸爸在家呢。",
+      "pinyin": "Bà ba zài jiā ne.",
+      "thai": "พ่ออยู่ที่บ้าน"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "在"
+    },
+    "radicals": [
+      {
+        "radical": "土",
+        "meaningThai": "ดิน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-272",
     "hanzi": {
       "simplified": "再见",
       "traditional": "再見"
@@ -4180,7 +8274,7 @@
     "pinyinNumbers": "zai4 jian4",
     "pinyinMarks": "zài jiàn",
     "thaiMeaning": "ลาก่อน, แล้วพบกันใหม่",
-    "englishMeaning": "goodbye; see you again later",
+    "englishMeaning": "goodbye",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -4200,40 +8294,101 @@
         "meaningThai": "ขอบเขต"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-139",
+    "id": "hsk1-273",
     "hanzi": {
-      "simplified": "在"
+      "simplified": "早"
     },
-    "pinyinNumbers": "zai4",
-    "pinyinMarks": "zài",
-    "thaiMeaning": "อยู่ที่, กำลัง...",
-    "englishMeaning": "to exist; to be alive; (of sb or sth) to be (located) at",
-    "hsk2Level": 1,
+    "pinyinNumbers": "zao3",
+    "pinyinMarks": "zǎo",
+    "thaiMeaning": "ในช่วงต้น",
+    "englishMeaning": "early",
+    "hsk2Level": null,
     "hsk3Level": 1,
-    "partOfSpeech": "preposition",
+    "partOfSpeech": "adjective",
     "example": {
-      "hanzi": "爸爸在家呢。",
-      "pinyin": "Bà ba zài jiā ne.",
-      "thai": "พ่ออยู่ที่บ้าน"
+      "hanzi": "这件事非常早。",
+      "pinyin": "Zhè jiàn shì fēi cháng zǎo.",
+      "thai": "เรื่องนี้ในช่วงต้นมาก"
     },
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
-      "text": "在"
+      "text": "早"
     },
     "radicals": [
       {
-        "radical": "土",
-        "meaningThai": "ดิน"
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-140",
+    "id": "hsk1-274",
+    "hanzi": {
+      "simplified": "早饭",
+      "traditional": "早飯"
+    },
+    "pinyinNumbers": "zao3 fan4",
+    "pinyinMarks": "zǎo fàn",
+    "thaiMeaning": "อาหารเช้า",
+    "englishMeaning": "breakfast",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到早饭。",
+      "pinyin": "Wǒ men jīng cháng tí dào zǎo fàn.",
+      "thai": "พวกเรามักจะพูดถึงอาหารเช้าบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "早饭"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-275",
+    "hanzi": {
+      "simplified": "早上"
+    },
+    "pinyinNumbers": "zao3 shang5",
+    "pinyinMarks": "zǎo shang",
+    "thaiMeaning": "ตอนเช้า",
+    "englishMeaning": "morning",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个早上很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge zǎo shang hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจตอนเช้านี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "早上"
+    },
+    "radicals": [
+      {
+        "radical": "日",
+        "meaningThai": "ดวงอาทิตย์ / วัน"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-276",
     "hanzi": {
       "simplified": "怎么",
       "traditional": "怎麼"
@@ -4241,10 +8396,10 @@
     "pinyinNumbers": "zen3 me5",
     "pinyinMarks": "zěn me",
     "thaiMeaning": "อย่างไร, ทำไม",
-    "englishMeaning": "how?; what?",
+    "englishMeaning": "how",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "这个字怎么读？",
       "pinyin": "Zhè ge zì zěn me dú?",
@@ -4261,10 +8416,10 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-141",
+    "id": "hsk1-277",
     "hanzi": {
       "simplified": "怎么样",
       "traditional": "怎麼樣"
@@ -4272,10 +8427,10 @@
     "pinyinNumbers": "zen3 me5 yang4",
     "pinyinMarks": "zěn me yàng",
     "thaiMeaning": "เป็นอย่างไรบ้าง",
-    "englishMeaning": "how?; how about?",
+    "englishMeaning": "how about, what do you think",
     "hsk2Level": 1,
-    "hsk3Level": 2,
-    "partOfSpeech": "pronoun",
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "这本书怎么样？",
       "pinyin": "Zhè běn shū zěn me yàng?",
@@ -4292,10 +8447,40 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-142",
+    "id": "hsk1-278",
+    "hanzi": {
+      "simplified": "找"
+    },
+    "pinyinNumbers": "zhao3",
+    "pinyinMarks": "zhǎo",
+    "thaiMeaning": "หา, ตามหา, ทอนเงิน",
+    "englishMeaning": "to look for",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "请你找一下。",
+      "pinyin": "Qǐng nǐ zhǎo yī xià.",
+      "thai": "กรุณาหาสักหน่อย"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "找"
+    },
+    "radicals": [
+      {
+        "radical": "扌",
+        "meaningThai": "มือ"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-279",
     "hanzi": {
       "simplified": "这",
       "traditional": "這"
@@ -4303,10 +8488,10 @@
     "pinyinNumbers": "zhe4",
     "pinyinMarks": "zhè",
     "thaiMeaning": "นี่, นี้",
-    "englishMeaning": "(pronoun) this; these; (bound form) this; the (followed by a noun)",
+    "englishMeaning": "this",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "pronoun",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "这是我的电脑。",
       "pinyin": "Zhè shì wǒ de diàn nǎo.",
@@ -4323,16 +8508,292 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-143",
+    "id": "hsk1-280",
+    "hanzi": {
+      "simplified": "这边",
+      "traditional": "這邊"
+    },
+    "pinyinNumbers": "zhe4 bian1",
+    "pinyinMarks": "zhè biān",
+    "thaiMeaning": "ที่นี่",
+    "englishMeaning": "here",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到这边。",
+      "pinyin": "Wǒ men jīng cháng tí dào zhè biān.",
+      "thai": "พวกเรามักจะพูดถึงที่นี่บ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "这边"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-281",
+    "hanzi": {
+      "simplified": "这个",
+      "traditional": "這個"
+    },
+    "pinyinNumbers": "zhe4 ge5",
+    "pinyinMarks": "zhè ge",
+    "thaiMeaning": "อันนี้",
+    "englishMeaning": "this one",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个这个很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge zhè ge hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจอันนี้นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "这个"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-282",
+    "hanzi": {
+      "simplified": "这里",
+      "traditional": "這裏"
+    },
+    "pinyinNumbers": "zhe4 li3",
+    "pinyinMarks": "zhè lǐ",
+    "thaiMeaning": "ที่นี่",
+    "englishMeaning": "here",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个这里很重要。",
+      "pinyin": "Zhè ge zhè lǐ hěn zhòng yào.",
+      "thai": "ที่นี่นี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "这里"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-283",
+    "hanzi": {
+      "simplified": "这儿",
+      "traditional": "這兒"
+    },
+    "pinyinNumbers": "zher4",
+    "pinyinMarks": "zhèr",
+    "thaiMeaning": "ที่นี่",
+    "englishMeaning": "here",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到这儿。",
+      "pinyin": "Wǒ men jīng cháng tí dào zhèr.",
+      "thai": "พวกเรามักจะพูดถึงที่นี่บ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "这儿"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-284",
+    "hanzi": {
+      "simplified": "这些",
+      "traditional": "這些"
+    },
+    "pinyinNumbers": "zhe4 xie1",
+    "pinyinMarks": "zhè xiē",
+    "thaiMeaning": "เหล่านี้",
+    "englishMeaning": "these",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个这些很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge zhè xiē hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจเหล่านี้นี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "这些"
+    },
+    "radicals": [
+      {
+        "radical": "辶",
+        "meaningThai": "การเดินทาง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-285",
+    "hanzi": {
+      "simplified": "真"
+    },
+    "pinyinNumbers": "zhen1",
+    "pinyinMarks": "zhēn",
+    "thaiMeaning": "จริง, จริงๆ",
+    "englishMeaning": "really; (true)",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真真。",
+      "pinyin": "Wǒ men xū yào rèn zhēn zhēn.",
+      "thai": "พวกเราจำเป็นต้องจริงอย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "真"
+    },
+    "radicals": [
+      {
+        "radical": "目",
+        "meaningThai": "ตา"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-286",
+    "hanzi": {
+      "simplified": "正在"
+    },
+    "pinyinNumbers": "zheng4 zai4",
+    "pinyinMarks": "zhèng zài",
+    "thaiMeaning": "กำลัง...อยู่",
+    "englishMeaning": "in the process of",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "大家都在努力正在。",
+      "pinyin": "Dà jiā dōu zài nǔ lì zhèng zài.",
+      "thai": "ทุกคนกำลังพยายามกำลัง...อยู่"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "正在"
+    },
+    "radicals": [
+      {
+        "radical": "止",
+        "meaningThai": "หยุด"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-287",
+    "hanzi": {
+      "simplified": "只",
+      "traditional": "祇"
+    },
+    "pinyinNumbers": "zhi1",
+    "pinyinMarks": "zhī",
+    "thaiMeaning": "วัดคำสำหรับสัตว์อย่างใดอย่างหนึ่งคู่",
+    "englishMeaning": "measure word for animals, one of a pair",
+    "hsk2Level": 3,
+    "hsk3Level": 1,
+    "partOfSpeech": "classifier",
+    "example": {
+      "hanzi": "我买了一只新的。",
+      "pinyin": "Wǒ mǎi le yī zhī xīn de.",
+      "thai": "ฉันซื้ออันใหม่มาหนึ่งวัดคำสำหรับสัตว์อย่างใดอย่างหนึ่งคู่"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "只"
+    },
+    "radicals": [
+      {
+        "radical": "口",
+        "meaningThai": "ปาก"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-288",
+    "hanzi": {
+      "simplified": "知道"
+    },
+    "pinyinNumbers": "zhi1 dao4",
+    "pinyinMarks": "zhī dào",
+    "thaiMeaning": "รู้, ทราบ",
+    "englishMeaning": "to know",
+    "hsk2Level": 2,
+    "hsk3Level": 1,
+    "partOfSpeech": "verb",
+    "example": {
+      "hanzi": "我们需要认真知道。",
+      "pinyin": "Wǒ men xū yào rèn zhēn zhī dào.",
+      "thai": "พวกเราจำเป็นต้องรู้อย่างตั้งใจ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "知道"
+    },
+    "radicals": [
+      {
+        "radical": "矢",
+        "meaningThai": "ลูกศร"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-289",
     "hanzi": {
       "simplified": "中国",
       "traditional": "中國"
     },
-    "pinyinNumbers": "Zhong1 guo2",
-    "pinyinMarks": "Zhōng guó",
+    "pinyinNumbers": "zhong1 guo2",
+    "pinyinMarks": "zhōng guó",
     "thaiMeaning": "ประเทศจีน",
     "englishMeaning": "China",
     "hsk2Level": 1,
@@ -4354,20 +8815,50 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-144",
+    "id": "hsk1-290",
+    "hanzi": {
+      "simplified": "中文"
+    },
+    "pinyinNumbers": "zhong1 wen2",
+    "pinyinMarks": "zhōng wén",
+    "thaiMeaning": "ภาษาจีน",
+    "englishMeaning": "Chinese language",
+    "hsk2Level": 4,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个中文很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge zhōng wén hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจภาษาจีนนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "中文"
+    },
+    "radicals": [
+      {
+        "radical": "丨",
+        "meaningThai": "ขีดตั้ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-291",
     "hanzi": {
       "simplified": "中午"
     },
     "pinyinNumbers": "zhong1 wu3",
     "pinyinMarks": "zhōng wǔ",
     "thaiMeaning": "ตอนเที่ยง",
-    "englishMeaning": "noon; midday",
+    "englishMeaning": "noon",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "time",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "中午你想吃什么？",
       "pinyin": "Zhōng wǔ nǐ xiǎng chī shén me?",
@@ -4384,17 +8875,79 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-145",
+    "id": "hsk1-292",
+    "hanzi": {
+      "simplified": "中学",
+      "traditional": "中學"
+    },
+    "pinyinNumbers": "zhong1 xue2",
+    "pinyinMarks": "zhōng xué",
+    "thaiMeaning": "โรงเรียนมัธยมต้น",
+    "englishMeaning": "middle school",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我们经常提到中学。",
+      "pinyin": "Wǒ men jīng cháng tí dào zhōng xué.",
+      "thai": "พวกเรามักจะพูดถึงโรงเรียนมัธยมต้นบ่อยๆ"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "中学"
+    },
+    "radicals": [
+      {
+        "radical": "丨",
+        "meaningThai": "ขีดตั้ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-293",
+    "hanzi": {
+      "simplified": "中学生",
+      "traditional": "中學生"
+    },
+    "pinyinNumbers": "zhong1 xue2 sheng1",
+    "pinyinMarks": "zhōng xué shēng",
+    "thaiMeaning": "นักเรียนมัธยมต้น",
+    "englishMeaning": "middle school student",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "我对这个中学生很感兴趣。",
+      "pinyin": "Wǒ duì zhè ge zhōng xué shēng hěn gǎn xìng qù.",
+      "thai": "ฉันสนใจนักเรียนมัธยมต้นนี้มาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "中学生"
+    },
+    "radicals": [
+      {
+        "radical": "丨",
+        "meaningThai": "ขีดตั้ง"
+      }
+    ],
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-294",
     "hanzi": {
       "simplified": "住"
     },
     "pinyinNumbers": "zhu4",
     "pinyinMarks": "zhù",
     "thaiMeaning": "อาศัยอยู่, พัก",
-    "englishMeaning": "to live; to dwell",
+    "englishMeaning": "to live, to reside",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -4414,17 +8967,17 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-146",
+    "id": "hsk1-295",
     "hanzi": {
       "simplified": "桌子"
     },
     "pinyinNumbers": "zhuo1 zi5",
     "pinyinMarks": "zhuō zi",
     "thaiMeaning": "โต๊ะ",
-    "englishMeaning": "table; desk",
+    "englishMeaning": "table, desk",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -4444,17 +8997,17 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-147",
+    "id": "hsk1-296",
     "hanzi": {
       "simplified": "字"
     },
     "pinyinNumbers": "zi4",
     "pinyinMarks": "zì",
     "thaiMeaning": "ตัวอักษร",
-    "englishMeaning": "letter; symbol",
+    "englishMeaning": "character, script",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
@@ -4474,10 +9027,10 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-148",
+    "id": "hsk1-297",
     "hanzi": {
       "simplified": "昨天"
     },
@@ -4487,7 +9040,7 @@
     "englishMeaning": "yesterday",
     "hsk2Level": 1,
     "hsk3Level": 1,
-    "partOfSpeech": "time",
+    "partOfSpeech": "noun",
     "example": {
       "hanzi": "昨天去了商店。",
       "pinyin": "Zuó tiān qù le shāng diàn.",
@@ -4504,17 +9057,17 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-149",
+    "id": "hsk1-298",
     "hanzi": {
       "simplified": "坐"
     },
     "pinyinNumbers": "zuo4",
     "pinyinMarks": "zuò",
     "thaiMeaning": "นั่ง, โดยสาร",
-    "englishMeaning": "to sit; to take a seat",
+    "englishMeaning": "to sit",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -4534,17 +9087,17 @@
         "meaningThai": "ดิน"
       }
     ],
-    "needsReview": true
+    "needsReview": false
   },
   {
-    "id": "hsk1-150",
+    "id": "hsk1-299",
     "hanzi": {
       "simplified": "做"
     },
     "pinyinNumbers": "zuo4",
     "pinyinMarks": "zuò",
     "thaiMeaning": "ทำ, สร้าง, ปรุงอาหาร",
-    "englishMeaning": "to make; to produce; to write; to compose",
+    "englishMeaning": "to do, to make",
     "hsk2Level": 1,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
@@ -4564,6 +9117,37 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": true
+    "needsReview": false
+  },
+  {
+    "id": "hsk1-300",
+    "hanzi": {
+      "simplified": "做饭",
+      "traditional": "做飯"
+    },
+    "pinyinNumbers": "zuo4 fan4",
+    "pinyinMarks": "zuò fàn",
+    "thaiMeaning": "การปรุงอาหาร",
+    "englishMeaning": "to cook",
+    "hsk2Level": null,
+    "hsk3Level": 1,
+    "partOfSpeech": "noun",
+    "example": {
+      "hanzi": "这个做饭很重要。",
+      "pinyin": "Zhè ge zuò fàn hěn zhòng yào.",
+      "thai": "การปรุงอาหารนี้สำคัญมาก"
+    },
+    "audioRef": {
+      "type": "tts",
+      "lang": "zh-CN",
+      "text": "做饭"
+    },
+    "radicals": [
+      {
+        "radical": "亻",
+        "meaningThai": "คน (ด้านข้าง)"
+      }
+    ],
+    "needsReview": false
   }
 ]

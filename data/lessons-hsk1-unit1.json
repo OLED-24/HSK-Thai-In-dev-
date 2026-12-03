@@ -12,55 +12,114 @@
       {
         "id": "u1l1-e1",
         "type": "multiple_choice",
-        "wordIds": ["hsk1-073", "hsk1-036"],
+        "wordIds": [
+          "hsk1-147",
+          "hsk1-071",
+          "hsk1-146"
+        ],
         "promptThai": "คำว่า \"你好\" (nǐ hǎo) แปลว่าอะไร?",
         "promptHanzi": "你好",
         "promptPinyin": "nǐ hǎo",
-        "choices": ["สวัสดี", "ขอบคุณ", "ลาก่อน", "ขอโทษ"],
+        "choices": [
+          "สวัสดี",
+          "ขอบคุณ",
+          "ลาก่อน",
+          "ขอโทษ"
+        ],
         "answer": "สวัสดี",
         "reasonThai": "你 (คุณ) + 好 (ดี) รวมกันเป็นคำทักทายว่า \"สวัสดี\""
       },
       {
         "id": "u1l1-e2",
         "type": "listening_choice",
-        "wordIds": ["hsk1-126"],
+        "wordIds": [
+          "hsk1-241"
+        ],
         "promptThai": "ฟังเสียงแล้วเลือกคำที่ได้ยิน",
         "audioText": "谢谢",
-        "choices": ["谢谢 (ขอบคุณ)", "再见 (ลาก่อน)", "名字 (ชื่อ)", "朋友 (เพื่อน)"],
+        "choices": [
+          "谢谢 (ขอบคุณ)",
+          "再见 (ลาก่อน)",
+          "名字 (ชื่อ)",
+          "朋友 (เพื่อน)"
+        ],
         "answer": "谢谢 (ขอบคุณ)",
         "reasonThai": "เสียงที่ได้ยินคือ xiè xie (谢谢) แปลว่า ขอบคุณ"
       },
       {
         "id": "u1l1-e3",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-138"],
+        "wordIds": [
+          "hsk1-272",
+          "hsk1-088",
+          "hsk1-270"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"再见\" (ลาก่อน)",
         "promptHanzi": "再见",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์ (zài jiàn) หรือตัวเลขโทน (zai4 jian4)",
         "answerPinyin": "zai4 jian4",
-        "acceptedPinyin": ["zai4 jian4", "zài jiàn"],
+        "acceptedPinyin": [
+          "zai4 jian4",
+          "zài jiàn"
+        ],
         "answerDisplay": "zài jiàn (zai4 jian4)",
         "reasonThai": "再 (zài เสียง 4) + 见 (jiàn เสียง 4) ทั้งสองพยางค์เป็นเสียง 4 ทิ้งดิ่งลง"
       },
       {
         "id": "u1l1-e4",
         "type": "sentence_order",
-        "wordIds": ["hsk1-073", "hsk1-046", "hsk1-067"],
+        "wordIds": [
+          "hsk1-130",
+          "hsk1-182",
+          "hsk1-091",
+          "hsk1-146"
+        ],
         "promptThai": "เรียงคำให้มีความหมายว่า \"เธอชื่ออะไร?\"",
-        "tileBank": ["名字", "你", "什么", "叫"],
-        "answerTokens": ["你", "叫", "什么", "名字"],
+        "tileBank": [
+          "名字",
+          "你",
+          "什么",
+          "叫"
+        ],
+        "answerTokens": [
+          "你",
+          "叫",
+          "什么",
+          "名字"
+        ],
         "reasonThai": "โครงสร้างภาษาจีนเรียงเป็น ประธาน (你) + กริยา (叫) + คำถามขยายนาม (什么名字)"
       },
       {
         "id": "u1l1-e5",
         "type": "match_pairs",
-        "wordIds": ["hsk1-112", "hsk1-073", "hsk1-008", "hsk1-126"],
+        "wordIds": [
+          "hsk1-014",
+          "hsk1-241",
+          "hsk1-013",
+          "hsk1-146"
+        ],
         "promptThai": "จับคู่ตัวอักษรจีนกับความหมายภาษาไทยให้ครบ",
         "pairs": [
-          { "id": "p1", "hanzi": "我 (wǒ)", "thai": "ฉัน, ผม" },
-          { "id": "p2", "hanzi": "你 (nǐ)", "thai": "คุณ, เธอ" },
-          { "id": "p3", "hanzi": "谢谢 (xiè xie)", "thai": "ขอบคุณ" },
-          { "id": "p4", "hanzi": "不客气 (bù kè qi)", "thai": "ไม่เป็นไร" }
+          {
+            "id": "p1",
+            "hanzi": "我 (wǒ)",
+            "thai": "ฉัน, ผม"
+          },
+          {
+            "id": "p2",
+            "hanzi": "你 (nǐ)",
+            "thai": "คุณ, เธอ"
+          },
+          {
+            "id": "p3",
+            "hanzi": "谢谢 (xiè xie)",
+            "thai": "ขอบคุณ"
+          },
+          {
+            "id": "p4",
+            "hanzi": "不客气 (bù kè qi)",
+            "thai": "ไม่เป็นไร"
+          }
         ],
         "reasonThai": "เมื่อมีคนพูด 谢谢 (ขอบคุณ) เราตอบกลับว่า 不客气 (ไม่เป็นไร/ด้วยความยินดี)"
       }
@@ -79,53 +138,116 @@
       {
         "id": "u1l2-e1",
         "type": "multiple_choice",
-        "wordIds": ["hsk1-054"],
+        "wordIds": [
+          "hsk1-107",
+          "hsk1-248",
+          "hsk1-247"
+        ],
         "promptThai": "คำไหนแปลว่า \"คุณครู\"?",
-        "choices": ["老师 (lǎo shī)", "学生 (xué sheng)", "医生 (yī shēng)", "朋友 (péng you)"],
+        "choices": [
+          "老师 (lǎo shī)",
+          "学生 (xué sheng)",
+          "医生 (yī shēng)",
+          "朋友 (péng you)"
+        ],
         "answer": "老师 (lǎo shī)",
         "reasonThai": "老师 (lǎo shī) แปลว่า คุณครู ส่วน 学生 แปลว่า นักเรียน"
       },
       {
         "id": "u1l2-e2",
         "type": "listening_choice",
-        "wordIds": ["hsk1-128"],
+        "wordIds": [
+          "hsk1-248",
+          "hsk1-188",
+          "hsk1-221",
+          "hsk1-247"
+        ],
         "promptThai": "ฟังเสียงแล้วเลือกคำที่ได้ยิน",
         "audioText": "我是学生",
-        "choices": ["我是学生 (ฉันเป็นนักเรียน)", "他是老师 (เขาเป็นครู)", "她是朋友 (เธอเป็นเพื่อน)", "认识你 (รู้จักคุณ)"],
+        "choices": [
+          "我是学生 (ฉันเป็นนักเรียน)",
+          "他是老师 (เขาเป็นครู)",
+          "她是朋友 (เธอเป็นเพื่อน)",
+          "认识你 (รู้จักคุณ)"
+        ],
         "answer": "我是学生 (ฉันเป็นนักเรียน)",
         "reasonThai": "ประโยคที่ได้ยินคือ Wǒ shì xué sheng แปลว่า ฉันเป็นนักเรียน"
       },
       {
         "id": "u1l2-e3",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-096"],
+        "wordIds": [
+          "hsk1-248",
+          "hsk1-188",
+          "hsk1-221",
+          "hsk1-247"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"是\" (เป็น / คือ)",
         "promptHanzi": "是",
         "hintThai": "ตัวอย่างรูปแบบ: shì หรือ shi4",
         "answerPinyin": "shi4",
-        "acceptedPinyin": ["shi4", "shì"],
+        "acceptedPinyin": [
+          "shi4",
+          "shì"
+        ],
         "answerDisplay": "shì (shi4)",
         "reasonThai": "是 อ่านว่า shì (เสียง 4) ใช้เชื่อมประธานกับคำนาม เช่น 我是学生"
       },
       {
         "id": "u1l2-e4",
         "type": "sentence_order",
-        "wordIds": ["hsk1-086", "hsk1-073", "hsk1-031"],
+        "wordIds": [
+          "hsk1-057",
+          "hsk1-171",
+          "hsk1-079",
+          "hsk1-146"
+        ],
         "promptThai": "เรียงประโยค \"ยินดีที่ได้รู้จักคุณ\"",
-        "tileBank": ["高兴", "你", "很", "认识"],
-        "answerTokens": ["认识", "你", "很", "高兴"],
+        "tileBank": [
+          "高兴",
+          "你",
+          "很",
+          "认识"
+        ],
+        "answerTokens": [
+          "认识",
+          "你",
+          "很",
+          "高兴"
+        ],
         "reasonThai": "认识你 (ได้รู้จักคุณ) + 很高兴 (ดีใจมาก) เป็นสำนวนทักทายเมื่อพบกันครั้งแรก"
       },
       {
         "id": "u1l2-e5",
         "type": "match_pairs",
-        "wordIds": ["hsk1-105", "hsk1-106", "hsk1-110", "hsk1-076"],
+        "wordIds": [
+          "hsk1-156",
+          "hsk1-211",
+          "hsk1-152",
+          "hsk1-200"
+        ],
         "promptThai": "จับคู่คำศัพท์เกี่ยวกับผู้คนให้ถูกต้อง",
         "pairs": [
-          { "id": "p1", "hanzi": "他 (tā)", "thai": "เขา (ผู้ชาย)" },
-          { "id": "p2", "hanzi": "她 (tā)", "thai": "เธอ (ผู้หญิง)" },
-          { "id": "p3", "hanzi": "同学 (tóng xué)", "thai": "เพื่อนร่วมชั้น" },
-          { "id": "p4", "hanzi": "朋友 (péng you)", "thai": "เพื่อน" }
+          {
+            "id": "p1",
+            "hanzi": "他 (tā)",
+            "thai": "เขา (ผู้ชาย)"
+          },
+          {
+            "id": "p2",
+            "hanzi": "她 (tā)",
+            "thai": "เธอ (ผู้หญิง)"
+          },
+          {
+            "id": "p3",
+            "hanzi": "同学 (tóng xué)",
+            "thai": "เพื่อนร่วมชั้น"
+          },
+          {
+            "id": "p4",
+            "hanzi": "朋友 (péng you)",
+            "thai": "เพื่อน"
+          }
         ],
         "reasonThai": "他 และ 她 ออกเสียง tā เหมือนกัน ต่างกันที่รากศัพท์ด้านซ้าย (亻คน vs 女 ผู้หญิง)"
       }
@@ -144,55 +266,112 @@
       {
         "id": "u1l3-e1",
         "type": "multiple_choice",
-        "wordIds": ["hsk1-037", "hsk1-010"],
+        "wordIds": [
+          "hsk1-017",
+          "hsk1-077"
+        ],
         "promptThai": "\"喝茶\" (hē chá) มีความหมายว่าอย่างไร?",
         "promptHanzi": "喝茶",
         "promptPinyin": "hē chá",
-        "choices": ["ดื่มชา", "กินข้าว", "ดื่มน้ำ", "ซื้อผลไม้"],
+        "choices": [
+          "ดื่มชา",
+          "กินข้าว",
+          "ดื่มน้ำ",
+          "ซื้อผลไม้"
+        ],
         "answer": "ดื่มชา",
         "reasonThai": "喝 (hē) แปลว่า ดื่ม และ 茶 (chá) แปลว่า ชา"
       },
       {
         "id": "u1l3-e2",
         "type": "listening_choice",
-        "wordIds": ["hsk1-078"],
+        "wordIds": [
+          "hsk1-159"
+        ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
         "audioText": "苹果",
-        "choices": ["苹果 (แอปเปิล)", "米饭 (ข้าวสวย)", "水果 (ผลไม้)", "杯子 (แก้วน้ำ)"],
+        "choices": [
+          "苹果 (แอปเปิล)",
+          "米饭 (ข้าวสวย)",
+          "水果 (ผลไม้)",
+          "杯子 (แก้วน้ำ)"
+        ],
         "answer": "苹果 (แอปเปิล)",
         "reasonThai": "เสียงที่ได้ยินคือ píng guǒ (苹果) แปลว่า แอปเปิล"
       },
       {
         "id": "u1l3-e3",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-011"],
+        "wordIds": [
+          "hsk1-021",
+          "hsk1-104"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"吃\" (กิน)",
         "promptHanzi": "吃",
         "hintThai": "ตัวอย่างรูปแบบ: chī หรือ chi1",
         "answerPinyin": "chi1",
-        "acceptedPinyin": ["chi1", "chī"],
+        "acceptedPinyin": [
+          "chi1",
+          "chī"
+        ],
         "answerDisplay": "chī (chi1)",
         "reasonThai": "吃 อ่านว่า chī (เสียง 1 สูงคงที่) มีรากศัพท์ 口 (ปาก) อยู่ด้านซ้าย"
       },
       {
         "id": "u1l3-e4",
         "type": "sentence_order",
-        "wordIds": ["hsk1-112", "hsk1-115", "hsk1-011", "hsk1-100"],
+        "wordIds": [
+          "hsk1-193",
+          "hsk1-225",
+          "hsk1-021",
+          "hsk1-192"
+        ],
         "promptThai": "เรียงประโยค \"ฉันชอบกินผลไม้\"",
-        "tileBank": ["水果", "喜欢", "我", "吃"],
-        "answerTokens": ["我", "喜欢", "吃", "水果"],
+        "tileBank": [
+          "水果",
+          "喜欢",
+          "我",
+          "吃"
+        ],
+        "answerTokens": [
+          "我",
+          "喜欢",
+          "吃",
+          "水果"
+        ],
         "reasonThai": "เรียงตามลำดับ ประธาน (我) + ชอบ (喜欢) + กิน (吃) + กรรม (水果)"
       },
       {
         "id": "u1l3-e5",
         "type": "match_pairs",
-        "wordIds": ["hsk1-099", "hsk1-066", "hsk1-009", "hsk1-010"],
+        "wordIds": [
+          "hsk1-125",
+          "hsk1-016",
+          "hsk1-017",
+          "hsk1-050"
+        ],
         "promptThai": "จับคู่คำศัพท์หมวดอาหารและเครื่องดื่ม",
         "pairs": [
-          { "id": "p1", "hanzi": "水 (shuǐ)", "thai": "น้ำ" },
-          { "id": "p2", "hanzi": "茶 (chá)", "thai": "ชา" },
-          { "id": "p3", "hanzi": "米饭 (mǐ fàn)", "thai": "ข้าวสวย" },
-          { "id": "p4", "hanzi": "菜 (cài)", "thai": "กับข้าว, ผัก" }
+          {
+            "id": "p1",
+            "hanzi": "水 (shuǐ)",
+            "thai": "น้ำ"
+          },
+          {
+            "id": "p2",
+            "hanzi": "茶 (chá)",
+            "thai": "ชา"
+          },
+          {
+            "id": "p3",
+            "hanzi": "米饭 (mǐ fàn)",
+            "thai": "ข้าวสวย"
+          },
+          {
+            "id": "p4",
+            "hanzi": "菜 (cài)",
+            "thai": "กับข้าว, ผัก"
+          }
         ],
         "reasonThai": "水 = น้ำ, 茶 = ชา, 米饭 = ข้าวสวย, 菜 = กับข้าวหรือผัก"
       }
@@ -211,44 +390,95 @@
       {
         "id": "u1boss-e1",
         "type": "listening_choice",
-        "wordIds": ["hsk1-086", "hsk1-031"],
+        "wordIds": [
+          "hsk1-057",
+          "hsk1-171",
+          "hsk1-079",
+          "hsk1-146"
+        ],
         "promptThai": "ฟังเสียงประโยคแล้วเลือกความหมายที่ตรงที่สุด",
         "audioText": "认识你很高兴",
-        "choices": ["ยินดีที่ได้รู้จักคุณ", "ขอบคุณมากนะ", "เธอชอบดื่มชาไหม", "คุณครูมาแล้ว"],
+        "choices": [
+          "ยินดีที่ได้รู้จักคุณ",
+          "ขอบคุณมากนะ",
+          "เธอชอบดื่มชาไหม",
+          "คุณครูมาแล้ว"
+        ],
         "answer": "ยินดีที่ได้รู้จักคุณ",
         "reasonThai": "Rèn shi nǐ hěn gāo xìng แปลว่า ยินดีที่ได้รู้จักคุณ"
       },
       {
         "id": "u1boss-e2",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-054"],
+        "wordIds": [
+          "hsk1-107"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"老师\" (คุณครู)",
         "promptHanzi": "老师",
         "hintThai": "ตัวอย่างรูปแบบ: lǎo shī หรือ lao3 shi1",
         "answerPinyin": "lao3 shi1",
-        "acceptedPinyin": ["lao3 shi1", "lǎo shī"],
+        "acceptedPinyin": [
+          "lao3 shi1",
+          "lǎo shī"
+        ],
         "answerDisplay": "lǎo shī (lao3 shi1)",
         "reasonThai": "老 (lǎo เสียง 3) + 师 (shī เสียง 1) แปลว่า คุณครู"
       },
       {
         "id": "u1boss-e3",
         "type": "sentence_order",
-        "wordIds": ["hsk1-105", "hsk1-096", "hsk1-112", "hsk1-076"],
+        "wordIds": [
+          "hsk1-156",
+          "hsk1-030",
+          "hsk1-188",
+          "hsk1-200"
+        ],
         "promptThai": "เรียงประโยค \"เขาเป็นเพื่อนของฉัน\"",
-        "tileBank": ["朋友", "是", "我的", "他"],
-        "answerTokens": ["他", "是", "我的", "朋友"],
+        "tileBank": [
+          "朋友",
+          "是",
+          "我的",
+          "他"
+        ],
+        "answerTokens": [
+          "他",
+          "是",
+          "我的",
+          "朋友"
+        ],
         "reasonThai": "ประธาน (他) + เป็น (是) + ของฉัน (我的) + เพื่อน (朋友)"
       },
       {
         "id": "u1boss-e4",
         "type": "match_pairs",
-        "wordIds": ["hsk1-138", "hsk1-054", "hsk1-078", "hsk1-115"],
+        "wordIds": [
+          "hsk1-107",
+          "hsk1-159",
+          "hsk1-225",
+          "hsk1-272"
+        ],
         "promptThai": "จับคู่คำศัพท์เด่นประจำโซน 1",
         "pairs": [
-          { "id": "b1", "hanzi": "再见", "thai": "ลาก่อน" },
-          { "id": "b2", "hanzi": "老师", "thai": "คุณครู" },
-          { "id": "b3", "hanzi": "苹果", "thai": "แอปเปิล" },
-          { "id": "b4", "hanzi": "喜欢", "thai": "ชอบ" }
+          {
+            "id": "b1",
+            "hanzi": "再见",
+            "thai": "ลาก่อน"
+          },
+          {
+            "id": "b2",
+            "hanzi": "老师",
+            "thai": "คุณครู"
+          },
+          {
+            "id": "b3",
+            "hanzi": "苹果",
+            "thai": "แอปเปิล"
+          },
+          {
+            "id": "b4",
+            "hanzi": "喜欢",
+            "thai": "ชอบ"
+          }
         ],
         "reasonThai": "ทบทวนครบทั้งการทักทาย คนรอบตัว และของกินในโซน 1!"
       }
@@ -267,32 +497,61 @@
       {
         "id": "u2l1-e1",
         "type": "multiple_choice",
-        "wordIds": ["hsk1-120", "hsk1-016"],
+        "wordIds": [
+          "hsk1-232",
+          "hsk1-033",
+          "hsk1-173",
+          "hsk1-271"
+        ],
         "promptThai": "\"现在三点\" (xiàn zài sān diǎn) แปลว่าอะไร?",
         "promptHanzi": "现在三点",
-        "choices": ["ตอนนี้สามโมง", "พรุ่งนี้วันพุธ", "เมื่อวานห้าโมง", "รอสามนาที"],
+        "choices": [
+          "ตอนนี้สามโมง",
+          "พรุ่งนี้วันพุธ",
+          "เมื่อวานห้าโมง",
+          "รอสามนาที"
+        ],
         "answer": "ตอนนี้สามโมง",
         "reasonThai": "现在 = ตอนนี้, 三 = สาม, 点 = โมง"
       },
       {
         "id": "u2l1-e2",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-047"],
+        "wordIds": [
+          "hsk1-094",
+          "hsk1-207"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"今天\" (วันนี้)",
         "promptHanzi": "今天",
         "hintThai": "ตัวอย่างรูปแบบ: jīn tiān หรือ jin1 tian1",
         "answerPinyin": "jin1 tian1",
-        "acceptedPinyin": ["jin1 tian1", "jīn tiān"],
+        "acceptedPinyin": [
+          "jin1 tian1",
+          "jīn tiān"
+        ],
         "answerDisplay": "jīn tiān (jin1 tian1)",
         "reasonThai": "今天 อ่านเสียง 1 สูงคงที่ทั้งสองพยางค์ (jīn tiān)"
       },
       {
         "id": "u2l1-e3",
         "type": "sentence_order",
-        "wordIds": ["hsk1-068", "hsk1-127", "hsk1-114"],
+        "wordIds": [
+          "hsk1-129",
+          "hsk1-243",
+          "hsk1-207",
+          "hsk1-223"
+        ],
         "promptThai": "เรียงประโยค \"พรุ่งนี้วันศุกร์\"",
-        "tileBank": ["五", "明天", "星期"],
-        "answerTokens": ["明天", "星期", "五"],
+        "tileBank": [
+          "五",
+          "明天",
+          "星期"
+        ],
+        "answerTokens": [
+          "明天",
+          "星期",
+          "五"
+        ],
         "reasonThai": "明天 (พรุ่งนี้) + 星期五 (วันศุกร์ — ชาวจีนนับวันจันทร์เป็นเลข 1)"
       }
     ]
@@ -310,23 +569,53 @@
       {
         "id": "u2l2-e1",
         "type": "listening_choice",
-        "wordIds": ["hsk1-029", "hsk1-005"],
+        "wordIds": [
+          "hsk1-054",
+          "hsk1-167",
+          "hsk1-298"
+        ],
         "promptThai": "ฟังเสียงแล้วเลือกความหมายที่ถูกต้อง",
         "audioText": "坐飞机去北京",
-        "choices": ["นั่งเครื่องบินไปปักกิ่ง", "นั่งแท็กซี่ไปโรงเรียน", "ไปซื้อของที่ร้านค้า", "ทำงานที่โรงพยาบาล"],
+        "choices": [
+          "นั่งเครื่องบินไปปักกิ่ง",
+          "นั่งแท็กซี่ไปโรงเรียน",
+          "ไปซื้อของที่ร้านค้า",
+          "ทำงานที่โรงพยาบาล"
+        ],
         "answer": "นั่งเครื่องบินไปปักกิ่ง",
         "reasonThai": "坐飞机 (นั่งเครื่องบิน) + 去北京 (ไปปักกิ่ง)"
       },
       {
         "id": "u2l2-e2",
         "type": "match_pairs",
-        "wordIds": ["hsk1-130", "hsk1-089", "hsk1-134", "hsk1-012"],
+        "wordIds": [
+          "hsk1-022",
+          "hsk1-174",
+          "hsk1-250",
+          "hsk1-257"
+        ],
         "promptThai": "จับคู่สถานที่และพาหนะให้ถูกต้อง",
         "pairs": [
-          { "id": "s1", "hanzi": "学校 (xué xiào)", "thai": "โรงเรียน" },
-          { "id": "s2", "hanzi": "商店 (shāng diàn)", "thai": "ร้านค้า" },
-          { "id": "s3", "hanzi": "医院 (yī yuàn)", "thai": "โรงพยาบาล" },
-          { "id": "s4", "hanzi": "出租车 (chū zū chē)", "thai": "รถแท็กซี่" }
+          {
+            "id": "s1",
+            "hanzi": "学校 (xué xiào)",
+            "thai": "โรงเรียน"
+          },
+          {
+            "id": "s2",
+            "hanzi": "商店 (shāng diàn)",
+            "thai": "ร้านค้า"
+          },
+          {
+            "id": "s3",
+            "hanzi": "医院 (yī yuàn)",
+            "thai": "โรงพยาบาล"
+          },
+          {
+            "id": "s4",
+            "hanzi": "出租车 (chū zū chē)",
+            "thai": "รถแท็กซี่"
+          }
         ],
         "reasonThai": "คำสถานที่และพาหนะหลักที่ใช้เดินทางจริงในชีวิตประจำวัน"
       }
@@ -345,30 +634,58 @@
       {
         "id": "u2boss-e1",
         "type": "sentence_order",
-        "wordIds": ["hsk1-068", "hsk1-112", "hsk1-083", "hsk1-130"],
+        "wordIds": [
+          "hsk1-129",
+          "hsk1-250",
+          "hsk1-167",
+          "hsk1-207"
+        ],
         "promptThai": "เรียงประโยค \"พรุ่งนี้ฉันไปโรงเรียน\"",
-        "tileBank": ["学校", "去", "我", "明天"],
-        "answerTokens": ["明天", "我", "去", "学校"],
+        "tileBank": [
+          "学校",
+          "去",
+          "我",
+          "明天"
+        ],
+        "answerTokens": [
+          "明天",
+          "我",
+          "去",
+          "学校"
+        ],
         "reasonThai": "บอกเวลา (明天) + ประธาน (我) + ไป (去) + สถานที่ (学校)"
       },
       {
         "id": "u2boss-e2",
         "type": "type_pinyin",
-        "wordIds": ["hsk1-083"],
+        "wordIds": [
+          "hsk1-167"
+        ],
         "promptThai": "พิมพ์พินอินของคำว่า \"去\" (ไป)",
         "promptHanzi": "去",
         "hintThai": "ตัวอย่างรูปแบบ: qù หรือ qu4",
         "answerPinyin": "qu4",
-        "acceptedPinyin": ["qu4", "qù"],
+        "acceptedPinyin": [
+          "qu4",
+          "qù"
+        ],
         "answerDisplay": "qù (qu4)",
         "reasonThai": "去 อ่านว่า qù (เสียง 4) แปลว่า ไป"
       },
       {
         "id": "u2boss-e3",
         "type": "multiple_choice",
-        "wordIds": ["hsk1-012"],
+        "wordIds": [
+          "hsk1-022",
+          "hsk1-020"
+        ],
         "promptThai": "ถ้าอยากเรียก \"รถแท็กซี่\" ต้องพูดคำไหน?",
-        "choices": ["出租车 (chū zū chē)", "飞机 (fēi jī)", "火车站 (huǒ chē zhàn)", "饭馆 (fàn guǎn)"],
+        "choices": [
+          "出租车 (chū zū chē)",
+          "飞机 (fēi jī)",
+          "火车站 (huǒ chē zhàn)",
+          "饭馆 (fàn guǎn)"
+        ],
         "answer": "出租车 (chū zū chē)",
         "reasonThai": "出租车 แปลว่า รถแท็กซี่"
       }

@@ -188,7 +188,7 @@ export function createExamScreen(options = {}) {
 
     const tag = document.createElement('span');
     tag.className = 'shell-phase-tag';
-    tag.textContent = 'ข้อสอบจำลองจับเวลา · HSK 1–6';
+    tag.textContent = 'ข้อสอบจำลองจับเวลา · HSK 1–9';
 
     const title = document.createElement('h1');
     title.className = 'shell-title';

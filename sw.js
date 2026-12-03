@@ -4,9 +4,9 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v7';
+const SHELL_CACHE = 'hsk-thai-shell-v8';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
-const DATA_CACHE = 'hsk-thai-data-v1';
+const DATA_CACHE = 'hsk-thai-data-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   './data/lessons-hsk4.json',
   './data/lessons-hsk5.json',
   './data/lessons-hsk6.json',
+  './data/lessons-hsk7-9.json',
   './data/hsk1-strokes.json',
   './data/reader-texts.json',
   './src/app.js',

@@ -27,7 +27,7 @@ export function buildShareCardSpec({
     aspectRatio: '9:16',
     template: isStreak ? 'streak' : 'achievement',
     displayName: String(displayName || 'ผู้เรียนสายลุย'),
-    headline: isStreak ? `${streakDays} วันติดแล้ว!` : `พิชิต HSK ${hskLevel}`,
+    headline: isStreak ? `${streakDays} วันติดแล้ว!` : `พิชิต ${hskLevel === 7 ? 'HSK 7-9' : `HSK ${hskLevel}`}`,
     subheadline: isStreak
       ? 'ฝึกภาษาจีนทุกวันแบบไม่มีหลุด'
       : `ผ่านแล้ว ${completedLessons} บทเรียน · ${tierNameThai}`,
@@ -37,7 +37,7 @@ export function buildShareCardSpec({
       { label: 'สตรีคต่อเนื่อง', value: `${streakDays} วัน` },
       { label: 'บทเรียนที่ผ่าน', value: `${completedLessons} บท` }
     ],
-    footerTag: 'HSK ไทย · เรียนจีนตั้งแต่ศูนย์ถึง HSK 6'
+    footerTag: 'HSK ไทย · เรียนจีนตั้งแต่ศูนย์ถึง HSK 9'
   };
 }
 

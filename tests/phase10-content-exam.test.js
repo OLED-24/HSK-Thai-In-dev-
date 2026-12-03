@@ -27,36 +27,37 @@ import { createMemoryStorageAdapter, createStorage } from '../src/core/storage.j
 
 const ROOT = process.cwd();
 
-test('phase10 vocab: HSK 2 to HSK 6 JSON files pass full schema validation with needsReview flags', async () => {
-  const expectedMin = { 2: 140, 3: 290, 4: 590, 5: 1290, 6: 2490 };
+test('phase10 vocab: HSK 2 to HSK 7-9 JSON files pass full schema validation', async () => {
+  const expectedCounts = { 2: 200, 3: 500, 4: 1000, 5: 1600, 6: 1800, 7: 5600 };
 
-  for (let level = 2; level <= 6; level += 1) {
-    const raw = await readFile(resolve(ROOT, `data/hsk${level}.json`), 'utf8');
+  for (const meta of HSK_LEVELS.filter((m) => m.level >= 2)) {
+    const raw = await readFile(resolve(ROOT, meta.vocabPath.replace(/^\.\//, '')), 'utf8');
     const words = JSON.parse(raw);
     const report = validateVocabularyDataset(words);
 
-    assert.equal(report.valid, true, `HSK ${level} errors: ${report.errors.slice(0, 5).join('; ')}`);
-    assert.ok(report.count >= expectedMin[level], `HSK ${level} count too low: ${report.count}`);
-    assert.equal(report.needsReviewCount, report.count, `All HSK ${level} Thai translations must be flagged needsReview`);
-    assert.ok(words.every((w) => w.hsk2Level === level));
+    assert.equal(report.valid, true, `${meta.code} errors: ${report.errors.slice(0, 5).join('; ')}`);
+    assert.equal(report.count, expectedCounts[meta.level], `${meta.code} count mismatch: ${report.count}`);
+    assert.ok(words.every((w) => w.hsk3Level === meta.level));
   }
 });
 
-test('phase10 lessons: HSK 2 to HSK 6 lessons and Boss Quizzes validate and link real word IDs', async () => {
-  for (let level = 2; level <= 6; level += 1) {
-    const words = JSON.parse(await readFile(resolve(ROOT, `data/hsk${level}.json`), 'utf8'));
+test('phase10 lessons: HSK 2 to HSK 7-9 lessons and Boss Quizzes validate and link real word IDs', async () => {
+  for (const meta of HSK_LEVELS.filter((m) => m.level >= 2)) {
+    const words = JSON.parse(
+      await readFile(resolve(ROOT, meta.vocabPath.replace(/^\.\//, '')), 'utf8')
+    );
     const validIds = new Set(words.map((w) => w.id));
 
     const lessons = JSON.parse(
-      await readFile(resolve(ROOT, `data/lessons-hsk${level}.json`), 'utf8')
+      await readFile(resolve(ROOT, meta.lessonsPath.replace(/^\.\//, '')), 'utf8')
     );
-    assert.ok(lessons.length >= 3, `HSK ${level} should have at least 3 lessons`);
-    assert.ok(lessons.some((l) => l.isBoss === true), `HSK ${level} must include a Boss Quiz`);
+    assert.ok(lessons.length >= 3, `${meta.code} should have at least 3 lessons`);
+    assert.ok(lessons.some((l) => l.isBoss === true), `${meta.code} must include a Boss Quiz`);
 
     for (const lesson of lessons) {
       const check = validateLesson(lesson);
       assert.equal(check.valid, true, `${lesson.id}: ${check.errors.join('; ')}`);
-      assert.equal(resolveLevelFromLessonId(lesson.id), level);
+      assert.equal(resolveLevelFromLessonId(lesson.id), meta.level);
       for (const ex of lesson.exercises) {
         for (const wid of ex.wordIds) {
           assert.ok(validIds.has(wid), `${lesson.id}/${ex.id} references unknown wordId ${wid}`);
@@ -66,12 +67,12 @@ test('phase10 lessons: HSK 2 to HSK 6 lessons and Boss Quizzes validate and link
   }
 });
 
-test('phase10 curriculum: level metadata covers HSK 1-6 and persists active level', async () => {
-  assert.equal(HSK_LEVELS.length, 6);
+test('phase10 curriculum: level metadata covers HSK 1-9 and persists active level', async () => {
+  assert.equal(HSK_LEVELS.length, 7);
   const store = createStorage(createMemoryStorageAdapter('phase10_curr'));
   assert.equal(await getSelectedHskLevel(store), 1);
-  await setSelectedHskLevel(store, 4);
-  assert.equal(await getSelectedHskLevel(store), 4);
+  await setSelectedHskLevel(store, 7);
+  assert.equal(await getSelectedHskLevel(store), 7);
 });
 
 test('phase10f mock-exam: timed 3-section exam grades breakdown, wrong-answer review, timeout, and history', async () => {

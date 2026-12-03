@@ -39,8 +39,8 @@ export function validateWordEntry(entry) {
 
   const label = isNonEmptyString(entry.id) ? entry.id : '<missing-id>';
 
-  if (!isNonEmptyString(entry.id) || !/^hsk[1-6]-\d{3,4}$/.test(entry.id)) {
-    errors.push(`${label}: id must match /^hsk[1-6]-\\d{3,4}$/`);
+  if (!isNonEmptyString(entry.id) || !/^hsk[1-7]-\d{3,4}$/.test(entry.id)) {
+    errors.push(`${label}: id must match /^hsk[1-7]-\\d{3,4}$/`);
   }
 
   if (!entry.hanzi || typeof entry.hanzi !== 'object') {
@@ -95,8 +95,11 @@ export function validateWordEntry(entry) {
     errors.push(`${label}: englishMeaning must be a non-empty English string`);
   }
 
-  if (!Number.isInteger(entry.hsk2Level) || entry.hsk2Level < 1 || entry.hsk2Level > 6) {
-    errors.push(`${label}: hsk2Level must be an integer 1..6`);
+  if (
+    entry.hsk2Level !== null &&
+    (!Number.isInteger(entry.hsk2Level) || entry.hsk2Level < 1 || entry.hsk2Level > 6)
+  ) {
+    errors.push(`${label}: hsk2Level must be an integer 1..6 or null`);
   }
 
   if (
@@ -181,10 +184,11 @@ export function validateVocabularyDataset(words) {
 
     const simp = word?.hanzi?.simplified;
     if (typeof simp === 'string') {
-      if (seenSimplified.has(simp)) {
-        errors.push(`Duplicate hanzi.simplified "${simp}"`);
+      const dedupeKey = `${simp}|${word?.pinyinNumbers || ''}|${word?.partOfSpeech || ''}|${word?.englishMeaning || ''}`;
+      if (seenSimplified.has(dedupeKey)) {
+        errors.push(`Duplicate entry "${simp}" (${word?.pinyinNumbers || ''})`);
       }
-      seenSimplified.add(simp);
+      seenSimplified.add(dedupeKey);
     }
   }
 

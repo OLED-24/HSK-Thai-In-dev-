@@ -16,17 +16,17 @@
         "wordIds": [
           "hsk6-0001"
         ],
-        "promptThai": "คำว่า \"呵\" (hē) แปลว่าอะไร?",
-        "promptHanzi": "呵",
-        "promptPinyin": "hē",
+        "promptThai": "คำว่า \"岸\" (àn) แปลว่าอะไร?",
+        "promptHanzi": "岸",
+        "promptPinyin": "àn",
         "choices": [
-          "กริยา: in order; in sequence; close to; adjacent to",
-          "คำนาม: cancer",
-          "คำเสริมน้ำเสียง: expel breath; my goodness",
-          "คำอุทาน: hey; ow; ouch"
+          "กรณีตัวอย่าง",
+          "นวด",
+          "เพื่อบอกเป็นนัย, เพื่อบอกเป็นนัย",
+          "ชายฝั่ง, ชายฝั่ง, ธนาคาร"
         ],
-        "answer": "คำเสริมน้ำเสียง: expel breath; my goodness",
-        "reasonThai": "呵 (hē) หมายถึง คำเสริมน้ำเสียง: expel breath; my goodness"
+        "answer": "ชายฝั่ง, ชายฝั่ง, ธนาคาร",
+        "reasonThai": "岸 (àn) หมายถึง ชายฝั่ง, ชายฝั่ง, ธนาคาร"
       },
       {
         "id": "hsk6l1-e2",
@@ -35,15 +35,15 @@
           "hsk6-0002"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "哎哟",
+        "audioText": "案例",
         "choices": [
-          "癌症 (คำนาม: cancer)",
-          "哎哟 (คำอุทาน: hey; ow; ouch)",
-          "呵 (คำเสริมน้ำเสียง: expel breath; my goodness)",
-          "挨 (กริยา: in order; in sequence; close to; adjacent to)"
+          "暗示 (เพื่อบอกเป็นนัย, เพื่อบอกเป็นนัย)",
+          "昂贵 (ราคาแพง)",
+          "案例 (กรณีตัวอย่าง)",
+          "按摩 (นวด)"
         ],
-        "answer": "哎哟 (คำอุทาน: hey; ow; ouch)",
-        "reasonThai": "เสียงที่ได้ยินคือ āi yō (哎哟) แปลว่า คำอุทาน: hey; ow; ouch"
+        "answer": "案例 (กรณีตัวอย่าง)",
+        "reasonThai": "เสียงที่ได้ยินคือ àn lì (案例) แปลว่า กรณีตัวอย่าง"
       },
       {
         "id": "hsk6l1-e3",
@@ -51,16 +51,16 @@
         "wordIds": [
           "hsk6-0003"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"挨\" (กริยา: in order; in sequence; close to; adjacent to)",
-        "promptHanzi": "挨",
+        "promptThai": "พิมพ์พินอินของคำว่า \"按摩\" (นวด)",
+        "promptHanzi": "按摩",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "ai1",
+        "answerPinyin": "an4 mo2",
         "acceptedPinyin": [
-          "ai1",
-          "āi"
+          "an4 mo2",
+          "àn mó"
         ],
-        "answerDisplay": "āi (ai1)",
-        "reasonThai": "挨 อ่านว่า āi (ai1)"
+        "answerDisplay": "àn mó (an4 mo2)",
+        "reasonThai": "按摩 อ่านว่า àn mó (an4 mo2)"
       },
       {
         "id": "hsk6l1-e4",
@@ -68,9 +68,9 @@
         "wordIds": [
           "hsk6-0004"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 癌症 (คำนาม: cancer) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 暗示 (เพื่อบอกเป็นนัย, เพื่อบอกเป็นนัย) ด้วยกัน\"",
         "tileBank": [
-          "癌症",
+          "暗示",
           "学习",
           "我们",
           "一起"
@@ -79,43 +79,43 @@
           "我们",
           "一起",
           "学习",
-          "癌症"
+          "暗示"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 癌症"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 暗示"
       },
       {
         "id": "hsk6l1-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk6-0004",
           "hsk6-0005",
           "hsk6-0006",
-          "hsk6-0007"
+          "hsk6-0007",
+          "hsk6-0008"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 6 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "癌症 (ái zhèng)",
-            "thai": "คำนาม: cancer"
+            "hanzi": "昂贵 (áng guì)",
+            "thai": "ราคาแพง"
           },
           {
             "id": "p2",
-            "hanzi": "爱不释手 (ài bù shì shǒu)",
-            "thai": "กริยา: (idiom) to like sth so much that one is reluctant to put it down; to find sth utterly irresistible"
+            "hanzi": "白白 (bái bái)",
+            "thai": "เปล่าประโยชน์เพื่ออะไร"
           },
           {
             "id": "p3",
-            "hanzi": "爱戴 (ài dài)",
-            "thai": "กริยา: to love and respect; love and respect"
+            "hanzi": "白领 (bái lǐng)",
+            "thai": "คนงานปกขาว"
           },
           {
             "id": "p4",
-            "hanzi": "暧昧 (ài mèi)",
-            "thai": "คำคุณศัพท์: vague; ambiguous; equivocal"
+            "hanzi": "摆 (bǎi)",
+            "thai": "เพื่อวางเพื่อจัดเตรียม"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 6 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 6"
       }
     ]
   },
@@ -126,71 +126,71 @@
     "zoneTitleThai": "HSK 6 · ภาษาขั้นสูงและสำนวนจีน",
     "order": 2,
     "isBoss": false,
-    "titleThai": "บทที่ 2: สำนวนและการสื่อสารเชิงลึก",
-    "subtitleThai": "ถ้อยคำและสำนวนระดับสูง HSK 6",
+    "titleThai": "บทที่ 2: สำนวนและโครงสร้างระดับสูง",
+    "subtitleThai": "เข้าใจความหมายแฝงและการใช้คำอย่างสละสลวย",
     "xpReward": 45,
     "exercises": [
       {
         "id": "hsk6l2-e1",
         "type": "multiple_choice",
         "wordIds": [
-          "hsk6-0626"
+          "hsk6-0181"
         ],
-        "promptThai": "คำว่า \"富裕\" (fù yù) แปลว่าอะไร?",
-        "promptHanzi": "富裕",
-        "promptPinyin": "fù yù",
+        "promptThai": "คำว่า \"抽象\" (chōu xiàng) แปลว่าอะไร?",
+        "promptHanzi": "抽象",
+        "promptPinyin": "chōu xiàng",
         "choices": [
-          "กริยา: in order; in sequence; close to; adjacent to",
-          "คำคุณศัพท์: prosperous; well-to-do; well-off",
-          "คำเสริมน้ำเสียง: expel breath; my goodness",
-          "คำอุทาน: hey; ow; ouch"
+          "เพื่อจัดเตรียม, เพื่อจัดเตรียม",
+          "เบื้องต้น, เริ่มต้น",
+          "นามธรรม",
+          "กังวล"
         ],
-        "answer": "คำคุณศัพท์: prosperous; well-to-do; well-off",
-        "reasonThai": "富裕 (fù yù) หมายถึง คำคุณศัพท์: prosperous; well-to-do; well-off"
+        "answer": "นามธรรม",
+        "reasonThai": "抽象 (chōu xiàng) หมายถึง นามธรรม"
       },
       {
         "id": "hsk6l2-e2",
         "type": "listening_choice",
         "wordIds": [
-          "hsk6-0627"
+          "hsk6-0182"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "赋予",
+        "audioText": "愁",
         "choices": [
-          "赋予 (กริยา: to assign; to entrust (a task); to give)",
-          "呵 (คำเสริมน้ำเสียง: expel breath; my goodness)",
-          "哎哟 (คำอุทาน: hey; ow; ouch)",
-          "挨 (กริยา: in order; in sequence; close to; adjacent to)"
+          "出场 (ที่จะปรากฏตัวบนเวทีเพื่อเข้าไป)",
+          "愁 (กังวล)",
+          "筹备 (เพื่อจัดเตรียม, เพื่อจัดเตรียม)",
+          "初步 (เบื้องต้น, เริ่มต้น)"
         ],
-        "answer": "赋予 (กริยา: to assign; to entrust (a task); to give)",
-        "reasonThai": "เสียงที่ได้ยินคือ fù yǔ (赋予) แปลว่า กริยา: to assign; to entrust (a task); to give"
+        "answer": "愁 (กังวล)",
+        "reasonThai": "เสียงที่ได้ยินคือ chóu (愁) แปลว่า กังวล"
       },
       {
         "id": "hsk6l2-e3",
         "type": "type_pinyin",
         "wordIds": [
-          "hsk6-0628"
+          "hsk6-0183"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"腹泻\" (กริยา: diarrhea; to have the runs)",
-        "promptHanzi": "腹泻",
+        "promptThai": "พิมพ์พินอินของคำว่า \"筹备\" (เพื่อจัดเตรียม, เพื่อจัดเตรียม)",
+        "promptHanzi": "筹备",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "fu4 xie4",
+        "answerPinyin": "chou2 bei4",
         "acceptedPinyin": [
-          "fu4 xie4",
-          "fù xiè"
+          "chou2 bei4",
+          "chóu bèi"
         ],
-        "answerDisplay": "fù xiè (fu4 xie4)",
-        "reasonThai": "腹泻 อ่านว่า fù xiè (fu4 xie4)"
+        "answerDisplay": "chóu bèi (chou2 bei4)",
+        "reasonThai": "筹备 อ่านว่า chóu bèi (chou2 bei4)"
       },
       {
         "id": "hsk6l2-e4",
         "type": "sentence_order",
         "wordIds": [
-          "hsk6-0629"
+          "hsk6-0184"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 覆盖 (กริยา: to cover) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 初步 (เบื้องต้น, เริ่มต้น) ด้วยกัน\"",
         "tileBank": [
-          "覆盖",
+          "初步",
           "学习",
           "我们",
           "一起"
@@ -199,43 +199,163 @@
           "我们",
           "一起",
           "学习",
-          "覆盖"
+          "初步"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 覆盖"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 初步"
       },
       {
         "id": "hsk6l2-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk6-0629",
-          "hsk6-0630",
-          "hsk6-0631",
-          "hsk6-0632"
+          "hsk6-0185",
+          "hsk6-0186",
+          "hsk6-0187",
+          "hsk6-0188"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 6 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "覆盖 (fù gài)",
-            "thai": "กริยา: to cover"
+            "hanzi": "出场 (chū chǎng)",
+            "thai": "ที่จะปรากฏตัวบนเวทีเพื่อเข้าไป"
           },
           {
             "id": "p2",
-            "hanzi": "夫妇 (fū fù)",
-            "thai": "คำนาม: a (married) couple; husband and wife"
+            "hanzi": "初等 (chū děng)",
+            "thai": "ระดับประถมศึกษา"
           },
           {
             "id": "p3",
-            "hanzi": "夫人 (fū ren)",
-            "thai": "คำนาม: lady; madam; Mrs."
+            "hanzi": "出境 (chū jìng)",
+            "thai": "ที่จะออกจากประเทศ"
           },
           {
             "id": "p4",
-            "hanzi": "改良 (gǎi liáng)",
-            "thai": "กริยา: to improve (sth); to reform (a system)"
+            "hanzi": "出力 (chū lì)",
+            "thai": "ใช้ความพยายามเพื่อมีส่วนร่วม"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 6 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 6"
+      }
+    ]
+  },
+  {
+    "id": "hsk6-u1-l3",
+    "hskLevel": 6,
+    "unit": 6,
+    "zoneTitleThai": "HSK 6 · ภาษาขั้นสูงและสำนวนจีน",
+    "order": 3,
+    "isBoss": false,
+    "titleThai": "บทที่ 3: การอภิปรายและวิเคราะห์เชิงลึก",
+    "subtitleThai": "ใช้ภาษาจีนระดับสูงเพื่อสื่อสารอย่างมืออาชีพ",
+    "xpReward": 45,
+    "exercises": [
+      {
+        "id": "hsk6l3-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk6-0361"
+        ],
+        "promptThai": "คำว่า \"法规\" (fǎ guī) แปลว่าอะไร?",
+        "promptHanzi": "法规",
+        "promptPinyin": "fǎ guī",
+        "choices": [
+          "ทั้งหมด ทุก ๆ",
+          "กฎหมายข้อบังคับ",
+          "วัดคำพูดการกระทำเหตุการณ์ที่เกิดขึ้น",
+          "ไม่ว่าง"
+        ],
+        "answer": "กฎหมายข้อบังคับ",
+        "reasonThai": "法规 (fǎ guī) หมายถึง กฎหมายข้อบังคับ"
+      },
+      {
+        "id": "hsk6l3-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk6-0362"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "番",
+        "choices": [
+          "番 (วัดคำพูดการกระทำเหตุการณ์ที่เกิดขึ้น)",
+          "繁忙 (ไม่ว่าง)",
+          "凡是 (ทั้งหมด ทุก ๆ)",
+          "繁殖 (ที่จะผสมพันธุ์เพื่อสืบพันธุ์)"
+        ],
+        "answer": "番 (วัดคำพูดการกระทำเหตุการณ์ที่เกิดขึ้น)",
+        "reasonThai": "เสียงที่ได้ยินคือ fān (番) แปลว่า วัดคำพูดการกระทำเหตุการณ์ที่เกิดขึ้น"
+      },
+      {
+        "id": "hsk6l3-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk6-0363"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"繁忙\" (ไม่ว่าง)",
+        "promptHanzi": "繁忙",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "fan2 mang2",
+        "acceptedPinyin": [
+          "fan2 mang2",
+          "fán máng"
+        ],
+        "answerDisplay": "fán máng (fan2 mang2)",
+        "reasonThai": "繁忙 อ่านว่า fán máng (fan2 mang2)"
+      },
+      {
+        "id": "hsk6l3-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk6-0364"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 凡是 (ทั้งหมด ทุก ๆ) ด้วยกัน\"",
+        "tileBank": [
+          "凡是",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "凡是"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 凡是"
+      },
+      {
+        "id": "hsk6l3-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk6-0365",
+          "hsk6-0366",
+          "hsk6-0367",
+          "hsk6-0368"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 6 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "繁殖 (fán zhí)",
+            "thai": "ที่จะผสมพันธุ์เพื่อสืบพันธุ์"
+          },
+          {
+            "id": "p2",
+            "hanzi": "反馈 (fǎn kuì)",
+            "thai": "เพื่อให้ข้อเสนอแนะ"
+          },
+          {
+            "id": "p3",
+            "hanzi": "反思 (fǎn sī)",
+            "thai": "เพื่อไตร่ตรองคิดย้อนกลับไป"
+          },
+          {
+            "id": "p4",
+            "hanzi": "犯 (fàn)",
+            "thai": "ก่ออาชญากรรม, ฝ่าฝืน"
+          }
+        ],
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 6"
       }
     ]
   },
@@ -244,73 +364,73 @@
     "hskLevel": 6,
     "unit": 6,
     "zoneTitleThai": "HSK 6 · ภาษาขั้นสูงและสำนวนจีน",
-    "order": 3,
+    "order": 4,
     "isBoss": true,
-    "titleThai": "บอสควิซ HSK 6",
-    "subtitleThai": "ทดสอบรวมคำศัพท์และโครงสร้าง HSK 6",
-    "xpReward": 70,
+    "titleThai": "บอสประจำบท HSK 6",
+    "subtitleThai": "ทดสอบความเชี่ยวชาญคำศัพท์ระดับ HSK 6",
+    "xpReward": 60,
     "exercises": [
       {
-        "id": "hsk6l3-e1",
+        "id": "hsk6boss-e1",
         "type": "multiple_choice",
         "wordIds": [
-          "hsk6-1251"
+          "hsk6-0541"
         ],
-        "promptThai": "คำว่า \"美妙\" (měi miào) แปลว่าอะไร?",
-        "promptHanzi": "美妙",
-        "promptPinyin": "měi miào",
+        "promptThai": "คำว่า \"和谐\" (hé xié) แปลว่าอะไร?",
+        "promptHanzi": "和谐",
+        "promptPinyin": "hé xié",
         "choices": [
-          "คำคุณศัพท์: beautiful; wonderful; splendid",
-          "คำเสริมน้ำเสียง: expel breath; my goodness",
-          "คำอุทาน: hey; ow; ouch",
-          "กริยา: in order; in sequence; close to; adjacent to"
+          "กลมกลืน",
+          "แกนกลาง",
+          "เฮ้",
+          "มืด"
         ],
-        "answer": "คำคุณศัพท์: beautiful; wonderful; splendid",
-        "reasonThai": "美妙 (měi miào) หมายถึง คำคุณศัพท์: beautiful; wonderful; splendid"
+        "answer": "กลมกลืน",
+        "reasonThai": "和谐 (hé xié) หมายถึง กลมกลืน"
       },
       {
-        "id": "hsk6l3-e2",
+        "id": "hsk6boss-e2",
         "type": "listening_choice",
         "wordIds": [
-          "hsk6-1252"
+          "hsk6-0542"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "门诊",
+        "audioText": "核心",
         "choices": [
-          "呵 (คำเสริมน้ำเสียง: expel breath; my goodness)",
-          "哎哟 (คำอุทาน: hey; ow; ouch)",
-          "挨 (กริยา: in order; in sequence; close to; adjacent to)",
-          "门诊 (คำนาม: outpatient service)"
+          "嘿 (เฮ้)",
+          "黑暗 (มืด)",
+          "痕迹 (ติดตาม, มาร์ค)",
+          "核心 (แกนกลาง)"
         ],
-        "answer": "门诊 (คำนาม: outpatient service)",
-        "reasonThai": "เสียงที่ได้ยินคือ mén zhěn (门诊) แปลว่า คำนาม: outpatient service"
+        "answer": "核心 (แกนกลาง)",
+        "reasonThai": "เสียงที่ได้ยินคือ hé xīn (核心) แปลว่า แกนกลาง"
       },
       {
-        "id": "hsk6l3-e3",
+        "id": "hsk6boss-e3",
         "type": "type_pinyin",
         "wordIds": [
-          "hsk6-1253"
+          "hsk6-0543"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"萌芽\" (กริยา: to sprout (lit. or fig.); to bud; to germinate)",
-        "promptHanzi": "萌芽",
+        "promptThai": "พิมพ์พินอินของคำว่า \"嘿\" (เฮ้)",
+        "promptHanzi": "嘿",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "meng2 ya2",
+        "answerPinyin": "hei1",
         "acceptedPinyin": [
-          "meng2 ya2",
-          "méng yá"
+          "hei1",
+          "hēi"
         ],
-        "answerDisplay": "méng yá (meng2 ya2)",
-        "reasonThai": "萌芽 อ่านว่า méng yá (meng2 ya2)"
+        "answerDisplay": "hēi (hei1)",
+        "reasonThai": "嘿 อ่านว่า hēi (hei1)"
       },
       {
-        "id": "hsk6l3-e4",
+        "id": "hsk6boss-e4",
         "type": "sentence_order",
         "wordIds": [
-          "hsk6-1254"
+          "hsk6-0544"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 蒙 (กริยา: drizzle; mist) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 黑暗 (มืด) ด้วยกัน\"",
         "tileBank": [
-          "蒙",
+          "黑暗",
           "学习",
           "我们",
           "一起"
@@ -319,43 +439,43 @@
           "我们",
           "一起",
           "学习",
-          "蒙"
+          "黑暗"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 蒙"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 黑暗"
       },
       {
-        "id": "hsk6l3-e5",
+        "id": "hsk6boss-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk6-1254",
-          "hsk6-1255",
-          "hsk6-1256",
-          "hsk6-1257"
+          "hsk6-0545",
+          "hsk6-0546",
+          "hsk6-0547",
+          "hsk6-0548"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 6 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "蒙 (méng)",
-            "thai": "กริยา: drizzle; mist"
+            "hanzi": "痕迹 (hén jì)",
+            "thai": "ติดตาม, มาร์ค"
           },
           {
             "id": "p2",
-            "hanzi": "猛烈 (měng liè)",
-            "thai": "คำคุณศัพท์: fierce; violent; vigorous; intense"
+            "hanzi": "狠 (hěn)",
+            "thai": "ดุร้ายโหดร้าย; ทำให้ใจแข็งกระด้าง อย่างดุเดือด"
           },
           {
             "id": "p3",
-            "hanzi": "梦想 (mèng xiǎng)",
-            "thai": "คำนาม: (fig.) to dream of; dream"
+            "hanzi": "恨 (hèn)",
+            "thai": "เกลียด"
           },
           {
             "id": "p4",
-            "hanzi": "眯 (mí)",
-            "thai": "กริยา: to blind (as with dust); Taiwan pr. [mǐ]"
+            "hanzi": "横 (héng)",
+            "thai": "แนวนอนข้าม; ข้าม; เส้นแนวนอน"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 6 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 6"
       }
     ]
   }

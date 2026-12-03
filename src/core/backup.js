@@ -6,7 +6,7 @@
 import { HSK_LEVELS } from './curriculum.js';
 
 export const BACKUP_FORMAT_VERSION = 1;
-export const OFFLINE_DATA_CACHE = 'hsk-thai-data-v1';
+export const OFFLINE_DATA_CACHE = 'hsk-thai-data-v2';
 
 /**
  * Exports all keys currently persisted in storage into a versioned JSON-serializable snapshot.
@@ -103,7 +103,7 @@ export async function getCachedOfflinePacks(cacheStorage = globalThis.caches) {
  * Downloads and caches HSK 2-6 vocabulary JSON packs on demand for offline study.
  */
 export async function downloadOfflineVocabPacks({
-  levels = [2, 3, 4, 5, 6],
+  levels = [2, 3, 4, 5, 6, 7],
   fetcher = globalThis.fetch,
   cacheStorage = globalThis.caches
 } = {}) {

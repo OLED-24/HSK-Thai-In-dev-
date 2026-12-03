@@ -32,14 +32,14 @@ test('phase15 multi-level deck: switches between HSK 1 and HSK 2 cohorts cleanly
   await setSelectedHskLevel(storage, 1);
   const s1 = await deck.loadSession(5);
   assert.equal(s1.queue.length, 5);
-  assert.equal(s1.queue[0].word.hsk2Level, 1);
+  assert.equal(s1.queue[0].word.hsk3Level, 1);
 
   // Switch to HSK 2: should seed HSK 2 starter cohort instead of returning empty queue
   await setSelectedHskLevel(storage, 2);
   activeWords = hsk2;
   const s2 = await deck.loadSession(5);
   assert.equal(s2.queue.length, 5);
-  assert.equal(s2.queue[0].word.hsk2Level, 2);
+  assert.equal(s2.queue[0].word.hsk3Level, 2);
 
   const dueCount = await countDueCards(storage, now);
   assert.equal(dueCount, 10);
@@ -105,14 +105,14 @@ test('phase15 offline packs & PNG icons: caches HSK 2-6 packs and verifies PNG P
   });
 
   const downloaded = await downloadOfflineVocabPacks({
-    levels: [2, 3, 4, 5, 6],
+    levels: [2, 3, 4, 5, 6, 7],
     fetcher: mockFetch,
     cacheStorage: mockCaches
   });
-  assert.deepEqual(downloaded, ['HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6']);
+  assert.deepEqual(downloaded, ['HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'HSK 7-9']);
 
   const status = await getCachedOfflinePacks(mockCaches);
-  assert.equal(status.length, 5);
+  assert.equal(status.length, 6);
   assert.equal(status.every((p) => p.cached), true);
 
   for (const iconFile of ['icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png']) {

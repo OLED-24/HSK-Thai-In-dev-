@@ -3,11 +3,11 @@
     "id": "hsk3-u1-l1",
     "hskLevel": 3,
     "unit": 3,
-    "zoneTitleThai": "HSK 3 · สังคม การเรียน และการทำงาน",
+    "zoneTitleThai": "HSK 3 · การสนทนาและประสบการณ์",
     "order": 1,
     "isBoss": false,
-    "titleThai": "บทที่ 1: สนทนาในชีวิตจริง",
-    "subtitleThai": "คำเชื่อมและคำกริยาสำคัญระดับกลางต้น",
+    "titleThai": "บทที่ 1: การเรียน การทำงาน และแผนอนาคต",
+    "subtitleThai": "คำศัพท์สำคัญสำหรับเล่าเรื่องราวและเป้าหมาย",
     "xpReward": 30,
     "exercises": [
       {
@@ -20,13 +20,13 @@
         "promptHanzi": "阿姨",
         "promptPinyin": "ā yí",
         "choices": [
-          "คำนาม: to like; to be fond of; to take pleasure in; to be keen on; interest; hobby",
-          "คำนาม: maternal aunt; step-mother; childcare worker",
-          "คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!",
-          "คำคุณศัพท์: low; short (in length)"
+          "สั้น",
+          "คู่สมรส",
+          "เงียบ",
+          "ป้า"
         ],
-        "answer": "คำนาม: maternal aunt; step-mother; childcare worker",
-        "reasonThai": "阿姨 (ā yí) หมายถึง คำนาม: maternal aunt; step-mother; childcare worker"
+        "answer": "ป้า",
+        "reasonThai": "阿姨 (ā yí) หมายถึง ป้า"
       },
       {
         "id": "hsk3l1-e2",
@@ -35,15 +35,15 @@
           "hsk3-002"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "啊",
+        "audioText": "矮",
         "choices": [
-          "啊 (คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!)",
-          "阿姨 (คำนาม: maternal aunt; step-mother; childcare worker)",
-          "矮 (คำคุณศัพท์: low; short (in length))",
-          "爱好 (คำนาม: to like; to be fond of; to take pleasure in; to be keen on; interest; hobby)"
+          "安静 (เงียบ)",
+          "安全 (ปลอดภัย)",
+          "矮 (สั้น)",
+          "爱人 (คู่สมรส)"
         ],
-        "answer": "啊 (คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!)",
-        "reasonThai": "เสียงที่ได้ยินคือ ā (啊) แปลว่า คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!"
+        "answer": "矮 (สั้น)",
+        "reasonThai": "เสียงที่ได้ยินคือ ǎi (矮) แปลว่า สั้น"
       },
       {
         "id": "hsk3l1-e3",
@@ -51,16 +51,16 @@
         "wordIds": [
           "hsk3-003"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"矮\" (คำคุณศัพท์: low; short (in length))",
-        "promptHanzi": "矮",
+        "promptThai": "พิมพ์พินอินของคำว่า \"爱人\" (คู่สมรส)",
+        "promptHanzi": "爱人",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "ai3",
+        "answerPinyin": "ai4 ren5",
         "acceptedPinyin": [
-          "ai3",
-          "ǎi"
+          "ai4 ren5",
+          "ài ren"
         ],
-        "answerDisplay": "ǎi (ai3)",
-        "reasonThai": "矮 อ่านว่า ǎi (ai3)"
+        "answerDisplay": "ài ren (ai4 ren5)",
+        "reasonThai": "爱人 อ่านว่า ài ren (ai4 ren5)"
       },
       {
         "id": "hsk3l1-e4",
@@ -68,9 +68,9 @@
         "wordIds": [
           "hsk3-004"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 爱好 (คำนาม: to like; to be fond of; to take pleasure in; to be keen on; interest; hobby) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 安静 (เงียบ) ด้วยกัน\"",
         "tileBank": [
-          "爱好",
+          "安静",
           "学习",
           "我们",
           "一起"
@@ -79,43 +79,43 @@
           "我们",
           "一起",
           "学习",
-          "爱好"
+          "安静"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 爱好"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 安静"
       },
       {
         "id": "hsk3l1-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk3-004",
           "hsk3-005",
           "hsk3-006",
-          "hsk3-007"
+          "hsk3-007",
+          "hsk3-008"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 3 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "爱好 (ài hào)",
-            "thai": "คำนาม: to like; to be fond of; to take pleasure in; to be keen on; interest; hobby"
+            "hanzi": "安全 (ān quán)",
+            "thai": "ปลอดภัย"
           },
           {
             "id": "p2",
-            "hanzi": "安静 (ān jìng)",
-            "thai": "คำคุณศัพท์: quiet; peaceful; calm"
+            "hanzi": "把 (bǎ)",
+            "thai": "วัดคำสำหรับวัตถุที่มีด้ามจับ อนุภาคสำหรับการบังว"
           },
           {
             "id": "p3",
-            "hanzi": "把 (bǎ)",
-            "thai": "บุพบท: to hold; to grasp; to hold a baby in position to help it urinate or defecate; handlebar"
+            "hanzi": "搬 (bān)",
+            "thai": "ที่จะย้ายเพื่อดำเนินการ"
           },
           {
             "id": "p4",
-            "hanzi": "班 (bān)",
-            "thai": "คำนาม: team; class; grade; (military) squad; work shift"
+            "hanzi": "班级 (bān jí)",
+            "thai": "ชั้นเรียน, เกรด"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 3 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 3"
       }
     ]
   },
@@ -123,74 +123,74 @@
     "id": "hsk3-u1-l2",
     "hskLevel": 3,
     "unit": 3,
-    "zoneTitleThai": "HSK 3 · สังคม การเรียน และการทำงาน",
+    "zoneTitleThai": "HSK 3 · การสนทนาและประสบการณ์",
     "order": 2,
     "isBoss": false,
-    "titleThai": "บทที่ 2: สถานการณ์รอบตัว",
-    "subtitleThai": "คำบรรยายเหตุการณ์และประสบการณ์",
+    "titleThai": "บทที่ 2: สังคม วัฒนธรรม และการใช้ชีวิต",
+    "subtitleThai": "ขยายคลังคำศัพท์สำหรับการสนทนาระดับกลางต้น",
     "xpReward": 30,
     "exercises": [
       {
         "id": "hsk3l2-e1",
         "type": "multiple_choice",
         "wordIds": [
-          "hsk3-075"
+          "hsk3-051"
         ],
-        "promptThai": "คำว่า \"复习\" (fù xí) แปลว่าอะไร?",
-        "promptHanzi": "复习",
-        "promptPinyin": "fù xí",
+        "promptThai": "คำว่า \"差\" (chà) แปลว่าอะไร?",
+        "promptHanzi": "差",
+        "promptPinyin": "chà",
         "choices": [
-          "กริยา: to review; revision",
-          "คำนาม: maternal aunt; step-mother; childcare worker",
-          "คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!",
-          "คำคุณศัพท์: low; short (in length)"
+          "เพื่อลิ้มรส",
+          "บ่อยครั้งบ่อยครั้ง",
+          "แย่, แย่; ขาด",
+          "เกือบจะคล้ายกัน เกือบแล้ว"
         ],
-        "answer": "กริยา: to review; revision",
-        "reasonThai": "复习 (fù xí) หมายถึง กริยา: to review; revision"
+        "answer": "แย่, แย่; ขาด",
+        "reasonThai": "差 (chà) หมายถึง แย่, แย่; ขาด"
       },
       {
         "id": "hsk3l2-e2",
         "type": "listening_choice",
         "wordIds": [
-          "hsk3-076"
+          "hsk3-052"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "敢",
+        "audioText": "差不多",
         "choices": [
-          "阿姨 (คำนาม: maternal aunt; step-mother; childcare worker)",
-          "啊 (คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!)",
-          "矮 (คำคุณศัพท์: low; short (in length))",
-          "敢 (กริยา: to dare; daring; (polite) may I venture)"
+          "常见 (ทั่วไป)",
+          "差不多 (เกือบจะคล้ายกัน เกือบแล้ว)",
+          "尝 (เพื่อลิ้มรส)",
+          "常 (บ่อยครั้งบ่อยครั้ง)"
         ],
-        "answer": "敢 (กริยา: to dare; daring; (polite) may I venture)",
-        "reasonThai": "เสียงที่ได้ยินคือ gǎn (敢) แปลว่า กริยา: to dare; daring; (polite) may I venture"
+        "answer": "差不多 (เกือบจะคล้ายกัน เกือบแล้ว)",
+        "reasonThai": "เสียงที่ได้ยินคือ chà bu duō (差不多) แปลว่า เกือบจะคล้ายกัน เกือบแล้ว"
       },
       {
         "id": "hsk3l2-e3",
         "type": "type_pinyin",
         "wordIds": [
-          "hsk3-077"
+          "hsk3-053"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"感冒\" (กริยา: to catch cold; (common) cold; (coll.) to be interested in (often used in the negative))",
-        "promptHanzi": "感冒",
+        "promptThai": "พิมพ์พินอินของคำว่า \"尝\" (เพื่อลิ้มรส)",
+        "promptHanzi": "尝",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "gan3 mao4",
+        "answerPinyin": "chang2",
         "acceptedPinyin": [
-          "gan3 mao4",
-          "gǎn mào"
+          "chang2",
+          "cháng"
         ],
-        "answerDisplay": "gǎn mào (gan3 mao4)",
-        "reasonThai": "感冒 อ่านว่า gǎn mào (gan3 mao4)"
+        "answerDisplay": "cháng (chang2)",
+        "reasonThai": "尝 อ่านว่า cháng (chang2)"
       },
       {
         "id": "hsk3l2-e4",
         "type": "sentence_order",
         "wordIds": [
-          "hsk3-078"
+          "hsk3-054"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 干净 (คำคุณศัพท์: clean; neat) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 常 (บ่อยครั้งบ่อยครั้ง) ด้วยกัน\"",
         "tileBank": [
-          "干净",
+          "常",
           "学习",
           "我们",
           "一起"
@@ -199,43 +199,163 @@
           "我们",
           "一起",
           "学习",
-          "干净"
+          "常"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 干净"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 常"
       },
       {
         "id": "hsk3l2-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk3-078",
-          "hsk3-079",
-          "hsk3-080",
-          "hsk3-081"
+          "hsk3-055",
+          "hsk3-056",
+          "hsk3-057",
+          "hsk3-058"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 3 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "干净 (gān jìng)",
-            "thai": "คำคุณศัพท์: clean; neat"
+            "hanzi": "常见 (cháng jiàn)",
+            "thai": "ทั่วไป"
           },
           {
             "id": "p2",
-            "hanzi": "刚才 (gāng cái)",
-            "thai": "เวลา: just now; a moment ago"
+            "hanzi": "常用 (cháng yòng)",
+            "thai": "ใช้กันทั่วไป"
           },
           {
             "id": "p3",
-            "hanzi": "根据 (gēn jù)",
-            "thai": "บุพบท: according to; based on; basis"
+            "hanzi": "常常 (cháng cháng)",
+            "thai": "บ่อยครั้ง"
           },
           {
             "id": "p4",
-            "hanzi": "跟 (gēn)",
-            "thai": "บุพบท: heel; to follow closely; to go with"
+            "hanzi": "衬衫 (chèn shān)",
+            "thai": "เสื้อ"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 3 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 3"
+      }
+    ]
+  },
+  {
+    "id": "hsk3-u1-l3",
+    "hskLevel": 3,
+    "unit": 3,
+    "zoneTitleThai": "HSK 3 · การสนทนาและประสบการณ์",
+    "order": 3,
+    "isBoss": false,
+    "titleThai": "บทที่ 3: การแก้ปัญหาและคำอธิบาย",
+    "subtitleThai": "เชื่อมประโยคและอธิบายสถานการณ์ได้ชัดเจน",
+    "xpReward": 30,
+    "exercises": [
+      {
+        "id": "hsk3l3-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk3-101"
+        ],
+        "promptThai": "คำว่า \"冬天\" (dōng tiān) แปลว่าอะไร?",
+        "promptHanzi": "冬天",
+        "promptPinyin": "dōng tiān",
+        "choices": [
+          "สวนสัตว์",
+          "ฤดูหนาว",
+          "ที่จะเข้าใจ",
+          "สัตว์"
+        ],
+        "answer": "ฤดูหนาว",
+        "reasonThai": "冬天 (dōng tiān) หมายถึง ฤดูหนาว"
+      },
+      {
+        "id": "hsk3l3-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk3-102"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "懂得",
+        "choices": [
+          "懂得 (ที่จะเข้าใจ)",
+          "动物 (สัตว์)",
+          "动物园 (สวนสัตว์)",
+          "短 (สั้น)"
+        ],
+        "answer": "懂得 (ที่จะเข้าใจ)",
+        "reasonThai": "เสียงที่ได้ยินคือ dǒng de (懂得) แปลว่า ที่จะเข้าใจ"
+      },
+      {
+        "id": "hsk3l3-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk3-103"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"动物\" (สัตว์)",
+        "promptHanzi": "动物",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "dong4 wu4",
+        "acceptedPinyin": [
+          "dong4 wu4",
+          "dòng wù"
+        ],
+        "answerDisplay": "dòng wù (dong4 wu4)",
+        "reasonThai": "动物 อ่านว่า dòng wù (dong4 wu4)"
+      },
+      {
+        "id": "hsk3l3-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk3-104"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 动物园 (สวนสัตว์) ด้วยกัน\"",
+        "tileBank": [
+          "动物园",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "动物园"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 动物园"
+      },
+      {
+        "id": "hsk3l3-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk3-105",
+          "hsk3-106",
+          "hsk3-107",
+          "hsk3-108"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 3 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "短 (duǎn)",
+            "thai": "สั้น"
+          },
+          {
+            "id": "p2",
+            "hanzi": "短裤 (duǎn kù)",
+            "thai": "กางเกงขาสั้น"
+          },
+          {
+            "id": "p3",
+            "hanzi": "段 (duàn)",
+            "thai": "วัดคำของส่วนย่อหน้า"
+          },
+          {
+            "id": "p4",
+            "hanzi": "锻炼 (duàn liàn)",
+            "thai": "ออกกำลังกาย"
+          }
+        ],
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 3"
       }
     ]
   },
@@ -243,74 +363,74 @@
     "id": "hsk3-u1-boss",
     "hskLevel": 3,
     "unit": 3,
-    "zoneTitleThai": "HSK 3 · สังคม การเรียน และการทำงาน",
-    "order": 3,
+    "zoneTitleThai": "HSK 3 · การสนทนาและประสบการณ์",
+    "order": 4,
     "isBoss": true,
-    "titleThai": "บอสควิซ HSK 3",
-    "subtitleThai": "ทดสอบรวมคำศัพท์และโครงสร้าง HSK 3",
-    "xpReward": 50,
+    "titleThai": "บอสประจำบท HSK 3",
+    "subtitleThai": "ทดสอบความแม่นยำคำศัพท์ระดับ HSK 3",
+    "xpReward": 45,
     "exercises": [
       {
-        "id": "hsk3l3-e1",
+        "id": "hsk3boss-e1",
         "type": "multiple_choice",
-        "wordIds": [
-          "hsk3-149"
-        ],
-        "promptThai": "คำว่า \"礼物\" (lǐ wù) แปลว่าอะไร?",
-        "promptHanzi": "礼物",
-        "promptPinyin": "lǐ wù",
-        "choices": [
-          "คำนาม: maternal aunt; step-mother; childcare worker",
-          "คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!",
-          "คำคุณศัพท์: low; short (in length)",
-          "คำนาม: gift; present"
-        ],
-        "answer": "คำนาม: gift; present",
-        "reasonThai": "礼物 (lǐ wù) หมายถึง คำนาม: gift; present"
-      },
-      {
-        "id": "hsk3l3-e2",
-        "type": "listening_choice",
-        "wordIds": [
-          "hsk3-150"
-        ],
-        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "历史",
-        "choices": [
-          "啊 (คำเสริมน้ำเสียง: interjection of surprise; Ah!; Oh!)",
-          "矮 (คำคุณศัพท์: low; short (in length))",
-          "历史 (คำนาม: history)",
-          "阿姨 (คำนาม: maternal aunt; step-mother; childcare worker)"
-        ],
-        "answer": "历史 (คำนาม: history)",
-        "reasonThai": "เสียงที่ได้ยินคือ lì shǐ (历史) แปลว่า คำนาม: history"
-      },
-      {
-        "id": "hsk3l3-e3",
-        "type": "type_pinyin",
         "wordIds": [
           "hsk3-151"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"脸\" (คำนาม: face)",
-        "promptHanzi": "脸",
-        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "lian3",
-        "acceptedPinyin": [
-          "lian3",
-          "liǎn"
+        "promptThai": "คำว่า \"刮\" (guā) แปลว่าอะไร?",
+        "promptHanzi": "刮",
+        "promptPinyin": "guā",
+        "choices": [
+          "ขูด, เป่า",
+          "ปิด, ปิด; ผ่าน",
+          "เพื่อปิดอุปกรณ์",
+          "ความสัมพันธ์; (ที่เกี่ยวข้อง)"
         ],
-        "answerDisplay": "liǎn (lian3)",
-        "reasonThai": "脸 อ่านว่า liǎn (lian3)"
+        "answer": "ขูด, เป่า",
+        "reasonThai": "刮 (guā) หมายถึง ขูด, เป่า"
       },
       {
-        "id": "hsk3l3-e4",
-        "type": "sentence_order",
+        "id": "hsk3boss-e2",
+        "type": "listening_choice",
         "wordIds": [
           "hsk3-152"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 练习 (กริยา: to practice; exercise; drill) ด้วยกัน\"",
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "关",
+        "choices": [
+          "关机 (เพื่อปิดอุปกรณ์)",
+          "关系 (ความสัมพันธ์; (ที่เกี่ยวข้อง))",
+          "关心 (ที่จะดูแล, จะต้องกังวล)",
+          "关 (ปิด, ปิด; ผ่าน)"
+        ],
+        "answer": "关 (ปิด, ปิด; ผ่าน)",
+        "reasonThai": "เสียงที่ได้ยินคือ guān (关) แปลว่า ปิด, ปิด; ผ่าน"
+      },
+      {
+        "id": "hsk3boss-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk3-153"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"关机\" (เพื่อปิดอุปกรณ์)",
+        "promptHanzi": "关机",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "guan1 ji1",
+        "acceptedPinyin": [
+          "guan1 ji1",
+          "guān jī"
+        ],
+        "answerDisplay": "guān jī (guan1 ji1)",
+        "reasonThai": "关机 อ่านว่า guān jī (guan1 ji1)"
+      },
+      {
+        "id": "hsk3boss-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk3-154"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 关系 (ความสัมพันธ์; (ที่เกี่ยวข้อง)) ด้วยกัน\"",
         "tileBank": [
-          "练习",
+          "关系",
           "学习",
           "我们",
           "一起"
@@ -319,43 +439,43 @@
           "我们",
           "一起",
           "学习",
-          "练习"
+          "关系"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 练习"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 关系"
       },
       {
-        "id": "hsk3l3-e5",
+        "id": "hsk3boss-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk3-152",
-          "hsk3-153",
-          "hsk3-154",
-          "hsk3-155"
+          "hsk3-155",
+          "hsk3-156",
+          "hsk3-157",
+          "hsk3-158"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 3 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "练习 (liàn xí)",
-            "thai": "กริยา: to practice; exercise; drill"
+            "hanzi": "关心 (guān xīn)",
+            "thai": "ที่จะดูแล, จะต้องกังวล"
           },
           {
             "id": "p2",
-            "hanzi": "辆 (liàng)",
-            "thai": "ลักษณนาม: classifier for vehicles"
+            "hanzi": "关于 (guān yú)",
+            "thai": "เกี่ยวกับ, เกี่ยวกับ"
           },
           {
             "id": "p3",
-            "hanzi": "邻居 (lín jū)",
-            "thai": "คำนาม: neighbor; next door"
+            "hanzi": "关注 (guān zhù)",
+            "thai": "ให้ความสนใจติดตาม"
           },
           {
             "id": "p4",
-            "hanzi": "楼 (lóu)",
-            "thai": "คำนาม: house with more than 1 story; storied building; floor"
+            "hanzi": "国家 (guó jiā)",
+            "thai": "ประเทศ"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 3 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 3"
       }
     ]
   }

@@ -3,11 +3,11 @@
     "id": "hsk5-u1-l1",
     "hskLevel": 5,
     "unit": 5,
-    "zoneTitleThai": "HSK 5 · ข่าวสาร บทความ และภาษาทางการ",
+    "zoneTitleThai": "HSK 5 · บทความ ข่าว และวิชาการ",
     "order": 1,
     "isBoss": false,
-    "titleThai": "บทที่ 1: อ่านข่าวและบทความ",
-    "subtitleThai": "คำศัพท์ระดับสูงตอนต้นสำหรับสื่อและงานเขียน",
+    "titleThai": "บทที่ 1: คำศัพท์ข่าวสารและเศรษฐกิจ",
+    "subtitleThai": "คำศัพท์สำคัญสำหรับการอ่านบทความและข่าวจีน",
     "xpReward": 40,
     "exercises": [
       {
@@ -16,17 +16,17 @@
         "wordIds": [
           "hsk5-0001"
         ],
-        "promptThai": "คำว่า \"唉\" (āi) แปลว่าอะไร?",
-        "promptHanzi": "唉",
+        "promptThai": "คำว่า \"哎\" (āi) แปลว่าอะไร?",
+        "promptHanzi": "哎",
         "promptPinyin": "āi",
         "choices": [
-          "กริยา: to cherish; to treasure; to take care of",
-          "กริยา: to cherish; to treasure; to use sparingly",
-          "คำนาม: compassion; kindness; care for others",
-          "คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh"
+          "โอ้ ฉัน อา",
+          "อนิจจาโอ้",
+          "ที่จะทะนุถนอมดูแลอย่างดี",
+          "เฮ้โอ้"
         ],
-        "answer": "คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh",
-        "reasonThai": "唉 (āi) หมายถึง คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh"
+        "answer": "เฮ้โอ้",
+        "reasonThai": "哎 (āi) หมายถึง เฮ้โอ้"
       },
       {
         "id": "hsk5l1-e2",
@@ -35,15 +35,15 @@
           "hsk5-0002"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "爱护",
+        "audioText": "哎呀",
         "choices": [
-          "爱惜 (กริยา: to cherish; to treasure; to use sparingly)",
-          "爱心 (คำนาม: compassion; kindness; care for others)",
-          "爱护 (กริยา: to cherish; to treasure; to take care of)",
-          "唉 (คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh)"
+          "爱护 (ที่จะทะนุถนอมดูแลอย่างดี)",
+          "安 (สงบสุข; เพื่อสงบสติอารมณ์)",
+          "哎呀 (โอ้ ฉัน อา)",
+          "唉 (อนิจจาโอ้)"
         ],
-        "answer": "爱护 (กริยา: to cherish; to treasure; to take care of)",
-        "reasonThai": "เสียงที่ได้ยินคือ ài hù (爱护) แปลว่า กริยา: to cherish; to treasure; to take care of"
+        "answer": "哎呀 (โอ้ ฉัน อา)",
+        "reasonThai": "เสียงที่ได้ยินคือ āi yā (哎呀) แปลว่า โอ้ ฉัน อา"
       },
       {
         "id": "hsk5l1-e3",
@@ -51,16 +51,16 @@
         "wordIds": [
           "hsk5-0003"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"爱惜\" (กริยา: to cherish; to treasure; to use sparingly)",
-        "promptHanzi": "爱惜",
+        "promptThai": "พิมพ์พินอินของคำว่า \"唉\" (อนิจจาโอ้)",
+        "promptHanzi": "唉",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "ai4 xi1",
+        "answerPinyin": "ai4",
         "acceptedPinyin": [
-          "ai4 xi1",
-          "ài xī"
+          "ai4",
+          "ài"
         ],
-        "answerDisplay": "ài xī (ai4 xi1)",
-        "reasonThai": "爱惜 อ่านว่า ài xī (ai4 xi1)"
+        "answerDisplay": "ài (ai4)",
+        "reasonThai": "唉 อ่านว่า ài (ai4)"
       },
       {
         "id": "hsk5l1-e4",
@@ -68,9 +68,9 @@
         "wordIds": [
           "hsk5-0004"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 爱心 (คำนาม: compassion; kindness; care for others) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 爱护 (ที่จะทะนุถนอมดูแลอย่างดี) ด้วยกัน\"",
         "tileBank": [
-          "爱心",
+          "爱护",
           "学习",
           "我们",
           "一起"
@@ -79,43 +79,43 @@
           "我们",
           "一起",
           "学习",
-          "爱心"
+          "爱护"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 爱心"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 爱护"
       },
       {
         "id": "hsk5l1-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk5-0004",
           "hsk5-0005",
           "hsk5-0006",
-          "hsk5-0007"
+          "hsk5-0007",
+          "hsk5-0008"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 5 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "爱心 (ài xīn)",
-            "thai": "คำนาม: compassion; kindness; care for others"
+            "hanzi": "安 (ān)",
+            "thai": "สงบสุข; เพื่อสงบสติอารมณ์"
           },
           {
             "id": "p2",
-            "hanzi": "安慰 (ān wèi)",
-            "thai": "กริยา: to comfort; to console"
+            "hanzi": "安全带 (ān quán dài)",
+            "thai": "เข็มขัดนิรภัย"
           },
           {
             "id": "p3",
-            "hanzi": "安装 (ān zhuāng)",
-            "thai": "กริยา: to install; to erect; to fix"
+            "hanzi": "安慰 (ān wèi)",
+            "thai": "เพื่อความสะดวกสบายเพื่อปลอบใจ ปลอบโยน"
           },
           {
             "id": "p4",
-            "hanzi": "岸 (àn)",
-            "thai": "คำนาม: bank; shore; beach; coast"
+            "hanzi": "安装 (ān zhuāng)",
+            "thai": "เพื่อติดตั้งเพื่อตั้งค่า"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 5 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 5"
       }
     ]
   },
@@ -123,74 +123,74 @@
     "id": "hsk5-u1-l2",
     "hskLevel": 5,
     "unit": 5,
-    "zoneTitleThai": "HSK 5 · ข่าวสาร บทความ และภาษาทางการ",
+    "zoneTitleThai": "HSK 5 · บทความ ข่าว และวิชาการ",
     "order": 2,
     "isBoss": false,
-    "titleThai": "บทที่ 2: การวิเคราะห์และอธิบาย",
-    "subtitleThai": "กริยาและคุณศัพท์ระดับทางการ HSK 5",
+    "titleThai": "บทที่ 2: แนวคิด การวิเคราะห์ และเหตุผล",
+    "subtitleThai": "ถ่ายทอดความคิดเชิงลึกได้แม่นยำยิ่งขึ้น",
     "xpReward": 40,
     "exercises": [
       {
         "id": "hsk5l2-e1",
         "type": "multiple_choice",
         "wordIds": [
-          "hsk5-0325"
+          "hsk5-0161"
         ],
-        "promptThai": "คำว่า \"各自\" (gè zì) แปลว่าอะไร?",
-        "promptHanzi": "各自",
-        "promptPinyin": "gè zì",
+        "promptThai": "คำว่า \"充满\" (chōng mǎn) แปลว่าอะไร?",
+        "promptHanzi": "充满",
+        "promptPinyin": "chōng mǎn",
         "choices": [
-          "กริยา: to cherish; to treasure; to take care of",
-          "กริยา: to cherish; to treasure; to use sparingly",
-          "สรรพนาม: each; respective; apiece",
-          "คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh"
+          "เพียงพอเพียงพอ",
+          "ที่จะทำซ้ำ",
+          "เติมเต็ม, เติมเต็ม",
+          "เพื่อเติมเงินเพื่อเติมเงิน"
         ],
-        "answer": "สรรพนาม: each; respective; apiece",
-        "reasonThai": "各自 (gè zì) หมายถึง สรรพนาม: each; respective; apiece"
+        "answer": "เติมเต็ม, เติมเต็ม",
+        "reasonThai": "充满 (chōng mǎn) หมายถึง เติมเต็ม, เติมเต็ม"
       },
       {
         "id": "hsk5l2-e2",
         "type": "listening_choice",
         "wordIds": [
-          "hsk5-0326"
+          "hsk5-0162"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "根",
+        "audioText": "充值",
         "choices": [
-          "爱惜 (กริยา: to cherish; to treasure; to use sparingly)",
-          "根 (ลักษณนาม: root; basis; classifier for long slender objects, e.g. cigarettes, guitar strings)",
-          "唉 (คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh)",
-          "爱护 (กริยา: to cherish; to treasure; to take care of)"
+          "虫子 (แมลง, แมลง)",
+          "充值 (เพื่อเติมเงินเพื่อเติมเงิน)",
+          "充足 (เพียงพอเพียงพอ)",
+          "重复 (ที่จะทำซ้ำ)"
         ],
-        "answer": "根 (ลักษณนาม: root; basis; classifier for long slender objects, e.g. cigarettes, guitar strings)",
-        "reasonThai": "เสียงที่ได้ยินคือ gēn (根) แปลว่า ลักษณนาม: root; basis; classifier for long slender objects, e.g. cigarettes, guitar strings"
+        "answer": "充值 (เพื่อเติมเงินเพื่อเติมเงิน)",
+        "reasonThai": "เสียงที่ได้ยินคือ chōng zhí (充值) แปลว่า เพื่อเติมเงินเพื่อเติมเงิน"
       },
       {
         "id": "hsk5l2-e3",
         "type": "type_pinyin",
         "wordIds": [
-          "hsk5-0327"
+          "hsk5-0163"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"根本\" (คำวิเศษณ์: fundamental; basic; root)",
-        "promptHanzi": "根本",
+        "promptThai": "พิมพ์พินอินของคำว่า \"充足\" (เพียงพอเพียงพอ)",
+        "promptHanzi": "充足",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "gen1 ben3",
+        "answerPinyin": "chong1 zu2",
         "acceptedPinyin": [
-          "gen1 ben3",
-          "gēn běn"
+          "chong1 zu2",
+          "chōng zú"
         ],
-        "answerDisplay": "gēn běn (gen1 ben3)",
-        "reasonThai": "根本 อ่านว่า gēn běn (gen1 ben3)"
+        "answerDisplay": "chōng zú (chong1 zu2)",
+        "reasonThai": "充足 อ่านว่า chōng zú (chong1 zu2)"
       },
       {
         "id": "hsk5l2-e4",
         "type": "sentence_order",
         "wordIds": [
-          "hsk5-0328"
+          "hsk5-0164"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 更加 (คำวิเศษณ์: more (than sth else); even more) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 重复 (ที่จะทำซ้ำ) ด้วยกัน\"",
         "tileBank": [
-          "更加",
+          "重复",
           "学习",
           "我们",
           "一起"
@@ -199,43 +199,163 @@
           "我们",
           "一起",
           "学习",
-          "更加"
+          "重复"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 更加"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 重复"
       },
       {
         "id": "hsk5l2-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk5-0328",
-          "hsk5-0329",
-          "hsk5-0330",
-          "hsk5-0331"
+          "hsk5-0165",
+          "hsk5-0166",
+          "hsk5-0167",
+          "hsk5-0168"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 5 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "更加 (gèng jiā)",
-            "thai": "คำวิเศษณ์: more (than sth else); even more"
+            "hanzi": "虫子 (chóng zi)",
+            "thai": "แมลง, แมลง"
           },
           {
             "id": "p2",
-            "hanzi": "工厂 (gōng chǎng)",
-            "thai": "คำนาม: factory"
+            "hanzi": "宠物 (chǒng wù)",
+            "thai": "สัตว์เลี้ยง"
           },
           {
             "id": "p3",
-            "hanzi": "工程师 (gōng chéng shī)",
-            "thai": "คำนาม: engineer"
+            "hanzi": "抽 (chōu)",
+            "thai": "เพื่อเอาออก, ดึงออก, สูบบุหรี่"
           },
           {
             "id": "p4",
-            "hanzi": "工人 (gōng rén)",
-            "thai": "คำนาม: worker"
+            "hanzi": "丑 (chǒu)",
+            "thai": "น่าเกลียด"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 5 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 5"
+      }
+    ]
+  },
+  {
+    "id": "hsk5-u1-l3",
+    "hskLevel": 5,
+    "unit": 5,
+    "zoneTitleThai": "HSK 5 · บทความ ข่าว และวิชาการ",
+    "order": 3,
+    "isBoss": false,
+    "titleThai": "บทที่ 3: ภาษาทางการและการนำเสนอ",
+    "subtitleThai": "คำศัพท์ทางการที่ใช้ในงานเขียนและการบรรยาย",
+    "xpReward": 40,
+    "exercises": [
+      {
+        "id": "hsk5l3-e1",
+        "type": "multiple_choice",
+        "wordIds": [
+          "hsk5-0321"
+        ],
+        "promptThai": "คำว่า \"发起\" (fā qǐ) แปลว่าอะไร?",
+        "promptHanzi": "发起",
+        "promptPinyin": "fā qǐ",
+        "choices": [
+          "ลงโทษ ปรับ",
+          "เพื่อเริ่มต้นเพื่อเปิดตัว",
+          "พูด; คำพูด",
+          "ออกเสียง; การออกเสียง"
+        ],
+        "answer": "เพื่อเริ่มต้นเพื่อเปิดตัว",
+        "reasonThai": "发起 (fā qǐ) หมายถึง เพื่อเริ่มต้นเพื่อเปิดตัว"
+      },
+      {
+        "id": "hsk5l3-e2",
+        "type": "listening_choice",
+        "wordIds": [
+          "hsk5-0322"
+        ],
+        "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
+        "audioText": "发言",
+        "choices": [
+          "发言 (พูด; คำพูด)",
+          "发音 (ออกเสียง; การออกเสียง)",
+          "罚 (ลงโทษ ปรับ)",
+          "罚款 (สบายดี; ก็ได้)"
+        ],
+        "answer": "发言 (พูด; คำพูด)",
+        "reasonThai": "เสียงที่ได้ยินคือ fā yán (发言) แปลว่า พูด; คำพูด"
+      },
+      {
+        "id": "hsk5l3-e3",
+        "type": "type_pinyin",
+        "wordIds": [
+          "hsk5-0323"
+        ],
+        "promptThai": "พิมพ์พินอินของคำว่า \"发音\" (ออกเสียง; การออกเสียง)",
+        "promptHanzi": "发音",
+        "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
+        "answerPinyin": "fa1 yin1",
+        "acceptedPinyin": [
+          "fa1 yin1",
+          "fā yīn"
+        ],
+        "answerDisplay": "fā yīn (fa1 yin1)",
+        "reasonThai": "发音 อ่านว่า fā yīn (fa1 yin1)"
+      },
+      {
+        "id": "hsk5l3-e4",
+        "type": "sentence_order",
+        "wordIds": [
+          "hsk5-0324"
+        ],
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 罚 (ลงโทษ ปรับ) ด้วยกัน\"",
+        "tileBank": [
+          "罚",
+          "学习",
+          "我们",
+          "一起"
+        ],
+        "answerTokens": [
+          "我们",
+          "一起",
+          "学习",
+          "罚"
+        ],
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 罚"
+      },
+      {
+        "id": "hsk5l3-e5",
+        "type": "match_pairs",
+        "wordIds": [
+          "hsk5-0325",
+          "hsk5-0326",
+          "hsk5-0327",
+          "hsk5-0328"
+        ],
+        "promptThai": "จับคู่คำศัพท์ HSK 5 กับความหมายให้ถูกต้อง",
+        "pairs": [
+          {
+            "id": "p1",
+            "hanzi": "罚款 (fá kuǎn)",
+            "thai": "สบายดี; ก็ได้"
+          },
+          {
+            "id": "p2",
+            "hanzi": "法院 (fǎ yuàn)",
+            "thai": "ศาล, ศาลกฎหมาย"
+          },
+          {
+            "id": "p3",
+            "hanzi": "翻 (fān)",
+            "thai": "ที่จะพลิกกลับเพื่อพลิก"
+          },
+          {
+            "id": "p4",
+            "hanzi": "番茄 (fān qié)",
+            "thai": "มะเขือเทศ"
+          }
+        ],
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 5"
       }
     ]
   },
@@ -243,74 +363,74 @@
     "id": "hsk5-u1-boss",
     "hskLevel": 5,
     "unit": 5,
-    "zoneTitleThai": "HSK 5 · ข่าวสาร บทความ และภาษาทางการ",
-    "order": 3,
+    "zoneTitleThai": "HSK 5 · บทความ ข่าว และวิชาการ",
+    "order": 4,
     "isBoss": true,
-    "titleThai": "บอสควิซ HSK 5",
-    "subtitleThai": "ทดสอบรวมคำศัพท์และโครงสร้าง HSK 5",
-    "xpReward": 60,
+    "titleThai": "บอสประจำบท HSK 5",
+    "subtitleThai": "พิชิตด่านบอสคำศัพท์ระดับ HSK 5",
+    "xpReward": 55,
     "exercises": [
       {
-        "id": "hsk5l3-e1",
+        "id": "hsk5boss-e1",
         "type": "multiple_choice",
         "wordIds": [
-          "hsk5-0649"
+          "hsk5-0481"
         ],
-        "promptThai": "คำว่า \"魅力\" (mèi lì) แปลว่าอะไร?",
-        "promptHanzi": "魅力",
-        "promptPinyin": "mèi lì",
+        "promptThai": "คำว่า \"合作\" (hé zuò) แปลว่าอะไร?",
+        "promptHanzi": "合作",
+        "promptPinyin": "hé zuò",
         "choices": [
-          "กริยา: to cherish; to treasure; to use sparingly",
-          "คำนาม: charm; fascination; glamor",
-          "คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh",
-          "กริยา: to cherish; to treasure; to take care of"
+          "ให้ความร่วมมือ",
+          "สีดำ",
+          "สีแดง",
+          "ลิง"
         ],
-        "answer": "คำนาม: charm; fascination; glamor",
-        "reasonThai": "魅力 (mèi lì) หมายถึง คำนาม: charm; fascination; glamor"
+        "answer": "ให้ความร่วมมือ",
+        "reasonThai": "合作 (hé zuò) หมายถึง ให้ความร่วมมือ"
       },
       {
-        "id": "hsk5l3-e2",
+        "id": "hsk5boss-e2",
         "type": "listening_choice",
         "wordIds": [
-          "hsk5-0650"
+          "hsk5-0482"
         ],
         "promptThai": "ฟังเสียงแล้วเลือกคำศัพท์ที่ได้ยิน",
-        "audioText": "迷路",
+        "audioText": "黑",
         "choices": [
-          "迷路 (กริยา: to lose the way; lost; labyrinth)",
-          "唉 (คำอุทาน: interjection or grunt of agreement or recognition (e.g. yes, it's me!); to sigh)",
-          "爱护 (กริยา: to cherish; to treasure; to take care of)",
-          "爱惜 (กริยา: to cherish; to treasure; to use sparingly)"
+          "红 (สีแดง)",
+          "猴子 (ลิง)",
+          "厚度 (ความหนา)",
+          "黑 (สีดำ)"
         ],
-        "answer": "迷路 (กริยา: to lose the way; lost; labyrinth)",
-        "reasonThai": "เสียงที่ได้ยินคือ mí lù (迷路) แปลว่า กริยา: to lose the way; lost; labyrinth"
+        "answer": "黑 (สีดำ)",
+        "reasonThai": "เสียงที่ได้ยินคือ hēi (黑) แปลว่า สีดำ"
       },
       {
-        "id": "hsk5l3-e3",
+        "id": "hsk5boss-e3",
         "type": "type_pinyin",
         "wordIds": [
-          "hsk5-0651"
+          "hsk5-0483"
         ],
-        "promptThai": "พิมพ์พินอินของคำว่า \"谜语\" (คำนาม: riddle; conundrum)",
-        "promptHanzi": "谜语",
+        "promptThai": "พิมพ์พินอินของคำว่า \"红\" (สีแดง)",
+        "promptHanzi": "红",
         "hintThai": "พิมพ์ได้ทั้งแบบมีวรรณยุกต์หรือตัวเลขโทน (เช่น xue2 xi2)",
-        "answerPinyin": "mi2 yu3",
+        "answerPinyin": "hong2",
         "acceptedPinyin": [
-          "mi2 yu3",
-          "mí yǔ"
+          "hong2",
+          "hóng"
         ],
-        "answerDisplay": "mí yǔ (mi2 yu3)",
-        "reasonThai": "谜语 อ่านว่า mí yǔ (mi2 yu3)"
+        "answerDisplay": "hóng (hong2)",
+        "reasonThai": "红 อ่านว่า hóng (hong2)"
       },
       {
-        "id": "hsk5l3-e4",
+        "id": "hsk5boss-e4",
         "type": "sentence_order",
         "wordIds": [
-          "hsk5-0652"
+          "hsk5-0484"
         ],
-        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 秘密 (คำนาม: secret; private; confidential; clandestine; a secret) ด้วยกัน\"",
+        "promptThai": "เรียงคำให้ได้ประโยคว่า \"พวกเรามาเรียนคำว่า 猴子 (ลิง) ด้วยกัน\"",
         "tileBank": [
-          "秘密",
+          "猴子",
           "学习",
           "我们",
           "一起"
@@ -319,43 +439,43 @@
           "我们",
           "一起",
           "学习",
-          "秘密"
+          "猴子"
         ],
-        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 秘密"
+        "reasonThai": "โครงสร้างประโยค: 我们 (พวกเรา) + 一起 (ด้วยกัน) + 学习 (เรียน) + 猴子"
       },
       {
-        "id": "hsk5l3-e5",
+        "id": "hsk5boss-e5",
         "type": "match_pairs",
         "wordIds": [
-          "hsk5-0652",
-          "hsk5-0653",
-          "hsk5-0654",
-          "hsk5-0655"
+          "hsk5-0485",
+          "hsk5-0486",
+          "hsk5-0487",
+          "hsk5-0488"
         ],
         "promptThai": "จับคู่คำศัพท์ HSK 5 กับความหมายให้ถูกต้อง",
         "pairs": [
           {
             "id": "p1",
-            "hanzi": "秘密 (mì mì)",
-            "thai": "คำนาม: secret; private; confidential; clandestine; a secret"
+            "hanzi": "厚度 (hòu dù)",
+            "thai": "ความหนา"
           },
           {
             "id": "p2",
-            "hanzi": "秘书 (mì shū)",
-            "thai": "คำนาม: secretary"
+            "hanzi": "后果 (hòu guǒ)",
+            "thai": "ผลที่ตามมา, ผลที่ตามมา"
           },
           {
             "id": "p3",
-            "hanzi": "密切 (mì qiè)",
-            "thai": "คำวิเศษณ์: close; familiar; intimate"
+            "hanzi": "忽视 (hū shì)",
+            "thai": "มองข้าม, เพิกเฉย"
           },
           {
             "id": "p4",
-            "hanzi": "蜜蜂 (mì fēng)",
-            "thai": "คำนาม: bee; honeybee"
+            "hanzi": "呼吸 (hū xī)",
+            "thai": "ที่จะหายใจ"
           }
         ],
-        "reasonThai": "ทบทวนคำศัพท์ชุดนี้ใน HSK 5 เพื่อเตรียมพร้อมก่อนสอบจำลอง"
+        "reasonThai": "ทบทวนคู่คำศัพท์และความหมายระดับ HSK 5"
       }
     ]
   }

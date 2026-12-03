@@ -9,30 +9,329 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "今天", "wordId": "hsk1-053", "pinyinMarks": "jīn tiān", "pinyinNumbers": "jin1 tian1", "thaiMeaning": "วันนี้", "englishMeaning": "today", "radicals": [{ "char": "今", "radical": "人", "meaningThai": "คน" }, { "char": "天", "radical": "大", "meaningThai": "ใหญ่" }] },
-        { "text": "天气", "wordId": "hsk1-106", "pinyinMarks": "tiān qì", "pinyinNumbers": "tian1 qi4", "thaiMeaning": "อากาศ, สภาพอากาศ", "englishMeaning": "weather", "radicals": [{ "char": "天", "radical": "大", "meaningThai": "ใหญ่" }, { "char": "气", "radical": "气", "meaningThai": "ลม/ไอ" }] },
-        { "text": "很", "wordId": "hsk1-046", "pinyinMarks": "hěn", "pinyinNumbers": "hen3", "thaiMeaning": "มาก", "englishMeaning": "very", "radicals": [{ "char": "很", "radical": "彳", "meaningThai": "ก้าวเดิน" }] },
-        { "text": "好", "wordId": "hsk1-043", "pinyinMarks": "hǎo", "pinyinNumbers": "hao3", "thaiMeaning": "ดี", "englishMeaning": "good", "radicals": [{ "char": "好", "radical": "女", "meaningThai": "ผู้หญิง + 子 เด็ก" }] },
-        { "text": "。", "isPunctuation": true },
-        { "text": "我", "wordId": "hsk1-114", "pinyinMarks": "wǒ", "pinyinNumbers": "wo3", "thaiMeaning": "ฉัน, ผม", "englishMeaning": "I, me", "radicals": [{ "char": "我", "radical": "戈", "meaningThai": "ง้าว/อาวุธ" }] },
-        { "text": "和", "wordId": "hsk1-045", "pinyinMarks": "hé", "pinyinNumbers": "he2", "thaiMeaning": "และ, กับ", "englishMeaning": "and, with", "radicals": [{ "char": "和", "radical": "口", "meaningThai": "ปาก + 禾 รวงข้าว" }] },
-        { "text": "朋友", "wordId": "hsk1-081", "pinyinMarks": "péng you", "pinyinNumbers": "peng2 you5", "thaiMeaning": "เพื่อน", "englishMeaning": "friend", "radicals": [{ "char": "朋", "radical": "月", "meaningThai": "พระจันทร์สองดวงเคียงกัน" }, { "char": "友", "radical": "又", "meaningThai": "มือขวา" }] },
-        { "text": "一起", "wordId": "reader-w-yiqi", "pinyinMarks": "yì qǐ", "pinyinNumbers": "yi4 qi3", "thaiMeaning": "ด้วยกัน", "englishMeaning": "together", "radicals": [{ "char": "一", "radical": "一", "meaningThai": "หนึ่ง" }, { "char": "起", "radical": "走", "meaningThai": "เดิน/ลุกขึ้น" }] },
-        { "text": "去", "wordId": "hsk1-087", "pinyinMarks": "qù", "pinyinNumbers": "qu4", "thaiMeaning": "ไป", "englishMeaning": "to go", "radicals": [{ "char": "去", "radical": "土", "meaningThai": "ดิน" }] },
-        { "text": "喝", "wordId": "hsk1-044", "pinyinMarks": "hē", "pinyinNumbers": "he1", "thaiMeaning": "ดื่ม", "englishMeaning": "to drink", "radicals": [{ "char": "喝", "radical": "口", "meaningThai": "ปาก" }] },
-        { "text": "茶", "wordId": "hsk1-012", "pinyinMarks": "chá", "pinyinNumbers": "cha2", "thaiMeaning": "ชา", "englishMeaning": "tea", "radicals": [{ "char": "茶", "radical": "艹", "meaningThai": "หญ้า/พืช + 人 คน + 木 ต้นไม้" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "今天",
+          "wordId": "hsk1-094",
+          "pinyinMarks": "jīn tiān",
+          "pinyinNumbers": "jin1 tian1",
+          "thaiMeaning": "วันนี้",
+          "englishMeaning": "today",
+          "radicals": [
+            {
+              "char": "今",
+              "radical": "人",
+              "meaningThai": "คน"
+            },
+            {
+              "char": "天",
+              "radical": "大",
+              "meaningThai": "ใหญ่"
+            }
+          ]
+        },
+        {
+          "text": "天气",
+          "wordId": "hsk1-208",
+          "pinyinMarks": "tiān qì",
+          "pinyinNumbers": "tian1 qi4",
+          "thaiMeaning": "อากาศ, สภาพอากาศ",
+          "englishMeaning": "weather",
+          "radicals": [
+            {
+              "char": "天",
+              "radical": "大",
+              "meaningThai": "ใหญ่"
+            },
+            {
+              "char": "气",
+              "radical": "气",
+              "meaningThai": "ลม/ไอ"
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "wordId": "hsk1-079",
+          "pinyinMarks": "hěn",
+          "pinyinNumbers": "hen3",
+          "thaiMeaning": "มาก",
+          "englishMeaning": "very",
+          "radicals": [
+            {
+              "char": "很",
+              "radical": "彳",
+              "meaningThai": "ก้าวเดิน"
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "wordId": "hsk1-071",
+          "pinyinMarks": "hǎo",
+          "pinyinNumbers": "hao3",
+          "thaiMeaning": "ดี",
+          "englishMeaning": "good",
+          "radicals": [
+            {
+              "char": "好",
+              "radical": "女",
+              "meaningThai": "ผู้หญิง + 子 เด็ก"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        },
+        {
+          "text": "我",
+          "wordId": "hsk1-221",
+          "pinyinMarks": "wǒ",
+          "pinyinNumbers": "wo3",
+          "thaiMeaning": "ฉัน, ผม",
+          "englishMeaning": "I, me",
+          "radicals": [
+            {
+              "char": "我",
+              "radical": "戈",
+              "meaningThai": "ง้าว/อาวุธ"
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "wordId": "hsk1-078",
+          "pinyinMarks": "hé",
+          "pinyinNumbers": "he2",
+          "thaiMeaning": "และ, กับ",
+          "englishMeaning": "and, with",
+          "radicals": [
+            {
+              "char": "和",
+              "radical": "口",
+              "meaningThai": "ปาก + 禾 รวงข้าว"
+            }
+          ]
+        },
+        {
+          "text": "朋友",
+          "wordId": "hsk1-156",
+          "pinyinMarks": "péng you",
+          "pinyinNumbers": "peng2 you5",
+          "thaiMeaning": "เพื่อน",
+          "englishMeaning": "friend",
+          "radicals": [
+            {
+              "char": "朋",
+              "radical": "月",
+              "meaningThai": "พระจันทร์สองดวงเคียงกัน"
+            },
+            {
+              "char": "友",
+              "radical": "又",
+              "meaningThai": "มือขวา"
+            }
+          ]
+        },
+        {
+          "text": "一起",
+          "wordId": "hsk2-173",
+          "pinyinMarks": "yì qǐ",
+          "pinyinNumbers": "yi4 qi3",
+          "thaiMeaning": "ด้วยกัน",
+          "englishMeaning": "together",
+          "radicals": [
+            {
+              "char": "一",
+              "radical": "一",
+              "meaningThai": "หนึ่ง"
+            },
+            {
+              "char": "起",
+              "radical": "走",
+              "meaningThai": "เดิน/ลุกขึ้น"
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "wordId": "hsk1-167",
+          "pinyinMarks": "qù",
+          "pinyinNumbers": "qu4",
+          "thaiMeaning": "ไป",
+          "englishMeaning": "to go",
+          "radicals": [
+            {
+              "char": "去",
+              "radical": "土",
+              "meaningThai": "ดิน"
+            }
+          ]
+        },
+        {
+          "text": "喝",
+          "wordId": "hsk1-077",
+          "pinyinMarks": "hē",
+          "pinyinNumbers": "he1",
+          "thaiMeaning": "ดื่ม",
+          "englishMeaning": "to drink",
+          "radicals": [
+            {
+              "char": "喝",
+              "radical": "口",
+              "meaningThai": "ปาก"
+            }
+          ]
+        },
+        {
+          "text": "茶",
+          "wordId": "hsk1-017",
+          "pinyinMarks": "chá",
+          "pinyinNumbers": "cha2",
+          "thaiMeaning": "ชา",
+          "englishMeaning": "tea",
+          "radicals": [
+            {
+              "char": "茶",
+              "radical": "艹",
+              "meaningThai": "หญ้า/พืช + 人 คน + 木 ต้นไม้"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ],
       [
-        { "text": "我们", "wordId": "hsk1-115", "pinyinMarks": "wǒ men", "pinyinNumbers": "wo3 men5", "thaiMeaning": "พวกเรา", "englishMeaning": "we, us", "radicals": [{ "char": "们", "radical": "亻", "meaningThai": "คน + 门 ประตู" }] },
-        { "text": "喜欢", "wordId": "hsk1-118", "pinyinMarks": "xǐ huan", "pinyinNumbers": "xi3 huan5", "thaiMeaning": "ชอบ", "englishMeaning": "to like", "radicals": [{ "char": "喜", "radical": "口", "meaningThai": "ปาก/ยินดี" }, { "char": "欢", "radical": "欠", "meaningThai": "หาว/เปิดปาก" }] },
-        { "text": "看", "wordId": "hsk1-056", "pinyinMarks": "kàn", "pinyinNumbers": "kan4", "thaiMeaning": "ดู, อ่าน", "englishMeaning": "to look, to read", "radicals": [{ "char": "看", "radical": "目", "meaningThai": "ตา (มือป้องตาดู)" }] },
-        { "text": "书", "wordId": "hsk1-099", "pinyinMarks": "shū", "pinyinNumbers": "shu1", "thaiMeaning": "หนังสือ", "englishMeaning": "book", "radicals": [{ "char": "书", "radical": "乙", "meaningThai": "ขีดโค้ง" }] },
-        { "text": "，", "isPunctuation": true },
-        { "text": "也", "wordId": "reader-w-ye", "pinyinMarks": "yě", "pinyinNumbers": "ye3", "thaiMeaning": "ก็, ด้วยเช่นกัน", "englishMeaning": "also, too", "radicals": [{ "char": "也", "radical": "乙", "meaningThai": "ขีดโค้ง" }] },
-        { "text": "学习", "wordId": "hsk1-127", "pinyinMarks": "xué xí", "pinyinNumbers": "xue2 xi2", "thaiMeaning": "เรียน, ศึกษา", "englishMeaning": "to study, to learn", "radicals": [{ "char": "学", "radical": "子", "meaningThai": "เด็กใต้หลังคา" }, { "char": "习", "radical": "乙", "meaningThai": "ปีกนกฝึกบิน" }] },
-        { "text": "汉语", "wordId": "hsk1-042", "pinyinMarks": "Hàn yǔ", "pinyinNumbers": "han4 yu3", "thaiMeaning": "ภาษาจีน", "englishMeaning": "Chinese language", "radicals": [{ "char": "汉", "radical": "氵", "meaningThai": "น้ำ (แม่น้ำฮั่น)" }, { "char": "语", "radical": "讠", "meaningThai": "คำพูด" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "我们",
+          "wordId": "hsk1-222",
+          "pinyinMarks": "wǒ men",
+          "pinyinNumbers": "wo3 men5",
+          "thaiMeaning": "พวกเรา",
+          "englishMeaning": "we, us",
+          "radicals": [
+            {
+              "char": "们",
+              "radical": "亻",
+              "meaningThai": "คน + 门 ประตู"
+            }
+          ]
+        },
+        {
+          "text": "喜欢",
+          "wordId": "hsk1-225",
+          "pinyinMarks": "xǐ huan",
+          "pinyinNumbers": "xi3 huan5",
+          "thaiMeaning": "ชอบ",
+          "englishMeaning": "to like",
+          "radicals": [
+            {
+              "char": "喜",
+              "radical": "口",
+              "meaningThai": "ปาก/ยินดี"
+            },
+            {
+              "char": "欢",
+              "radical": "欠",
+              "meaningThai": "หาว/เปิดปาก"
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "wordId": "hsk1-099",
+          "pinyinMarks": "kàn",
+          "pinyinNumbers": "kan4",
+          "thaiMeaning": "ดู, อ่าน",
+          "englishMeaning": "to look, to read",
+          "radicals": [
+            {
+              "char": "看",
+              "radical": "目",
+              "meaningThai": "ตา (มือป้องตาดู)"
+            }
+          ]
+        },
+        {
+          "text": "书",
+          "wordId": "hsk1-190",
+          "pinyinMarks": "shū",
+          "pinyinNumbers": "shu1",
+          "thaiMeaning": "หนังสือ",
+          "englishMeaning": "book",
+          "radicals": [
+            {
+              "char": "书",
+              "radical": "乙",
+              "meaningThai": "ขีดโค้ง"
+            }
+          ]
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "也",
+          "wordId": "hsk1-253",
+          "pinyinMarks": "yě",
+          "pinyinNumbers": "ye3",
+          "thaiMeaning": "ก็, ด้วยเช่นกัน",
+          "englishMeaning": "also, too",
+          "radicals": [
+            {
+              "char": "也",
+              "radical": "乙",
+              "meaningThai": "ขีดโค้ง"
+            }
+          ]
+        },
+        {
+          "text": "学习",
+          "wordId": "hsk1-249",
+          "pinyinMarks": "xué xí",
+          "pinyinNumbers": "xue2 xi2",
+          "thaiMeaning": "เรียน, ศึกษา",
+          "englishMeaning": "to study, to learn",
+          "radicals": [
+            {
+              "char": "学",
+              "radical": "子",
+              "meaningThai": "เด็กใต้หลังคา"
+            },
+            {
+              "char": "习",
+              "radical": "乙",
+              "meaningThai": "ปีกนกฝึกบิน"
+            }
+          ]
+        },
+        {
+          "text": "汉语",
+          "wordId": "hsk1-069",
+          "pinyinMarks": "Hàn yǔ",
+          "pinyinNumbers": "han4 yu3",
+          "thaiMeaning": "ภาษาจีน",
+          "englishMeaning": "Chinese language",
+          "radicals": [
+            {
+              "char": "汉",
+              "radical": "氵",
+              "meaningThai": "น้ำ (แม่น้ำฮั่น)"
+            },
+            {
+              "char": "语",
+              "radical": "讠",
+              "meaningThai": "คำพูด"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "วันนี้อากาศดีมาก ฉันกับเพื่อนไปดื่มชาด้วยกัน พวกเราชอบอ่านหนังสือ และเรียนภาษาจีนด้วย"
@@ -47,21 +346,218 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "每天", "wordId": "hsk2-074", "pinyinMarks": "měi tiān", "pinyinNumbers": "mei3 tian1", "thaiMeaning": "ทุกวัน", "englishMeaning": "every day", "radicals": [{ "char": "每", "radical": "毋", "meaningThai": "แม่/ทุกๆ" }] },
-        { "text": "早上", "wordId": "hsk2-137", "pinyinMarks": "zǎo shang", "pinyinNumbers": "zao3 shang5", "thaiMeaning": "ตอนเช้า", "englishMeaning": "early morning", "radicals": [{ "char": "早", "radical": "日", "meaningThai": "ดวงอาทิตย์" }] },
-        { "text": "六点", "wordId": "reader-w-liudian", "pinyinMarks": "liù diǎn", "pinyinNumbers": "liu4 dian3", "thaiMeaning": "หกโมง", "englishMeaning": "six o'clock", "radicals": [{ "char": "点", "radical": "灬", "meaningThai": "จุดไฟ/โมง" }] },
-        { "text": "，", "isPunctuation": true },
-        { "text": "我", "wordId": "hsk1-114", "pinyinMarks": "wǒ", "pinyinNumbers": "wo3", "thaiMeaning": "ฉัน", "englishMeaning": "I", "radicals": [{ "char": "我", "radical": "戈", "meaningThai": "ง้าว" }] },
-        { "text": "起床", "wordId": "hsk2-085", "pinyinMarks": "qǐ chuáng", "pinyinNumbers": "qi3 chuang2", "thaiMeaning": "ตื่นนอน", "englishMeaning": "to get up", "radicals": [{ "char": "床", "radical": "广", "meaningThai": "หลังคา + 木 ไม้" }] },
-        { "text": "去", "wordId": "hsk1-087", "pinyinMarks": "qù", "pinyinNumbers": "qu4", "thaiMeaning": "ไป", "englishMeaning": "to go", "radicals": [{ "char": "去", "radical": "土", "meaningThai": "ดิน" }] },
-        { "text": "跑步", "wordId": "hsk2-081", "pinyinMarks": "pǎo bù", "pinyinNumbers": "pao3 bu4", "thaiMeaning": "วิ่งออกกำลังกาย", "englishMeaning": "to jog, to run", "radicals": [{ "char": "跑", "radical": "足", "meaningThai": "เท้า" }, { "char": "步", "radical": "止", "meaningThai": "ก้าวเท้า" }] },
-        { "text": "。", "isPunctuation": true },
-        { "text": "运动", "wordId": "hsk2-135", "pinyinMarks": "yùn dòng", "pinyinNumbers": "yun4 dong4", "thaiMeaning": "ออกกำลังกาย", "englishMeaning": "exercise, sports", "radicals": [{ "char": "运", "radical": "辶", "meaningThai": "เคลื่อนที่" }, { "char": "动", "radical": "力", "meaningThai": "พละกำลัง" }] },
-        { "text": "让", "wordId": "hsk2-090", "pinyinMarks": "ràng", "pinyinNumbers": "rang4", "thaiMeaning": "ทำให้", "englishMeaning": "to make, to let", "radicals": [{ "char": "让", "radical": "讠", "meaningThai": "คำพูด" }] },
-        { "text": "身体", "wordId": "hsk2-097", "pinyinMarks": "shēn tǐ", "pinyinNumbers": "shen1 ti3", "thaiMeaning": "ร่างกาย, สุขภาพ", "englishMeaning": "body, health", "radicals": [{ "char": "身", "radical": "身", "meaningThai": "ลำตัว" }, { "char": "体", "radical": "亻", "meaningThai": "คน + 本 รากฐาน" }] },
-        { "text": "更", "wordId": "reader-w-geng", "pinyinMarks": "gèng", "pinyinNumbers": "geng4", "thaiMeaning": "ยิ่งขึ้น", "englishMeaning": "even more", "radicals": [{ "char": "更", "radical": "曰", "meaningThai": "กล่าว/เปลี่ยน" }] },
-        { "text": "健康", "wordId": "reader-w-jiankang", "pinyinMarks": "jiàn kāng", "pinyinNumbers": "jian4 kang1", "thaiMeaning": "แข็งแรง, สุขภาพดี", "englishMeaning": "healthy", "radicals": [{ "char": "健", "radical": "亻", "meaningThai": "คน" }, { "char": "康", "radical": "广", "meaningThai": "หลังคา/สงบสุข" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "每天",
+          "wordId": "hsk2-074",
+          "pinyinMarks": "měi tiān",
+          "pinyinNumbers": "mei3 tian1",
+          "thaiMeaning": "ทุกวัน",
+          "englishMeaning": "every day",
+          "radicals": [
+            {
+              "char": "每",
+              "radical": "毋",
+              "meaningThai": "แม่/ทุกๆ"
+            }
+          ]
+        },
+        {
+          "text": "早上",
+          "wordId": "hsk1-275",
+          "pinyinMarks": "zǎo shang",
+          "pinyinNumbers": "zao3 shang5",
+          "thaiMeaning": "ตอนเช้า",
+          "englishMeaning": "early morning",
+          "radicals": [
+            {
+              "char": "早",
+              "radical": "日",
+              "meaningThai": "ดวงอาทิตย์"
+            }
+          ]
+        },
+        {
+          "text": "六点",
+          "wordId": "reader-w-liudian",
+          "pinyinMarks": "liù diǎn",
+          "pinyinNumbers": "liu4 dian3",
+          "thaiMeaning": "หกโมง",
+          "englishMeaning": "six o'clock",
+          "radicals": [
+            {
+              "char": "点",
+              "radical": "灬",
+              "meaningThai": "จุดไฟ/โมง"
+            }
+          ]
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "我",
+          "wordId": "hsk1-221",
+          "pinyinMarks": "wǒ",
+          "pinyinNumbers": "wo3",
+          "thaiMeaning": "ฉัน",
+          "englishMeaning": "I",
+          "radicals": [
+            {
+              "char": "我",
+              "radical": "戈",
+              "meaningThai": "ง้าว"
+            }
+          ]
+        },
+        {
+          "text": "起床",
+          "wordId": "hsk1-161",
+          "pinyinMarks": "qǐ chuáng",
+          "pinyinNumbers": "qi3 chuang2",
+          "thaiMeaning": "ตื่นนอน",
+          "englishMeaning": "to get up",
+          "radicals": [
+            {
+              "char": "床",
+              "radical": "广",
+              "meaningThai": "หลังคา + 木 ไม้"
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "wordId": "hsk1-167",
+          "pinyinMarks": "qù",
+          "pinyinNumbers": "qu4",
+          "thaiMeaning": "ไป",
+          "englishMeaning": "to go",
+          "radicals": [
+            {
+              "char": "去",
+              "radical": "土",
+              "meaningThai": "ดิน"
+            }
+          ]
+        },
+        {
+          "text": "跑步",
+          "wordId": "hsk2-115",
+          "pinyinMarks": "pǎo bù",
+          "pinyinNumbers": "pao3 bu4",
+          "thaiMeaning": "วิ่งออกกำลังกาย",
+          "englishMeaning": "to jog, to run",
+          "radicals": [
+            {
+              "char": "跑",
+              "radical": "足",
+              "meaningThai": "เท้า"
+            },
+            {
+              "char": "步",
+              "radical": "止",
+              "meaningThai": "ก้าวเท้า"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        },
+        {
+          "text": "运动",
+          "wordId": "hsk2-185",
+          "pinyinMarks": "yùn dòng",
+          "pinyinNumbers": "yun4 dong4",
+          "thaiMeaning": "ออกกำลังกาย",
+          "englishMeaning": "exercise, sports",
+          "radicals": [
+            {
+              "char": "运",
+              "radical": "辶",
+              "meaningThai": "เคลื่อนที่"
+            },
+            {
+              "char": "动",
+              "radical": "力",
+              "meaningThai": "พละกำลัง"
+            }
+          ]
+        },
+        {
+          "text": "让",
+          "wordId": "hsk2-122",
+          "pinyinMarks": "ràng",
+          "pinyinNumbers": "rang4",
+          "thaiMeaning": "ทำให้",
+          "englishMeaning": "to make, to let",
+          "radicals": [
+            {
+              "char": "让",
+              "radical": "讠",
+              "meaningThai": "คำพูด"
+            }
+          ]
+        },
+        {
+          "text": "身体",
+          "wordId": "hsk2-129",
+          "pinyinMarks": "shēn tǐ",
+          "pinyinNumbers": "shen1 ti3",
+          "thaiMeaning": "ร่างกาย, สุขภาพ",
+          "englishMeaning": "body, health",
+          "radicals": [
+            {
+              "char": "身",
+              "radical": "身",
+              "meaningThai": "ลำตัว"
+            },
+            {
+              "char": "体",
+              "radical": "亻",
+              "meaningThai": "คน + 本 รากฐาน"
+            }
+          ]
+        },
+        {
+          "text": "更",
+          "wordId": "hsk3-146",
+          "pinyinMarks": "gèng",
+          "pinyinNumbers": "geng4",
+          "thaiMeaning": "ยิ่งขึ้น",
+          "englishMeaning": "even more",
+          "radicals": [
+            {
+              "char": "更",
+              "radical": "曰",
+              "meaningThai": "กล่าว/เปลี่ยน"
+            }
+          ]
+        },
+        {
+          "text": "健康",
+          "wordId": "hsk3-201",
+          "pinyinMarks": "jiàn kāng",
+          "pinyinNumbers": "jian4 kang1",
+          "thaiMeaning": "แข็งแรง, สุขภาพดี",
+          "englishMeaning": "healthy",
+          "radicals": [
+            {
+              "char": "健",
+              "radical": "亻",
+              "meaningThai": "คน"
+            },
+            {
+              "char": "康",
+              "radical": "广",
+              "meaningThai": "หลังคา/สงบสุข"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "ทุกเช้าตอนหกโมง ฉันตื่นนอนออกไปวิ่ง การออกกำลังกายทำให้ร่างกายแข็งแรงยิ่งขึ้น"
@@ -76,25 +572,243 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "我", "wordId": "hsk1-114", "pinyinMarks": "wǒ", "pinyinNumbers": "wo3", "thaiMeaning": "ฉัน", "englishMeaning": "I" },
-        { "text": "打算", "wordId": "reader-w-dasuan", "pinyinMarks": "dǎ suàn", "pinyinNumbers": "da3 suan4", "thaiMeaning": "วางแผน, ตั้งใจจะ", "englishMeaning": "to plan, to intend", "radicals": [{ "char": "打", "radical": "扌", "meaningThai": "มือ" }, { "char": "算", "radical": "竹", "meaningThai": "ไม้ไผ่ (ลูกคิด)" }] },
-        { "text": "周末", "wordId": "reader-w-zhoumo", "pinyinMarks": "zhōu mò", "pinyinNumbers": "zhou1 mo4", "thaiMeaning": "สุดสัปดาห์", "englishMeaning": "weekend", "radicals": [{ "char": "末", "radical": "木", "meaningThai": "ปลายกิ่งไม้" }] },
-        { "text": "坐", "wordId": "hsk1-150", "pinyinMarks": "zuò", "pinyinNumbers": "zuo4", "thaiMeaning": "นั่ง (โดยสาร)", "englishMeaning": "to sit, to ride", "radicals": [{ "char": "坐", "radical": "土", "meaningThai": "คนสองคนนั่งบนดิน" }] },
-        { "text": "地铁", "wordId": "reader-w-ditie", "pinyinMarks": "dì tiě", "pinyinNumbers": "di4 tie3", "thaiMeaning": "รถไฟใต้ดิน", "englishMeaning": "subway, metro", "radicals": [{ "char": "地", "radical": "土", "meaningThai": "ดิน" }, { "char": "铁", "radical": "钅", "meaningThai": "โลหะ/เหล็ก" }] },
-        { "text": "去", "wordId": "hsk1-087", "pinyinMarks": "qù", "pinyinNumbers": "qu4", "thaiMeaning": "ไป", "englishMeaning": "to go" },
-        { "text": "公园", "wordId": "reader-w-gongyuan", "pinyinMarks": "gōng yuán", "pinyinNumbers": "gong1 yuan2", "thaiMeaning": "สวนสาธารณะ", "englishMeaning": "park", "radicals": [{ "char": "园", "radical": "囗", "meaningThai": "รั้วล้อมรอบ" }] },
-        { "text": "拍照", "wordId": "reader-w-paizhao", "pinyinMarks": "pāi zhào", "pinyinNumbers": "pai1 zhao4", "thaiMeaning": "ถ่ายรูป", "englishMeaning": "to take a photo", "radicals": [{ "char": "拍", "radical": "扌", "meaningThai": "มือ" }, { "char": "照", "radical": "灬", "meaningThai": "แสงไฟ" }] },
-        { "text": "。", "isPunctuation": true },
-        { "text": "虽然", "wordId": "reader-w-suiran", "pinyinMarks": "suī rán", "pinyinNumbers": "sui1 ran2", "thaiMeaning": "แม้ว่า", "englishMeaning": "although", "radicals": [{ "char": "然", "radical": "灬", "meaningThai": "ไฟ" }] },
-        { "text": "路", "wordId": "reader-w-lu", "pinyinMarks": "lù", "pinyinNumbers": "lu4", "thaiMeaning": "ถนน, ทาง", "englishMeaning": "road, path", "radicals": [{ "char": "路", "radical": "足", "meaningThai": "เท้า" }] },
-        { "text": "有点儿", "wordId": "reader-w-youdianr", "pinyinMarks": "yǒu diǎnr", "pinyinNumbers": "you3 dian3", "thaiMeaning": "นิดหน่อย", "englishMeaning": "a little bit" },
-        { "text": "远", "wordId": "reader-w-yuan", "pinyinMarks": "yuǎn", "pinyinNumbers": "yuan3", "thaiMeaning": "ไกล", "englishMeaning": "far", "radicals": [{ "char": "远", "radical": "辶", "meaningThai": "เดินไกล" }] },
-        { "text": "，", "isPunctuation": true },
-        { "text": "但是", "wordId": "reader-w-danshi", "pinyinMarks": "dàn shì", "pinyinNumbers": "dan4 shi4", "thaiMeaning": "แต่ว่า", "englishMeaning": "but, however", "radicals": [{ "char": "但", "radical": "亻", "meaningThai": "คน" }] },
-        { "text": "风景", "wordId": "reader-w-fengjing", "pinyinMarks": "fēng jǐng", "pinyinNumbers": "feng1 jing3", "thaiMeaning": "ทิวทัศน์, วิว", "englishMeaning": "scenery, view", "radicals": [{ "char": "风", "radical": "几", "meaningThai": "สายลม" }, { "char": "景", "radical": "日", "meaningThai": "แสงอาทิตย์" }] },
-        { "text": "非常", "wordId": "reader-w-feichang", "pinyinMarks": "fēi cháng", "pinyinNumbers": "fei1 chang2", "thaiMeaning": "อย่างยิ่ง, มาก", "englishMeaning": "extremely, very" },
-        { "text": "漂亮", "wordId": "hsk1-082", "pinyinMarks": "piào liang", "pinyinNumbers": "piao4 liang5", "thaiMeaning": "สวย, งดงาม", "englishMeaning": "beautiful" },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "我",
+          "wordId": "hsk1-221",
+          "pinyinMarks": "wǒ",
+          "pinyinNumbers": "wo3",
+          "thaiMeaning": "ฉัน",
+          "englishMeaning": "I"
+        },
+        {
+          "text": "打算",
+          "wordId": "hsk3-072",
+          "pinyinMarks": "dǎ suàn",
+          "pinyinNumbers": "da3 suan4",
+          "thaiMeaning": "วางแผน, ตั้งใจจะ",
+          "englishMeaning": "to plan, to intend",
+          "radicals": [
+            {
+              "char": "打",
+              "radical": "扌",
+              "meaningThai": "มือ"
+            },
+            {
+              "char": "算",
+              "radical": "竹",
+              "meaningThai": "ไม้ไผ่ (ลูกคิด)"
+            }
+          ]
+        },
+        {
+          "text": "周末",
+          "wordId": "hsk3-486",
+          "pinyinMarks": "zhōu mò",
+          "pinyinNumbers": "zhou1 mo4",
+          "thaiMeaning": "สุดสัปดาห์",
+          "englishMeaning": "weekend",
+          "radicals": [
+            {
+              "char": "末",
+              "radical": "木",
+              "meaningThai": "ปลายกิ่งไม้"
+            }
+          ]
+        },
+        {
+          "text": "坐",
+          "wordId": "hsk1-298",
+          "pinyinMarks": "zuò",
+          "pinyinNumbers": "zuo4",
+          "thaiMeaning": "นั่ง (โดยสาร)",
+          "englishMeaning": "to sit, to ride",
+          "radicals": [
+            {
+              "char": "坐",
+              "radical": "土",
+              "meaningThai": "คนสองคนนั่งบนดิน"
+            }
+          ]
+        },
+        {
+          "text": "地铁",
+          "wordId": "hsk2-035",
+          "pinyinMarks": "dì tiě",
+          "pinyinNumbers": "di4 tie3",
+          "thaiMeaning": "รถไฟใต้ดิน",
+          "englishMeaning": "subway, metro",
+          "radicals": [
+            {
+              "char": "地",
+              "radical": "土",
+              "meaningThai": "ดิน"
+            },
+            {
+              "char": "铁",
+              "radical": "钅",
+              "meaningThai": "โลหะ/เหล็ก"
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "wordId": "hsk1-167",
+          "pinyinMarks": "qù",
+          "pinyinNumbers": "qu4",
+          "thaiMeaning": "ไป",
+          "englishMeaning": "to go"
+        },
+        {
+          "text": "公园",
+          "wordId": "hsk3-148",
+          "pinyinMarks": "gōng yuán",
+          "pinyinNumbers": "gong1 yuan2",
+          "thaiMeaning": "สวนสาธารณะ",
+          "englishMeaning": "park",
+          "radicals": [
+            {
+              "char": "园",
+              "radical": "囗",
+              "meaningThai": "รั้วล้อมรอบ"
+            }
+          ]
+        },
+        {
+          "text": "拍照",
+          "wordId": "hsk3-291",
+          "pinyinMarks": "pāi zhào",
+          "pinyinNumbers": "pai1 zhao4",
+          "thaiMeaning": "ถ่ายรูป",
+          "englishMeaning": "to take a photo",
+          "radicals": [
+            {
+              "char": "拍",
+              "radical": "扌",
+              "meaningThai": "มือ"
+            },
+            {
+              "char": "照",
+              "radical": "灬",
+              "meaningThai": "แสงไฟ"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        },
+        {
+          "text": "虽然",
+          "wordId": "hsk2-138",
+          "pinyinMarks": "suī rán",
+          "pinyinNumbers": "sui1 ran2",
+          "thaiMeaning": "แม้ว่า",
+          "englishMeaning": "although",
+          "radicals": [
+            {
+              "char": "然",
+              "radical": "灬",
+              "meaningThai": "ไฟ"
+            }
+          ]
+        },
+        {
+          "text": "路",
+          "wordId": "hsk2-092",
+          "pinyinMarks": "lù",
+          "pinyinNumbers": "lu4",
+          "thaiMeaning": "ถนน, ทาง",
+          "englishMeaning": "road, path",
+          "radicals": [
+            {
+              "char": "路",
+              "radical": "足",
+              "meaningThai": "เท้า"
+            }
+          ]
+        },
+        {
+          "text": "有点儿",
+          "wordId": "hsk1-265",
+          "pinyinMarks": "yǒu diǎnr",
+          "pinyinNumbers": "you3 dian3",
+          "thaiMeaning": "นิดหน่อย",
+          "englishMeaning": "a little bit"
+        },
+        {
+          "text": "远",
+          "wordId": "hsk2-184",
+          "pinyinMarks": "yuǎn",
+          "pinyinNumbers": "yuan3",
+          "thaiMeaning": "ไกล",
+          "englishMeaning": "far",
+          "radicals": [
+            {
+              "char": "远",
+              "radical": "辶",
+              "meaningThai": "เดินไกล"
+            }
+          ]
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "但是",
+          "wordId": "hsk2-031",
+          "pinyinMarks": "dàn shì",
+          "pinyinNumbers": "dan4 shi4",
+          "thaiMeaning": "แต่ว่า",
+          "englishMeaning": "but, however",
+          "radicals": [
+            {
+              "char": "但",
+              "radical": "亻",
+              "meaningThai": "คน"
+            }
+          ]
+        },
+        {
+          "text": "风景",
+          "wordId": "hsk4-0205",
+          "pinyinMarks": "fēng jǐng",
+          "pinyinNumbers": "feng1 jing3",
+          "thaiMeaning": "ทิวทัศน์, วิว",
+          "englishMeaning": "scenery, view",
+          "radicals": [
+            {
+              "char": "风",
+              "radical": "几",
+              "meaningThai": "สายลม"
+            },
+            {
+              "char": "景",
+              "radical": "日",
+              "meaningThai": "แสงอาทิตย์"
+            }
+          ]
+        },
+        {
+          "text": "非常",
+          "wordId": "hsk1-053",
+          "pinyinMarks": "fēi cháng",
+          "pinyinNumbers": "fei1 chang2",
+          "thaiMeaning": "อย่างยิ่ง, มาก",
+          "englishMeaning": "extremely, very"
+        },
+        {
+          "text": "漂亮",
+          "wordId": "hsk1-158",
+          "pinyinMarks": "piào liang",
+          "pinyinNumbers": "piao4 liang5",
+          "thaiMeaning": "สวย, งดงาม",
+          "englishMeaning": "beautiful"
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "ฉันตั้งใจว่าสุดสัปดาห์นี้จะนั่งรถไฟใต้ดินไปถ่ายรูปที่สวนสาธารณะ แม้ว่าทางจะไกลนิดหน่อย แต่วิวสวยมากๆ"
@@ -109,25 +823,205 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "学习", "wordId": "hsk1-127", "pinyinMarks": "xué xí", "pinyinNumbers": "xue2 xi2", "thaiMeaning": "เรียนรู้", "englishMeaning": "to learn" },
-        { "text": "语言", "wordId": "reader-w-yuyan", "pinyinMarks": "yǔ yán", "pinyinNumbers": "yu3 yan2", "thaiMeaning": "ภาษา", "englishMeaning": "language", "radicals": [{ "char": "语", "radical": "讠", "meaningThai": "คำพูด" }, { "char": "言", "radical": "言", "meaningThai": "วาจา" }] },
-        { "text": "最", "wordId": "reader-w-zui", "pinyinMarks": "zuì", "pinyinNumbers": "zui4", "thaiMeaning": "ที่สุด", "englishMeaning": "most" },
-        { "text": "重要", "wordId": "reader-w-zhongyao", "pinyinMarks": "zhòng yào", "pinyinNumbers": "zhong4 yao4", "thaiMeaning": "สำคัญ", "englishMeaning": "important", "radicals": [{ "char": "重", "radical": "里", "meaningThai": "น้ำหนัก/ระยะทาง" }] },
-        { "text": "的", "wordId": "hsk1-022", "pinyinMarks": "de", "pinyinNumbers": "de5", "thaiMeaning": "ที่, ของ", "englishMeaning": "structural particle" },
-        { "text": "是", "wordId": "hsk1-098", "pinyinMarks": "shì", "pinyinNumbers": "shi4", "thaiMeaning": "คือ", "englishMeaning": "to be" },
-        { "text": "坚持", "wordId": "reader-w-jianchi", "pinyinMarks": "jiān chí", "pinyinNumbers": "jian1 chi2", "thaiMeaning": "ยืนหยัด, ทำอย่างต่อเนื่อง", "englishMeaning": "to persist, to stick to", "radicals": [{ "char": "坚", "radical": "土", "meaningThai": "ดินแข็ง/มั่นคง" }, { "char": "持", "radical": "扌", "meaningThai": "มือจับไว้" }] },
-        { "text": "。", "isPunctuation": true },
-        { "text": "只要", "wordId": "reader-w-zhiyao", "pinyinMarks": "zhǐ yào", "pinyinNumbers": "zhi3 yao4", "thaiMeaning": "ขอเพียงแค่", "englishMeaning": "as long as" },
-        { "text": "每天", "wordId": "hsk2-074", "pinyinMarks": "měi tiān", "pinyinNumbers": "mei3 tian1", "thaiMeaning": "ทุกวัน", "englishMeaning": "every day" },
-        { "text": "复习", "wordId": "reader-w-fuxi", "pinyinMarks": "fù xí", "pinyinNumbers": "fu4 xi2", "thaiMeaning": "ทบทวน", "englishMeaning": "to review", "radicals": [{ "char": "复", "radical": "夂", "meaningThai": "เดินย้อนซ้ำ" }] },
-        { "text": "十分钟", "wordId": "reader-w-shifenzhong", "pinyinMarks": "shí fēn zhōng", "pinyinNumbers": "shi2 fen1 zhong1", "thaiMeaning": "สิบนาที", "englishMeaning": "ten minutes" },
-        { "text": "，", "isPunctuation": true },
-        { "text": "水平", "wordId": "reader-w-shuiping", "pinyinMarks": "shuǐ píng", "pinyinNumbers": "shui3 ping2", "thaiMeaning": "ระดับความสามารถ", "englishMeaning": "level, standard", "radicals": [{ "char": "水", "radical": "水", "meaningThai": "ระดับน้ำ" }] },
-        { "text": "就", "wordId": "reader-w-jiu", "pinyinMarks": "jiù", "pinyinNumbers": "jiu4", "thaiMeaning": "ก็จะ", "englishMeaning": "then, immediately" },
-        { "text": "会", "wordId": "hsk1-048", "pinyinMarks": "huì", "pinyinNumbers": "hui4", "thaiMeaning": "จะ, สามารถ", "englishMeaning": "will, can" },
-        { "text": "慢慢", "wordId": "reader-w-manman", "pinyinMarks": "màn màn", "pinyinNumbers": "man4 man4", "thaiMeaning": "ค่อยๆ", "englishMeaning": "slowly, gradually", "radicals": [{ "char": "慢", "radical": "忄", "meaningThai": "ใจเย็น/ช้า" }] },
-        { "text": "提高", "wordId": "reader-w-tigao", "pinyinMarks": "tí gāo", "pinyinNumbers": "ti2 gao1", "thaiMeaning": "ยกระดับ, พัฒนาขึ้น", "englishMeaning": "to improve, to raise", "radicals": [{ "char": "提", "radical": "扌", "meaningThai": "มือยกขึ้น" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "学习",
+          "wordId": "hsk1-249",
+          "pinyinMarks": "xué xí",
+          "pinyinNumbers": "xue2 xi2",
+          "thaiMeaning": "เรียนรู้",
+          "englishMeaning": "to learn"
+        },
+        {
+          "text": "语言",
+          "wordId": "hsk3-451",
+          "pinyinMarks": "yǔ yán",
+          "pinyinNumbers": "yu3 yan2",
+          "thaiMeaning": "ภาษา",
+          "englishMeaning": "language",
+          "radicals": [
+            {
+              "char": "语",
+              "radical": "讠",
+              "meaningThai": "คำพูด"
+            },
+            {
+              "char": "言",
+              "radical": "言",
+              "meaningThai": "วาจา"
+            }
+          ]
+        },
+        {
+          "text": "最",
+          "wordId": "hsk2-198",
+          "pinyinMarks": "zuì",
+          "pinyinNumbers": "zui4",
+          "thaiMeaning": "ที่สุด",
+          "englishMeaning": "most"
+        },
+        {
+          "text": "重要",
+          "wordId": "hsk3-485",
+          "pinyinMarks": "zhòng yào",
+          "pinyinNumbers": "zhong4 yao4",
+          "thaiMeaning": "สำคัญ",
+          "englishMeaning": "important",
+          "radicals": [
+            {
+              "char": "重",
+              "radical": "里",
+              "meaningThai": "น้ำหนัก/ระยะทาง"
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "wordId": "hsk1-030",
+          "pinyinMarks": "de",
+          "pinyinNumbers": "de5",
+          "thaiMeaning": "ที่, ของ",
+          "englishMeaning": "structural particle"
+        },
+        {
+          "text": "是",
+          "wordId": "hsk1-188",
+          "pinyinMarks": "shì",
+          "pinyinNumbers": "shi4",
+          "thaiMeaning": "คือ",
+          "englishMeaning": "to be"
+        },
+        {
+          "text": "坚持",
+          "wordId": "hsk3-197",
+          "pinyinMarks": "jiān chí",
+          "pinyinNumbers": "jian1 chi2",
+          "thaiMeaning": "ยืนหยัด, ทำอย่างต่อเนื่อง",
+          "englishMeaning": "to persist, to stick to",
+          "radicals": [
+            {
+              "char": "坚",
+              "radical": "土",
+              "meaningThai": "ดินแข็ง/มั่นคง"
+            },
+            {
+              "char": "持",
+              "radical": "扌",
+              "meaningThai": "มือจับไว้"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        },
+        {
+          "text": "只要",
+          "wordId": "hsk3-479",
+          "pinyinMarks": "zhǐ yào",
+          "pinyinNumbers": "zhi3 yao4",
+          "thaiMeaning": "ขอเพียงแค่",
+          "englishMeaning": "as long as"
+        },
+        {
+          "text": "每天",
+          "wordId": "hsk2-074",
+          "pinyinMarks": "měi tiān",
+          "pinyinNumbers": "mei3 tian1",
+          "thaiMeaning": "ทุกวัน",
+          "englishMeaning": "every day"
+        },
+        {
+          "text": "复习",
+          "wordId": "hsk3-134",
+          "pinyinMarks": "fù xí",
+          "pinyinNumbers": "fu4 xi2",
+          "thaiMeaning": "ทบทวน",
+          "englishMeaning": "to review",
+          "radicals": [
+            {
+              "char": "复",
+              "radical": "夂",
+              "meaningThai": "เดินย้อนซ้ำ"
+            }
+          ]
+        },
+        {
+          "text": "十分钟",
+          "wordId": "reader-w-shifenzhong",
+          "pinyinMarks": "shí fēn zhōng",
+          "pinyinNumbers": "shi2 fen1 zhong1",
+          "thaiMeaning": "สิบนาที",
+          "englishMeaning": "ten minutes"
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "水平",
+          "wordId": "hsk3-346",
+          "pinyinMarks": "shuǐ píng",
+          "pinyinNumbers": "shui3 ping2",
+          "thaiMeaning": "ระดับความสามารถ",
+          "englishMeaning": "level, standard",
+          "radicals": [
+            {
+              "char": "水",
+              "radical": "水",
+              "meaningThai": "ระดับน้ำ"
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "wordId": "hsk2-076",
+          "pinyinMarks": "jiù",
+          "pinyinNumbers": "jiu4",
+          "thaiMeaning": "ก็จะ",
+          "englishMeaning": "then, immediately"
+        },
+        {
+          "text": "会",
+          "wordId": "hsk1-082",
+          "pinyinMarks": "huì",
+          "pinyinNumbers": "hui4",
+          "thaiMeaning": "จะ, สามารถ",
+          "englishMeaning": "will, can"
+        },
+        {
+          "text": "慢慢",
+          "wordId": "reader-w-manman",
+          "pinyinMarks": "màn màn",
+          "pinyinNumbers": "man4 man4",
+          "thaiMeaning": "ค่อยๆ",
+          "englishMeaning": "slowly, gradually",
+          "radicals": [
+            {
+              "char": "慢",
+              "radical": "忄",
+              "meaningThai": "ใจเย็น/ช้า"
+            }
+          ]
+        },
+        {
+          "text": "提高",
+          "wordId": "hsk3-352",
+          "pinyinMarks": "tí gāo",
+          "pinyinNumbers": "ti2 gao1",
+          "thaiMeaning": "ยกระดับ, พัฒนาขึ้น",
+          "englishMeaning": "to improve, to raise",
+          "radicals": [
+            {
+              "char": "提",
+              "radical": "扌",
+              "meaningThai": "มือยกขึ้น"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "สิ่งที่สำคัญที่สุดในการเรียนภาษาคือความสม่ำเสมอ ขอเพียงทบทวนวันละสิบนาที ระดับภาษาก็จะค่อยๆ พัฒนาขึ้น"
@@ -142,24 +1036,195 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "如今", "wordId": "reader-w-rujin", "pinyinMarks": "rú jīn", "pinyinNumbers": "ru2 jin1", "thaiMeaning": "ในปัจจุบัน", "englishMeaning": "nowadays" },
-        { "text": "，", "isPunctuation": true },
-        { "text": "越来越", "wordId": "reader-w-yuelaiyue", "pinyinMarks": "yuè lái yuè", "pinyinNumbers": "yue4 lai2 yue4", "thaiMeaning": "มากขึ้นเรื่อยๆ", "englishMeaning": "more and more" },
-        { "text": "多", "wordId": "hsk1-027", "pinyinMarks": "duō", "pinyinNumbers": "duo1", "thaiMeaning": "มาก", "englishMeaning": "many" },
-        { "text": "的", "wordId": "hsk1-022", "pinyinMarks": "de", "pinyinNumbers": "de5", "thaiMeaning": "ที่", "englishMeaning": "particle" },
-        { "text": "年轻人", "wordId": "reader-w-nianqingren", "pinyinMarks": "nián qīng rén", "pinyinNumbers": "nian2 qing1 ren2", "thaiMeaning": "คนรุ่นใหม่", "englishMeaning": "young people" },
-        { "text": "习惯", "wordId": "reader-w-xiguan", "pinyinMarks": "xí guàn", "pinyinNumbers": "xi2 guan4", "thaiMeaning": "เคยชิน, นิสัย", "englishMeaning": "habit, to be used to", "radicals": [{ "char": "惯", "radical": "忄", "meaningThai": "จิตใจ" }] },
-        { "text": "用", "wordId": "reader-w-yong", "pinyinMarks": "yòng", "pinyinNumbers": "yong4", "thaiMeaning": "ใช้", "englishMeaning": "to use" },
-        { "text": "手机", "wordId": "reader-w-shouji", "pinyinMarks": "shǒu jī", "pinyinNumbers": "shou3 ji1", "thaiMeaning": "มือถือ", "englishMeaning": "mobile phone", "radicals": [{ "char": "手", "radical": "手", "meaningThai": "มือ" }, { "char": "机", "radical": "木", "meaningThai": "เครื่องกล" }] },
-        { "text": "阅读", "wordId": "reader-w-yuedu", "pinyinMarks": "yuè dú", "pinyinNumbers": "yue4 du2", "thaiMeaning": "การอ่าน", "englishMeaning": "to read", "radicals": [{ "char": "阅", "radical": "门", "meaningThai": "ประตู" }, { "char": "读", "radical": "讠", "meaningThai": "คำพูด/อ่านออกเสียง" }] },
-        { "text": "文章", "wordId": "reader-w-wenzhang", "pinyinMarks": "wén zhāng", "pinyinNumbers": "wen2 zhang1", "thaiMeaning": "บทความ", "englishMeaning": "article, essay", "radicals": [{ "char": "文", "radical": "文", "meaningThai": "อักษร/ลวดลาย" }] },
-        { "text": "，", "isPunctuation": true },
-        { "text": "既", "wordId": "reader-w-ji", "pinyinMarks": "jì", "pinyinNumbers": "ji4", "thaiMeaning": "ทั้ง...", "englishMeaning": "both... and..." },
-        { "text": "方便", "wordId": "reader-w-fangbian", "pinyinMarks": "fāng biàn", "pinyinNumbers": "fang1 bian4", "thaiMeaning": "สะดวก", "englishMeaning": "convenient" },
-        { "text": "又", "wordId": "reader-w-you", "pinyinMarks": "yòu", "pinyinNumbers": "you4", "thaiMeaning": "และก็...", "englishMeaning": "and also" },
-        { "text": "节省", "wordId": "reader-w-jiesheng", "pinyinMarks": "jié shěng", "pinyinNumbers": "jie2 sheng3", "thaiMeaning": "ประหยัด", "englishMeaning": "to save, economize", "radicals": [{ "char": "节", "radical": "艹", "meaningThai": "ข้อปล้องพืช" }, { "char": "省", "radical": "目", "meaningThai": "ตา/ตรวจตรา" }] },
-        { "text": "时间", "wordId": "reader-w-shijian", "pinyinMarks": "shí jiān", "pinyinNumbers": "shi2 jian1", "thaiMeaning": "เวลา", "englishMeaning": "time", "radicals": [{ "char": "时", "radical": "日", "meaningThai": "ดวงอาทิตย์" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "如今",
+          "wordId": "hsk5-0935",
+          "pinyinMarks": "rú jīn",
+          "pinyinNumbers": "ru2 jin1",
+          "thaiMeaning": "ในปัจจุบัน",
+          "englishMeaning": "nowadays"
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "越来越",
+          "wordId": "reader-w-yuelaiyue",
+          "pinyinMarks": "yuè lái yuè",
+          "pinyinNumbers": "yue4 lai2 yue4",
+          "thaiMeaning": "มากขึ้นเรื่อยๆ",
+          "englishMeaning": "more and more"
+        },
+        {
+          "text": "多",
+          "wordId": "hsk1-046",
+          "pinyinMarks": "duō",
+          "pinyinNumbers": "duo1",
+          "thaiMeaning": "มาก",
+          "englishMeaning": "many"
+        },
+        {
+          "text": "的",
+          "wordId": "hsk1-030",
+          "pinyinMarks": "de",
+          "pinyinNumbers": "de5",
+          "thaiMeaning": "ที่",
+          "englishMeaning": "particle"
+        },
+        {
+          "text": "年轻人",
+          "wordId": "reader-w-nianqingren",
+          "pinyinMarks": "nián qīng rén",
+          "pinyinNumbers": "nian2 qing1 ren2",
+          "thaiMeaning": "คนรุ่นใหม่",
+          "englishMeaning": "young people"
+        },
+        {
+          "text": "习惯",
+          "wordId": "hsk3-385",
+          "pinyinMarks": "xí guàn",
+          "pinyinNumbers": "xi2 guan4",
+          "thaiMeaning": "เคยชิน, นิสัย",
+          "englishMeaning": "habit, to be used to",
+          "radicals": [
+            {
+              "char": "惯",
+              "radical": "忄",
+              "meaningThai": "จิตใจ"
+            }
+          ]
+        },
+        {
+          "text": "用",
+          "wordId": "hsk3-441",
+          "pinyinMarks": "yòng",
+          "pinyinNumbers": "yong4",
+          "thaiMeaning": "ใช้",
+          "englishMeaning": "to use"
+        },
+        {
+          "text": "手机",
+          "wordId": "hsk1-189",
+          "pinyinMarks": "shǒu jī",
+          "pinyinNumbers": "shou3 ji1",
+          "thaiMeaning": "มือถือ",
+          "englishMeaning": "mobile phone",
+          "radicals": [
+            {
+              "char": "手",
+              "radical": "手",
+              "meaningThai": "มือ"
+            },
+            {
+              "char": "机",
+              "radical": "木",
+              "meaningThai": "เครื่องกล"
+            }
+          ]
+        },
+        {
+          "text": "阅读",
+          "wordId": "hsk4-0909",
+          "pinyinMarks": "yuè dú",
+          "pinyinNumbers": "yue4 du2",
+          "thaiMeaning": "การอ่าน",
+          "englishMeaning": "to read",
+          "radicals": [
+            {
+              "char": "阅",
+              "radical": "门",
+              "meaningThai": "ประตู"
+            },
+            {
+              "char": "读",
+              "radical": "讠",
+              "meaningThai": "คำพูด/อ่านออกเสียง"
+            }
+          ]
+        },
+        {
+          "text": "文章",
+          "wordId": "hsk4-0778",
+          "pinyinMarks": "wén zhāng",
+          "pinyinNumbers": "wen2 zhang1",
+          "thaiMeaning": "บทความ",
+          "englishMeaning": "article, essay",
+          "radicals": [
+            {
+              "char": "文",
+              "radical": "文",
+              "meaningThai": "อักษร/ลวดลาย"
+            }
+          ]
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "既",
+          "wordId": "hsk4-0327",
+          "pinyinMarks": "jì",
+          "pinyinNumbers": "ji4",
+          "thaiMeaning": "ทั้ง...",
+          "englishMeaning": "both... and..."
+        },
+        {
+          "text": "方便",
+          "wordId": "hsk3-119",
+          "pinyinMarks": "fāng biàn",
+          "pinyinNumbers": "fang1 bian4",
+          "thaiMeaning": "สะดวก",
+          "englishMeaning": "convenient"
+        },
+        {
+          "text": "又",
+          "wordId": "hsk3-449",
+          "pinyinMarks": "yòu",
+          "pinyinNumbers": "you4",
+          "thaiMeaning": "และก็...",
+          "englishMeaning": "and also"
+        },
+        {
+          "text": "节省",
+          "wordId": "hsk5-0604",
+          "pinyinMarks": "jié shěng",
+          "pinyinNumbers": "jie2 sheng3",
+          "thaiMeaning": "ประหยัด",
+          "englishMeaning": "to save, economize",
+          "radicals": [
+            {
+              "char": "节",
+              "radical": "艹",
+              "meaningThai": "ข้อปล้องพืช"
+            },
+            {
+              "char": "省",
+              "radical": "目",
+              "meaningThai": "ตา/ตรวจตรา"
+            }
+          ]
+        },
+        {
+          "text": "时间",
+          "wordId": "hsk1-186",
+          "pinyinMarks": "shí jiān",
+          "pinyinNumbers": "shi2 jian1",
+          "thaiMeaning": "เวลา",
+          "englishMeaning": "time",
+          "radicals": [
+            {
+              "char": "时",
+              "radical": "日",
+              "meaningThai": "ดวงอาทิตย์"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "ในปัจจุบัน คนรุ่นใหม่จำนวนมากขึ้นเรื่อยๆ คุ้นเคยกับการอ่านบทความผ่านมือถือ ซึ่งทั้งสะดวกและประหยัดเวลา"
@@ -174,23 +1239,203 @@
     "needsReview": true,
     "paragraphs": [
       [
-        { "text": "掌握", "wordId": "reader-w-zhangwo", "pinyinMarks": "zhǎng wò", "pinyinNumbers": "zhang3 wo4", "thaiMeaning": "เชี่ยวชาญ, กุมไว้ได้", "englishMeaning": "to master, to grasp", "radicals": [{ "char": "掌", "radical": "手", "meaningThai": "ฝ่ามือ" }, { "char": "握", "radical": "扌", "meaningThai": "มือกุมไว้" }] },
-        { "text": "一门", "wordId": "reader-w-yimen", "pinyinMarks": "yì mén", "pinyinNumbers": "yi4 men2", "thaiMeaning": "หนึ่งวิชา/ภาษา", "englishMeaning": "one (subject/language)" },
-        { "text": "外语", "wordId": "reader-w-waiyu", "pinyinMarks": "wài yǔ", "pinyinNumbers": "wai4 yu3", "thaiMeaning": "ภาษาต่างประเทศ", "englishMeaning": "foreign language" },
-        { "text": "不仅", "wordId": "reader-w-bujin", "pinyinMarks": "bù jǐn", "pinyinNumbers": "bu4 jin3", "thaiMeaning": "ไม่เพียงแต่", "englishMeaning": "not only" },
-        { "text": "拓宽", "wordId": "reader-w-tuokuan", "pinyinMarks": "tuò kuān", "pinyinNumbers": "tuo4 kuan1", "thaiMeaning": "ขยายให้กว้างขึ้น", "englishMeaning": "to broaden, to widen", "radicals": [{ "char": "拓", "radical": "扌", "meaningThai": "มือผลักขยาย" }, { "char": "宽", "radical": "宀", "meaningThai": "หลังคากว้าง" }] },
-        { "text": "视野", "wordId": "reader-w-shiye", "pinyinMarks": "shì yě", "pinyinNumbers": "shi4 ye3", "thaiMeaning": "โลกทัศน์, มุมมอง", "englishMeaning": "horizon, vision", "radicals": [{ "char": "视", "radical": "见", "meaningThai": "มองเห็น" }] },
-        { "text": "，", "isPunctuation": true },
-        { "text": "更", "wordId": "reader-w-geng", "pinyinMarks": "gèng", "pinyinNumbers": "geng4", "thaiMeaning": "ยิ่งกว่านั้น", "englishMeaning": "even more" },
-        { "text": "能够", "wordId": "reader-w-nenggou", "pinyinMarks": "néng gòu", "pinyinNumbers": "neng2 gou4", "thaiMeaning": "สามารถ", "englishMeaning": "to be able to" },
-        { "text": "促进", "wordId": "reader-w-cujin", "pinyinMarks": "cù jìn", "pinyinNumbers": "cu4 jin4", "thaiMeaning": "ส่งเสริม, ผลักดัน", "englishMeaning": "to promote, to advance", "radicals": [{ "char": "促", "radical": "亻", "meaningThai": "คนเร่งก้าว" }, { "char": "进", "radical": "辶", "meaningThai": "ก้าวไปข้างหน้า" }] },
-        { "text": "不同", "wordId": "reader-w-butong", "pinyinMarks": "bù tóng", "pinyinNumbers": "bu4 tong2", "thaiMeaning": "แตกต่างกัน", "englishMeaning": "different" },
-        { "text": "文化", "wordId": "reader-w-wenhua", "pinyinMarks": "wén huà", "pinyinNumbers": "wen2 hua4", "thaiMeaning": "วัฒนธรรม", "englishMeaning": "culture", "radicals": [{ "char": "化", "radical": "亻", "meaningThai": "การเปลี่ยนแปลง" }] },
-        { "text": "之间", "wordId": "reader-w-zhijian", "pinyinMarks": "zhī jiān", "pinyinNumbers": "zhi1 jian1", "thaiMeaning": "ระหว่าง", "englishMeaning": "between" },
-        { "text": "的", "wordId": "hsk1-022", "pinyinMarks": "de", "pinyinNumbers": "de5", "thaiMeaning": "ของ", "englishMeaning": "of" },
-        { "text": "深度", "wordId": "reader-w-shendu", "pinyinMarks": "shēn dù", "pinyinNumbers": "shen1 du4", "thaiMeaning": "เชิงลึก", "englishMeaning": "in-depth", "radicals": [{ "char": "深", "radical": "氵", "meaningThai": "น้ำลึก" }] },
-        { "text": "理解", "wordId": "reader-w-lijie", "pinyinMarks": "lǐ jiě", "pinyinNumbers": "li3 jie3", "thaiMeaning": "ความเข้าใจ", "englishMeaning": "understanding", "radicals": [{ "char": "理", "radical": "王", "meaningThai": "ลายหยก/เหตุผล" }, { "char": "解", "radical": "角", "meaningThai": "เขาสัตว์ + 刀 มีด (แยกแยะ)" }] },
-        { "text": "。", "isPunctuation": true }
+        {
+          "text": "掌握",
+          "wordId": "hsk5-1474",
+          "pinyinMarks": "zhǎng wò",
+          "pinyinNumbers": "zhang3 wo4",
+          "thaiMeaning": "เชี่ยวชาญ, กุมไว้ได้",
+          "englishMeaning": "to master, to grasp",
+          "radicals": [
+            {
+              "char": "掌",
+              "radical": "手",
+              "meaningThai": "ฝ่ามือ"
+            },
+            {
+              "char": "握",
+              "radical": "扌",
+              "meaningThai": "มือกุมไว้"
+            }
+          ]
+        },
+        {
+          "text": "一门",
+          "wordId": "reader-w-yimen",
+          "pinyinMarks": "yì mén",
+          "pinyinNumbers": "yi4 men2",
+          "thaiMeaning": "หนึ่งวิชา/ภาษา",
+          "englishMeaning": "one (subject/language)"
+        },
+        {
+          "text": "外语",
+          "wordId": "hsk3-367",
+          "pinyinMarks": "wài yǔ",
+          "pinyinNumbers": "wai4 yu3",
+          "thaiMeaning": "ภาษาต่างประเทศ",
+          "englishMeaning": "foreign language"
+        },
+        {
+          "text": "不仅",
+          "wordId": "hsk4-0055",
+          "pinyinMarks": "bù jǐn",
+          "pinyinNumbers": "bu4 jin3",
+          "thaiMeaning": "ไม่เพียงแต่",
+          "englishMeaning": "not only"
+        },
+        {
+          "text": "拓宽",
+          "wordId": "hsk7-4163",
+          "pinyinMarks": "tuò kuān",
+          "pinyinNumbers": "tuo4 kuan1",
+          "thaiMeaning": "ขยายให้กว้างขึ้น",
+          "englishMeaning": "to broaden, to widen",
+          "radicals": [
+            {
+              "char": "拓",
+              "radical": "扌",
+              "meaningThai": "มือผลักขยาย"
+            },
+            {
+              "char": "宽",
+              "radical": "宀",
+              "meaningThai": "หลังคากว้าง"
+            }
+          ]
+        },
+        {
+          "text": "视野",
+          "wordId": "hsk7-3712",
+          "pinyinMarks": "shì yě",
+          "pinyinNumbers": "shi4 ye3",
+          "thaiMeaning": "โลกทัศน์, มุมมอง",
+          "englishMeaning": "horizon, vision",
+          "radicals": [
+            {
+              "char": "视",
+              "radical": "见",
+              "meaningThai": "มองเห็น"
+            }
+          ]
+        },
+        {
+          "text": "，",
+          "isPunctuation": true
+        },
+        {
+          "text": "更",
+          "wordId": "hsk3-146",
+          "pinyinMarks": "gèng",
+          "pinyinNumbers": "geng4",
+          "thaiMeaning": "ยิ่งกว่านั้น",
+          "englishMeaning": "even more"
+        },
+        {
+          "text": "能够",
+          "wordId": "hsk4-0532",
+          "pinyinMarks": "néng gòu",
+          "pinyinNumbers": "neng2 gou4",
+          "thaiMeaning": "สามารถ",
+          "englishMeaning": "to be able to"
+        },
+        {
+          "text": "促进",
+          "wordId": "hsk5-0204",
+          "pinyinMarks": "cù jìn",
+          "pinyinNumbers": "cu4 jin4",
+          "thaiMeaning": "ส่งเสริม, ผลักดัน",
+          "englishMeaning": "to promote, to advance",
+          "radicals": [
+            {
+              "char": "促",
+              "radical": "亻",
+              "meaningThai": "คนเร่งก้าว"
+            },
+            {
+              "char": "进",
+              "radical": "辶",
+              "meaningThai": "ก้าวไปข้างหน้า"
+            }
+          ]
+        },
+        {
+          "text": "不同",
+          "wordId": "hsk3-041",
+          "pinyinMarks": "bù tóng",
+          "pinyinNumbers": "bu4 tong2",
+          "thaiMeaning": "แตกต่างกัน",
+          "englishMeaning": "different"
+        },
+        {
+          "text": "文化",
+          "wordId": "hsk3-378",
+          "pinyinMarks": "wén huà",
+          "pinyinNumbers": "wen2 hua4",
+          "thaiMeaning": "วัฒนธรรม",
+          "englishMeaning": "culture",
+          "radicals": [
+            {
+              "char": "化",
+              "radical": "亻",
+              "meaningThai": "การเปลี่ยนแปลง"
+            }
+          ]
+        },
+        {
+          "text": "之间",
+          "wordId": "hsk4-0942",
+          "pinyinMarks": "zhī jiān",
+          "pinyinNumbers": "zhi1 jian1",
+          "thaiMeaning": "ระหว่าง",
+          "englishMeaning": "between"
+        },
+        {
+          "text": "的",
+          "wordId": "hsk1-030",
+          "pinyinMarks": "de",
+          "pinyinNumbers": "de5",
+          "thaiMeaning": "ของ",
+          "englishMeaning": "of"
+        },
+        {
+          "text": "深度",
+          "wordId": "hsk5-0981",
+          "pinyinMarks": "shēn dù",
+          "pinyinNumbers": "shen1 du4",
+          "thaiMeaning": "เชิงลึก",
+          "englishMeaning": "in-depth",
+          "radicals": [
+            {
+              "char": "深",
+              "radical": "氵",
+              "meaningThai": "น้ำลึก"
+            }
+          ]
+        },
+        {
+          "text": "理解",
+          "wordId": "hsk4-0461",
+          "pinyinMarks": "lǐ jiě",
+          "pinyinNumbers": "li3 jie3",
+          "thaiMeaning": "ความเข้าใจ",
+          "englishMeaning": "understanding",
+          "radicals": [
+            {
+              "char": "理",
+              "radical": "王",
+              "meaningThai": "ลายหยก/เหตุผล"
+            },
+            {
+              "char": "解",
+              "radical": "角",
+              "meaningThai": "เขาสัตว์ + 刀 มีด (แยกแยะ)"
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "isPunctuation": true
+        }
       ]
     ],
     "translationThai": "การเชี่ยวชาญภาษาต่างประเทศไม่เพียงแต่ช่วยเปิดโลกทัศน์ให้กว้างขึ้น แต่ยังส่งเสริมความเข้าใจเชิงลึกระหว่างวัฒนธรรมที่แตกต่างกันอีกด้วย"

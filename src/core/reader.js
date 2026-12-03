@@ -63,7 +63,7 @@ export function validateReaderDataset(texts) {
       errors.push(`Duplicate passage id: ${item.id}`);
     }
     seenIds.add(item.id);
-    if (!Number.isInteger(item.hskLevel) || item.hskLevel < 1 || item.hskLevel > 6) {
+    if (!Number.isInteger(item.hskLevel) || item.hskLevel < 1 || item.hskLevel > 9) {
       errors.push(`${item.id}: invalid hskLevel`);
     }
     if (!Array.isArray(item.paragraphs) || item.paragraphs.length === 0) {

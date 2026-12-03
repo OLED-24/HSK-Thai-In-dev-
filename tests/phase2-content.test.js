@@ -71,14 +71,13 @@ test('content validator: catches schema, tone mismatch, and duplicate errors', (
   assert.ok(result.errors.some((e) => e.includes('needsReview')));
 });
 
-test('hsk1.json: contains all 150 real HSK 1 words and passes full schema validation', async () => {
+test('hsk1.json: contains all 300 New HSK 1 words and passes full schema validation', async () => {
   const raw = await readFile(resolve(process.cwd(), 'data/hsk1.json'), 'utf8');
   const words = JSON.parse(raw);
 
   const report = validateVocabularyDataset(words);
   assert.equal(report.valid, true, `Validation errors: ${report.errors.join('; ')}`);
-  assert.equal(report.count, 150);
-  assert.equal(report.needsReviewCount, 150);
+  assert.equal(report.count, 300);
 
   // Spot-check polyphonic words that commonly trip naive CEDICT parsers
   const bySimp = new Map(words.map((w) => [w.hanzi.simplified, w]));

@@ -16,12 +16,12 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
 
   const heading = document.createElement('h2');
   heading.className = 'settings-heading';
-  heading.textContent = 'สำรองข้อมูลในเครื่อง & แพ็กออฟไลน์ HSK 2–6';
+  heading.textContent = 'สำรองข้อมูลในเครื่อง & แพ็กออฟไลน์ HSK 2–9';
 
   const desc = document.createElement('p');
   desc.className = 'settings-desc';
   desc.textContent =
-    'ส่งออก/นำเข้าความคืบหน้าเป็นไฟล์ .json ได้ทันทีโดยไม่ต้องสมัครบัญชี และดาวน์โหลดคำศัพท์ HSK 2–6 เก็บไว้ใช้งานตอนไม่มีเน็ต';
+    'ส่งออก/นำเข้าความคืบหน้าเป็นไฟล์ .json ได้ทันทีโดยไม่ต้องสมัครบัญชี และดาวน์โหลดคำศัพท์ HSK 2–9 เก็บไว้ใช้งานตอนไม่มีเน็ต';
 
   const statusText = document.createElement('p');
   statusText.className = 'settings-status-line';
@@ -54,7 +54,7 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
   offlineBtn.type = 'button';
   offlineBtn.className = 'primary-action-btn';
   offlineBtn.dataset.testid = 'download-offline-packs-btn';
-  offlineBtn.textContent = '📦 ดาวน์โหลดคำศัพท์ HSK 2–6 ไว้ออฟไลน์';
+  offlineBtn.textContent = '📦 ดาวน์โหลดคำศัพท์ HSK 2–9 ไว้ออฟไลน์';
 
   async function refreshOfflineStatus() {
     try {
@@ -62,11 +62,11 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
       const ready = packs.filter((p) => p.cached).map((p) => p.code);
       if (ready.length === packs.length) {
         statusText.textContent = `แพ็กออฟไลน์พร้อมครบแล้ว (${ready.join(', ')})`;
-        offlineBtn.textContent = '✓ อัปเดตแพ็กออฟไลน์ HSK 2–6 อีกครั้ง';
+        offlineBtn.textContent = '✓ อัปเดตแพ็กออฟไลน์ HSK 2–9 อีกครั้ง';
       } else if (ready.length > 0) {
         statusText.textContent = `แคชออฟไลน์แล้ว: ${ready.join(', ')} (${ready.length}/${packs.length} ระดับ)`;
       } else {
-        statusText.textContent = 'HSK 1 พร้อมใช้งานออฟไลน์แล้ว · แตะปุ่มด้านล่างเพื่อโหลด HSK 2–6';
+        statusText.textContent = 'HSK 1 พร้อมใช้งานออฟไลน์แล้ว · แตะปุ่มด้านล่างเพื่อโหลด HSK 2–9';
       }
     } catch {
       statusText.textContent = 'พร้อมส่งออก/นำเข้าข้อมูลสำรองเป็นไฟล์ .json';

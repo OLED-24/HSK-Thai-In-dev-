@@ -53,6 +53,14 @@ export const HSK_LEVELS = Object.freeze([
     vocabPath: './data/hsk6.json',
     lessonsPath: './data/lessons-hsk6.json',
     examDurationSec: 40 * 60
+  },
+  {
+    level: 7,
+    code: 'HSK 7-9',
+    titleThai: 'ระดับสูงพิเศษ',
+    vocabPath: './data/hsk7-9.json',
+    lessonsPath: './data/lessons-hsk7-9.json',
+    examDurationSec: 45 * 60
   }
 ]);
 
@@ -61,7 +69,7 @@ const lessonCache = new Map();
 
 export function normalizeHskLevel(level) {
   const n = Number(level);
-  if (Number.isInteger(n) && n >= 1 && n <= 6) return n;
+  if (Number.isInteger(n) && n >= 1 && n <= 7) return n;
   return 1;
 }
 
@@ -72,7 +80,7 @@ export function getLevelMeta(level) {
 
 export function resolveLevelFromLessonId(lessonId) {
   if (typeof lessonId !== 'string') return 1;
-  const match = /^hsk([1-6])-/i.exec(lessonId.trim());
+  const match = /^hsk([1-7])-/i.exec(lessonId.trim());
   return match ? Number(match[1]) : 1;
 }
 
