@@ -1,17 +1,22 @@
 /**
- * Shared accessible Loading, Empty, Error, and Mi-zi-ge SVG helper components.
- * Ensures every screen has consistent, kind Thai microcopy and retry actions.
+ * Shared accessible Loading (HanFlow Enso Loader), Empty, Error (78% seal Enso),
+ * and Mi-zi-ge SVG helper components.
  */
 
-export function createLoadingCard(messageThai = 'กำลังโหลดข้อมูล รอแป๊บเดียว...') {
+import { createEnsoLoader } from './hanflow-brand.js';
+
+export function createLoadingCard(messageThai = 'กำลังโหลดข้อมูล รอแป๊บเดียว...', onRetry = null) {
   const card = document.createElement('div');
-  card.className = 'shell-card';
-  card.setAttribute('role', 'status');
+  card.className = 'shell-card shell-card--centered';
   card.setAttribute('aria-busy', 'true');
-  const note = document.createElement('p');
-  note.className = 'shell-note';
-  note.textContent = messageThai;
-  card.appendChild(note);
+  const enso = createEnsoLoader({
+    label: messageThai,
+    state: 'loading',
+    onRetry,
+    delayMs: 300,
+    slowThresholdMs: 10000
+  });
+  card.appendChild(enso);
   return card;
 }
 
@@ -34,22 +39,15 @@ export function createEmptyStateCard(titleThai, noteThai) {
 
 export function createErrorStateCard(messageThai, onRetry) {
   const card = document.createElement('div');
-  card.className = 'shell-card';
-  card.setAttribute('role', 'alert');
-
-  const note = document.createElement('p');
-  note.className = 'shell-note';
-  note.textContent = messageThai;
-  card.appendChild(note);
-
-  if (typeof onRetry === 'function') {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'primary-action-btn';
-    btn.textContent = 'ลองใหม่อีกครั้ง';
-    btn.addEventListener('click', onRetry);
-    card.appendChild(btn);
-  }
+  card.className = 'shell-card shell-card--centered';
+  const enso = createEnsoLoader({
+    state: 'error',
+    errorMessage: messageThai,
+    onRetry,
+    delayMs: 0,
+    slowThresholdMs: 0
+  });
+  card.appendChild(enso);
   return card;
 }
 

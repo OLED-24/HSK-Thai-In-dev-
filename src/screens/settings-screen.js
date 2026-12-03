@@ -40,14 +40,20 @@ export function createSettingsScreen(options = {}) {
   appHeading.className = 'settings-heading';
   appHeading.textContent = 'ธีม พื้นหลัง และเสียงคลิก';
 
-  // Dark / Light mode row
+  // System / Dark / Light mode row (HanFlow spec: default follows system, user can switch)
   const modeGroup = document.createElement('div');
   modeGroup.className = 'settings-field';
   const modeLabel = document.createElement('span');
   modeLabel.className = 'settings-label';
   modeLabel.textContent = 'โหมดสีหน้าจอ';
   const modeRow = document.createElement('div');
-  modeRow.className = 'settings-btn-row';
+  modeRow.className = 'settings-btn-row settings-btn-row--three';
+
+  const systemBtn = document.createElement('button');
+  systemBtn.type = 'button';
+  systemBtn.className = 'theme-choice-btn';
+  systemBtn.dataset.testid = 'mode-system-btn';
+  systemBtn.textContent = '◐ ตามระบบ';
 
   const darkBtn = document.createElement('button');
   darkBtn.type = 'button';
@@ -61,7 +67,7 @@ export function createSettingsScreen(options = {}) {
   lightBtn.dataset.testid = 'mode-light-btn';
   lightBtn.textContent = '☀ โหมดสว่าง';
 
-  modeRow.append(darkBtn, lightBtn);
+  modeRow.append(systemBtn, darkBtn, lightBtn);
   modeGroup.append(modeLabel, modeRow);
 
   // Accent Preset Swatches
@@ -159,13 +165,17 @@ export function createSettingsScreen(options = {}) {
   sfxRow.append(sfxInfo, sfxToggleBtn);
 
   function syncAppearanceUi() {
-    const activeTheme = themeController.getTheme();
+    const activePref =
+      typeof themeController.getThemePreference === 'function'
+        ? themeController.getThemePreference()
+        : themeController.getTheme();
     const activePreset = themeController.getPreset();
     const activeBg = themeController.getBgStyle();
     const sfxOn = sfxController.isEnabled();
 
-    darkBtn.setAttribute('aria-pressed', String(activeTheme === 'dark'));
-    lightBtn.setAttribute('aria-pressed', String(activeTheme === 'light'));
+    systemBtn.setAttribute('aria-pressed', String(activePref === 'system'));
+    darkBtn.setAttribute('aria-pressed', String(activePref === 'dark'));
+    lightBtn.setAttribute('aria-pressed', String(activePref === 'light'));
 
     for (const [id, btn] of presetButtons.entries()) {
       btn.setAttribute('aria-pressed', String(id === activePreset));
@@ -178,6 +188,7 @@ export function createSettingsScreen(options = {}) {
     sfxToggleBtn.textContent = sfxOn ? 'เปิดอยู่' : 'ปิดอยู่';
   }
 
+  systemBtn.addEventListener('click', () => themeController.setTheme('system'));
   darkBtn.addEventListener('click', () => themeController.setTheme('dark'));
   lightBtn.addEventListener('click', () => themeController.setTheme('light'));
   sfxToggleBtn.addEventListener('click', async () => {

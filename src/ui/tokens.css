@@ -1,74 +1,120 @@
 /*
- * Design tokens for HSK Thai Learning App.
- * Rule: All colors, radii, and durations live in CSS variables.
- * Dark theme is default; light theme overrides color variables cleanly.
- * Direction: bold, high-contrast, flat colors (no gradients), layered soft shadows,
- * tactile "depth" buttons with a compressible bottom edge.
+ * HanFlow Design System Tokens (Dark-first, Light + System support).
+ * Follows HanFlow Logo + Loaders + Handoff spec:
+ * - Colors, HSK 0-9 water theme palette, Sora + Noto Sans Thai + Noto Sans SC + Ma Shan Zheng
+ * - Base-4 spacing, rounded corners (no sharp corners), dark glow / light soft shadow
+ * - Motion durations & easing + prefers-reduced-motion compliance
  */
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Font stacks: Thai + Simplified Chinese first */
-  --font-sans: "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  /* HanFlow Canonical Tokens */
+  --color-bg: #0b0f1a;
+  --color-surface: #131a2b;
+  --color-border: #232c45;
+  --color-text: #f6f4ff;
+  --color-text-muted: #8d95ad;
+  --color-ink: #f6f4ff;
+  --color-flow-start: #a855f7;
+  --color-flow-end: #22d3ee;
+  --color-primary: linear-gradient(135deg, #a855f7, #22d3ee);
+  --color-accent: #ff3b5c;
+  --color-error: #ff3b5c;
+  --color-seal: #ff3b5c;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+
+  /* HSK 0-9 Water Theme Palette (ต้นน้ำ -> ห้วงน้ำลึก) */
+  --hsk-0: #a5f3fc;
+  --hsk-1: #67e8f9;
+  --hsk-2: #38bdf8;
+  --hsk-3: #60a5fa;
+  --hsk-4: #818cf8;
+  --hsk-5: #a78bfa;
+  --hsk-6: #c084fc;
+  --hsk-7: #d946ef;
+  --hsk-8: #f472b6;
+  --hsk-9: #fb7185;
+  --hsk-chip-ink: #0b0f1a;
+
+  /* Typography Stack & Scale */
+  --font-brand: "Sora", "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-sans: "Sora", "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-hanzi: "Noto Sans SC", "Noto Sans Thai", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-glyph: "Ma Shan Zheng", "Noto Sans SC", serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --line-height-thai: 1.62;
-  --line-height-hanzi: 1.18;
 
-  /* Surfaces & backgrounds */
-  --bg-canvas: #0b0e14;
-  --bg-surface: #131822;
-  --bg-elevated: #1b2230;
-  --bg-interactive: #232c3d;
-  --bg-interactive-hover: #2c374b;
-  --surface-glass: rgba(19, 24, 34, 0.84);
-  --backdrop-scrim: rgba(3, 6, 12, 0.66);
+  --font-display-size: 2.5rem;
+  --font-display-lh: 3rem;
+  --font-h1-size: 1.75rem;
+  --font-h1-lh: 2.25rem;
+  --font-h2-size: 1.375rem;
+  --font-h2-lh: 1.875rem;
+  --font-body-size: 1rem;
+  --font-body-lh: 1.5rem;
+  --font-caption-size: 0.8125rem;
+  --font-caption-lh: 1.125rem;
+  --font-hanzi-lg-size: 4rem;
+  --font-hanzi-lg-lh: 4.5rem;
 
-  /* Text hierarchy (WCAG AA compliant on dark surfaces) */
-  --text-primary: #f3f6fc;
-  --text-secondary: #a8b3c7;
-  --text-muted: #8b98b1;
-  --text-on-accent: #091018;
+  --line-height-thai: 1.5;
+  --line-height-hanzi: 1.125;
+
+  /* App Surfaces mapped to HanFlow palette */
+  --bg-canvas: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-elevated: #1a2338;
+  --bg-interactive: #232c45;
+  --bg-interactive-hover: #2d3857;
+  --surface-glass: rgba(19, 26, 43, 0.86);
+  --backdrop-scrim: rgba(6, 9, 18, 0.72);
+
+  /* Text hierarchy (WCAG AA >= 4.5:1) */
+  --text-primary: var(--color-text);
+  --text-secondary: #b6bdd4;
+  --text-muted: var(--color-text-muted);
+  --text-on-accent: #0b0f1a;
 
   /* Brand & semantic accents */
-  --accent-primary: #5eead4;
-  --accent-primary-strong: #99f6e4;
-  --accent-primary-subtle: rgba(94, 234, 212, 0.14);
-  --accent-depth: #14a08e;
-  --border-subtle: #232c3d;
-  --border-strong: #34405a;
-  --border-focus: #5eead4;
-  --depth-neutral: #05070b;
-  --bg-pattern-line: rgba(148, 163, 184, 0.08);
-  --bg-pattern-dot: rgba(148, 163, 184, 0.14);
-  --bg-glow-a: rgba(94, 234, 212, 0.13);
-  --bg-glow-b: rgba(96, 165, 250, 0.09);
+  --accent-primary: #22d3ee;
+  --accent-primary-strong: #67e8f9;
+  --accent-primary-subtle: rgba(168, 85, 247, 0.16);
+  --accent-gradient: linear-gradient(135deg, var(--color-flow-start), var(--color-flow-end));
+  --accent-depth: #6d28d9;
+  --border-subtle: var(--color-border);
+  --border-strong: #344166;
+  --border-focus: #22d3ee;
+  --depth-neutral: #070a12;
+  --bg-pattern-line: rgba(168, 85, 247, 0.08);
+  --bg-pattern-dot: rgba(34, 211, 238, 0.14);
+  --bg-glow-a: rgba(168, 85, 247, 0.14);
+  --bg-glow-b: rgba(34, 211, 238, 0.1);
 
-  /* Layered shadows & glow */
+  /* Dark Elevation: border + subtle cyan-purple glow instead of heavy drop shadows */
   --shadow-card:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 2px 6px rgba(0, 0, 0, 0.28),
-    0 14px 32px -8px rgba(0, 0, 0, 0.5);
+    inset 0 1px 0 rgba(246, 244, 255, 0.05),
+    0 0 24px -6px rgba(168, 85, 247, 0.16),
+    0 0 16px -8px rgba(34, 211, 238, 0.12);
   --shadow-raised:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 -12px 40px rgba(0, 0, 0, 0.5);
-  --glow-accent: 0 10px 30px -8px rgba(94, 234, 212, 0.55);
+    inset 0 1px 0 rgba(246, 244, 255, 0.06),
+    0 -8px 28px rgba(168, 85, 247, 0.12);
+  --glow-accent:
+    0 6px 24px -4px rgba(168, 85, 247, 0.42),
+    0 4px 16px -4px rgba(34, 211, 238, 0.36);
 
   /* Feedback colors */
-  --status-success: #4ade80;
-  --status-warning: #fbbf24;
-  --status-danger: #f87171;
-  --feedback-correct-bg: #112a22;
+  --status-success: var(--color-success);
+  --status-warning: var(--color-warning);
+  --status-danger: var(--color-error);
+  --feedback-correct-bg: rgba(52, 211, 153, 0.12);
   --feedback-correct-border: #34d399;
-  --feedback-wrong-bg: #2d1f14;
-  --feedback-wrong-border: #fb923c;
-  --feedback-wrong-text: #fdba74;
+  --feedback-wrong-bg: rgba(255, 59, 92, 0.12);
+  --feedback-wrong-border: #ff3b5c;
+  --feedback-wrong-text: #ff7a92;
 
-  /* Tone colors (always paired with tone marks in UI, never color alone):
-   * Tone 1: red, Tone 2: amber, Tone 3: green, Tone 4: blue, Neutral: gray
-   */
+  /* Tone colors (always paired with tone marks in UI, never color alone) */
   --tone-1: #ff6b6b;
   --tone-1-bg: rgba(255, 107, 107, 0.16);
   --tone-2: #fbbf24;
@@ -80,15 +126,20 @@
   --tone-neutral: #9ca3af;
   --tone-neutral-bg: rgba(156, 163, 175, 0.16);
 
-  /* Radii (16px base) */
-  --radius-xs: 8px;
+  /* Radii (all rounded, no sharp corners) */
+  --radius-xs: 12px;
   --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
-  --radius-full: var(--radius-pill); /* alias: used by exam.css */
+  --radius-full: var(--radius-pill);
 
-  /* Spacing & sizing */
+  /* Spacing (base 4) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -96,71 +147,82 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 32px;
-  --tap-min: 48px;
-  --shell-max-width: 480px;
-  --topbar-height: 56px;
+  --tap-min: 44px;
+  --shell-max-width: 560px;
+  --topbar-height: 58px;
   --bottomnav-height: 64px;
 
-  /* Motion defaults (hydrated and managed by motion.js) */
+  /* Motion (HanFlow spec + motion.js aliases) */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.55, 0, 0.25, 1);
+
   --duration-instant: 0ms;
   --duration-press: 80ms;
-  --duration-fast: 140ms;
-  --duration-normal: 220ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
   --duration-release: 250ms;
-  --duration-slow: 340ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-slow: 500ms;
   --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Press feedback (scale + bottom-edge compression) */
-  --press-scale: 0.96;
-  --press-scale-soft: 0.985;
+  /* Press feedback (scale .97 per spec) */
+  --press-scale: 0.97;
+  --press-scale-soft: 0.97;
   --press-shift: 2px;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #f4f6fb;
-  --bg-surface: #ffffff;
-  --bg-elevated: #eef2f9;
-  --bg-interactive: #e4eaf4;
-  --bg-interactive-hover: #d7e0ee;
-  --surface-glass: rgba(255, 255, 255, 0.86);
-  --backdrop-scrim: rgba(15, 23, 42, 0.45);
+  --color-bg: #f4f2fa;
+  --color-surface: #ffffff;
+  --color-border: #ddd9ec;
+  --color-text: #14122a;
+  --color-text-muted: #5c6480;
+  --color-ink: #14122a;
 
-  --text-primary: #111827;
-  --text-secondary: #435068;
-  --text-muted: #64748b;
-  --text-on-accent: #ffffff;
+  --bg-canvas: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-elevated: #ece8f7;
+  --bg-interactive: #e2dcf2;
+  --bg-interactive-hover: #d5cde9;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --backdrop-scrim: rgba(20, 18, 42, 0.45);
 
-  --accent-primary: #0f766e;
-  --accent-primary-strong: #115e59;
-  --accent-primary-subtle: rgba(15, 118, 110, 0.11);
-  --accent-depth: #0a4b46;
-  --border-subtle: #dde4f0;
-  --border-strong: #c3cede;
-  --border-focus: #0f766e;
-  --depth-neutral: #c7d1e0;
-  --bg-pattern-line: rgba(15, 23, 42, 0.06);
-  --bg-pattern-dot: rgba(15, 23, 42, 0.12);
-  --bg-glow-a: rgba(15, 118, 110, 0.11);
-  --bg-glow-b: rgba(59, 130, 246, 0.08);
+  --text-primary: var(--color-text);
+  --text-secondary: #3b405c;
+  --text-muted: var(--color-text-muted);
+  --text-on-accent: #0b0f1a;
 
-  --shadow-card:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 10px 28px -10px rgba(15, 23, 42, 0.18);
-  --shadow-raised: 0 -10px 40px rgba(15, 23, 42, 0.18);
-  --glow-accent: 0 10px 26px -8px rgba(15, 118, 110, 0.5);
+  --accent-primary: #7c3aed;
+  --accent-primary-strong: #6d28d9;
+  --accent-primary-subtle: rgba(168, 85, 247, 0.12);
+  --accent-depth: #5b21b6;
+  --border-subtle: var(--color-border);
+  --border-strong: #c4bedb;
+  --border-focus: #7c3aed;
+  --depth-neutral: #cfc9e2;
+  --bg-pattern-line: rgba(124, 58, 237, 0.06);
+  --bg-pattern-dot: rgba(124, 58, 237, 0.12);
+  --bg-glow-a: rgba(168, 85, 247, 0.1);
+  --bg-glow-b: rgba(34, 211, 238, 0.08);
 
-  --status-success: #15803d;
+  /* Light Elevation: soft shadow per spec */
+  --shadow-card: 0 8px 24px rgba(20, 18, 42, 0.08);
+  --shadow-raised: 0 -8px 24px rgba(20, 18, 42, 0.08);
+  --glow-accent: 0 8px 24px rgba(168, 85, 247, 0.25);
+
+  --status-success: #059669;
   --status-warning: #b45309;
-  --status-danger: #b91c1c;
+  --status-danger: #e11d48;
   --feedback-correct-bg: #ecfdf5;
   --feedback-correct-border: #10b981;
-  --feedback-wrong-bg: #fff7ed;
-  --feedback-wrong-border: #f97316;
-  --feedback-wrong-text: #c2410c;
+  --feedback-wrong-bg: #fff1f2;
+  --feedback-wrong-border: #ff3b5c;
+  --feedback-wrong-text: #be123c;
 
   /* Accessible tone colors on light surfaces (WCAG AA >= 4.5:1 on white) */
   --tone-1: #dc2626;
@@ -276,6 +338,9 @@
 @media (prefers-reduced-motion: reduce) {
   :root,
   :root[data-theme] {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
     --duration-press: 0ms;
     --duration-fast: 0ms;
     --duration-normal: 0ms;

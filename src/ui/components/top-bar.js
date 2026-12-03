@@ -1,7 +1,7 @@
 /**
- * Top application bar with home brand link, compact HSK 1-6 level pill,
+ * Top application bar with HanFlow brand logo + wordmark, HSK 1-9 water-themed level pill,
  * persistent theme toggle, and settings route button.
- * Every interactive control meets >= 48x48 px minimum tap target.
+ * Every interactive control meets >= 44x44 px minimum tap target.
  */
 
 import {
@@ -9,6 +9,11 @@ import {
   getSelectedHskLevel,
   setSelectedHskLevel
 } from '../../core/curriculum.js';
+import {
+  createHanFlowLogo,
+  createHanFlowWordmark,
+  getHskWaterTheme
+} from './hanflow-brand.js';
 
 export function createTopBar({ themeController, eventBus, storage = null }) {
   const header = document.createElement('header');
@@ -17,16 +22,11 @@ export function createTopBar({ themeController, eventBus, storage = null }) {
   const brand = document.createElement('a');
   brand.className = 'brand-link';
   brand.href = '#/home';
-  brand.setAttribute('aria-label', 'กลับหน้าแรก HSK ไทย');
+  brand.setAttribute('aria-label', 'กลับหน้าแรก HanFlow');
 
-  const badge = document.createElement('span');
-  badge.className = 'brand-badge';
-  badge.lang = 'zh-CN';
-  badge.textContent = '中文';
-
-  const brandText = document.createElement('span');
-  brandText.textContent = 'HSK ไทย';
-  brand.append(badge, brandText);
+  const logoSvg = createHanFlowLogo({ size: 32, animated: false, className: 'brand-logo-svg' });
+  const wordmark = createHanFlowWordmark({ size: 'sm' });
+  brand.append(logoSvg, wordmark);
 
   const actions = document.createElement('div');
   actions.className = 'top-bar-actions';
@@ -36,20 +36,30 @@ export function createTopBar({ themeController, eventBus, storage = null }) {
   levelSelect.dataset.testid = 'topbar-hsk-select';
   levelSelect.setAttribute('aria-label', 'เลือกระดับ HSK');
   for (const meta of HSK_LEVELS) {
+    const water = getHskWaterTheme(meta.level);
     const opt = document.createElement('option');
     opt.value = String(meta.level);
-    opt.textContent = meta.code;
+    opt.textContent = `${meta.code} · ${water.nameThai}`;
     levelSelect.appendChild(opt);
   }
+
+  function applyLevelColor(lvl) {
+    const water = getHskWaterTheme(lvl);
+    levelSelect.style.setProperty('--hsk-active-hex', water.hex);
+    levelSelect.dataset.hsk = String(water.level);
+  }
+  applyLevelColor(1);
 
   if (storage) {
     getSelectedHskLevel(storage).then((lvl) => {
       levelSelect.value = String(lvl);
+      applyLevelColor(lvl);
     });
   }
 
   levelSelect.addEventListener('change', async () => {
     const nextLvl = Number(levelSelect.value);
+    applyLevelColor(nextLvl);
     if (storage) {
       await setSelectedHskLevel(storage, nextLvl);
     }
@@ -88,7 +98,10 @@ export function createTopBar({ themeController, eventBus, storage = null }) {
   if (eventBus) {
     eventBus.on('theme:change', ({ theme }) => syncThemeButton(theme));
     eventBus.on('curriculum:levelChange', ({ level }) => {
-      if (level) levelSelect.value = String(level);
+      if (level) {
+        levelSelect.value = String(level);
+        applyLevelColor(level);
+      }
     });
     eventBus.on('route:change', ({ path }) => {
       if (path === '/settings') {

@@ -1,0 +1,359 @@
+/*
+ * HanFlow Brand Styles: Logo Animation, 2.4s Splash Overlay,
+ * Enso Loader, Ink Progress, HSK 0-9 Water Chips, and Water Streak Icon.
+ */
+
+/* Brand wordmark */
+.hanflow-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.hanflow-wordmark--sm {
+  font-size: 1.0625rem;
+}
+
+.hanflow-wordmark--md {
+  font-size: 1.25rem;
+}
+
+.hanflow-wordmark--lg {
+  font-size: 2.25rem;
+}
+
+.hanflow-wordmark-han {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.hanflow-wordmark-flow {
+  font-weight: 700;
+  background: var(--color-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Logo stroke draw animation (splash) */
+.hanflow-logo {
+  display: block;
+  overflow: visible;
+}
+
+.hanflow-logo.is-animated .hf-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: hf-draw-stroke;
+  animation-timing-function: var(--ease-emphasis, cubic-bezier(0.55, 0, 0.25, 1));
+  animation-fill-mode: forwards;
+  animation-delay: var(--stroke-delay, 0ms);
+}
+
+.hanflow-logo.is-animated .hf-stroke-wave {
+  animation-duration: 500ms;
+}
+
+.hanflow-logo.is-animated .hf-stroke-han {
+  animation-duration: 600ms;
+}
+
+@keyframes hf-draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Splash Overlay (2.4s one-shot, skippable on tap) */
+.hanflow-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg, #0b0f1a);
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-standard, ease);
+}
+
+.hanflow-splash.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hanflow-splash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg, 24px);
+}
+
+.hanflow-splash-logo-wrap {
+  animation: hf-splash-glow 1000ms ease-out 1700ms forwards;
+}
+
+@keyframes hf-splash-glow {
+  from {
+    filter: drop-shadow(0 0 0 rgba(168, 85, 247, 0));
+  }
+  to {
+    filter:
+      drop-shadow(0 0 22px rgba(168, 85, 247, 0.55))
+      drop-shadow(0 0 36px rgba(34, 211, 238, 0.42));
+  }
+}
+
+.hanflow-splash-wordmark {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hf-wordmark-rise 600ms ease 1900ms forwards;
+}
+
+@keyframes hf-wordmark-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hanflow-splash-skip {
+  font-size: var(--font-caption-size, 0.8125rem);
+  color: var(--color-text-muted, #8d95ad);
+  opacity: 0.72;
+  margin-top: var(--space-sm, 8px);
+}
+
+.hanflow-splash.is-reduced .hanflow-splash-logo-wrap,
+.hanflow-splash.is-reduced .hanflow-splash-wordmark,
+:root[data-reduced-motion="true"] .hanflow-splash-logo-wrap,
+:root[data-reduced-motion="true"] .hanflow-splash-wordmark {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.4));
+}
+
+/* Enso Loader */
+.enso-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md, 16px);
+  padding: var(--space-lg, 24px) var(--space-md, 16px);
+  text-align: center;
+  opacity: 1;
+  transition: opacity var(--dur-base, 250ms) var(--ease-standard, ease);
+}
+
+.enso-loader.is-delayed {
+  opacity: 0;
+}
+
+.enso-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enso-svg {
+  width: 100%;
+  height: 100%;
+  animation: enso-spin 2.2s linear infinite;
+}
+
+.enso-circle {
+  animation: enso-dash 2.2s ease-in-out infinite;
+}
+
+.enso-loader.is-error .enso-svg,
+.enso-loader.is-error .enso-circle {
+  animation: none;
+}
+
+.enso-loader.is-error .enso-glyph {
+  color: var(--color-seal, #ff3b5c);
+  font-family: var(--font-brand);
+  font-weight: 700;
+}
+
+@keyframes enso-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes enso-dash {
+  50% {
+    stroke-dasharray: 78 100;
+  }
+  100% {
+    stroke-dasharray: 6 100;
+  }
+}
+
+.enso-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-glyph, "Ma Shan Zheng", "Noto Sans SC", serif);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--color-text);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 250ms ease;
+}
+
+.enso-glyph.is-fading {
+  opacity: 0;
+}
+
+.enso-caption {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.enso-retry-btn {
+  margin-top: var(--space-xs, 4px);
+}
+
+/* Reduced motion for Enso: static 70% ring + static caption */
+@media (prefers-reduced-motion: reduce) {
+  .enso-svg,
+  .enso-circle {
+    animation: none !important;
+  }
+  .enso-circle {
+    stroke-dasharray: 70 100;
+  }
+}
+
+:root[data-reduced-motion="true"] .enso-svg,
+:root[data-reduced-motion="true"] .enso-circle {
+  animation: none !important;
+}
+
+:root[data-reduced-motion="true"] .enso-loader:not(.is-error) .enso-circle {
+  stroke-dasharray: 70 100;
+}
+
+/* Ink Progress Bar */
+.ink-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+  width: 100%;
+}
+
+.ink-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm, 8px);
+  font-size: var(--font-caption-size, 0.8125rem);
+  font-weight: 600;
+}
+
+.ink-progress-label {
+  color: var(--color-text-muted);
+}
+
+.ink-progress-pct {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ink-progress-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--bg-interactive);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.ink-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+  transition: width var(--dur-base, 250ms) var(--ease-standard, ease);
+}
+
+/* HSK 0-9 Water Theme Chips */
+.hsk-water-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: var(--font-caption-size, 0.8125rem);
+  line-height: var(--font-caption-lh, 1.125rem);
+  font-weight: 700;
+  color: var(--hsk-chip-ink, #0b0f1a);
+  background-color: var(--hsk-chip-bg, var(--hsk-1));
+  border: none;
+}
+
+.hsk-water-chip[data-hsk="0"] { --hsk-chip-bg: var(--hsk-0); }
+.hsk-water-chip[data-hsk="1"] { --hsk-chip-bg: var(--hsk-1); }
+.hsk-water-chip[data-hsk="2"] { --hsk-chip-bg: var(--hsk-2); }
+.hsk-water-chip[data-hsk="3"] { --hsk-chip-bg: var(--hsk-3); }
+.hsk-water-chip[data-hsk="4"] { --hsk-chip-bg: var(--hsk-4); }
+.hsk-water-chip[data-hsk="5"] { --hsk-chip-bg: var(--hsk-5); }
+.hsk-water-chip[data-hsk="6"] { --hsk-chip-bg: var(--hsk-6); }
+.hsk-water-chip[data-hsk="7"] { --hsk-chip-bg: var(--hsk-7); }
+.hsk-water-chip[data-hsk="8"] { --hsk-chip-bg: var(--hsk-8); }
+.hsk-water-chip[data-hsk="9"] { --hsk-chip-bg: var(--hsk-9); }
+
+/* Water Wave / Droplet Streak Icon */
+.streak-wave-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  transition:
+    transform var(--dur-base, 250ms) var(--ease-standard),
+    filter var(--dur-base, 250ms) var(--ease-standard),
+    opacity var(--dur-fast, 150ms) var(--ease-standard);
+}
+
+.streak-wave-icon[data-tier="0"] {
+  opacity: 0.45;
+  transform: scale(0.92);
+}
+
+.streak-wave-icon[data-tier="1"] {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 6px rgba(255, 59, 92, 0.35));
+}
+
+.streak-wave-icon[data-tier="2"] {
+  opacity: 1;
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(255, 59, 92, 0.55));
+}
+
+.streak-wave-icon[data-tier="3"] {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 14px rgba(255, 59, 92, 0.78));
+}

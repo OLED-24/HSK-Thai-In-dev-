@@ -1,6 +1,7 @@
 /**
  * Bottom navigation bar with the 5 primary routes.
- * Uses inline SVG icons and Thai labels; each tab >= 48x48 px at 360 px viewport width.
+ * Active tab uses HanFlow primary gradient (#A855F7 -> #22D3EE) icon & label.
+ * Each tab meets >= 44x44 px minimum touch target; height 64px + safe area.
  */
 
 export const MAIN_NAV_ITEMS = Object.freeze([
@@ -43,10 +44,38 @@ function createSvgIcon(pathData) {
   return svg;
 }
 
+function createNavGradientDefs() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  svg.style.pointerEvents = 'none';
+  const defs = document.createElementNS(ns, 'defs');
+  const grad = document.createElementNS(ns, 'linearGradient');
+  grad.setAttribute('id', 'hanflow-nav-grad');
+  grad.setAttribute('x1', '0%');
+  grad.setAttribute('y1', '0%');
+  grad.setAttribute('x2', '100%');
+  grad.setAttribute('y2', '100%');
+  const s1 = document.createElementNS(ns, 'stop');
+  s1.setAttribute('offset', '0%');
+  s1.setAttribute('stop-color', '#A855F7');
+  const s2 = document.createElementNS(ns, 'stop');
+  s2.setAttribute('offset', '100%');
+  s2.setAttribute('stop-color', '#22D3EE');
+  grad.append(s1, s2);
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+  return svg;
+}
+
 export function createBottomNav({ eventBus, items = MAIN_NAV_ITEMS }) {
   const nav = document.createElement('nav');
   nav.className = 'bottom-nav';
   nav.setAttribute('aria-label', 'เมนูหลัก');
+  nav.appendChild(createNavGradientDefs());
 
   /** @type {Map<string, HTMLAnchorElement>} */
   const linkMap = new Map();
@@ -60,6 +89,7 @@ export function createBottomNav({ eventBus, items = MAIN_NAV_ITEMS }) {
 
     const icon = createSvgIcon(item.svgPath);
     const text = document.createElement('span');
+    text.className = 'bottom-nav-label';
     text.textContent = item.label;
 
     link.append(icon, text);

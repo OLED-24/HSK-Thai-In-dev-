@@ -1,23 +1,23 @@
 /**
- * Theme, Accent Preset, and Custom Background controller.
- * Dark theme is the default; light theme, accent presets, and canvas background styles
- * are persisted via storage and reflected as data-* attributes on <html>.
+ * Theme, Accent Preset, and Custom Background controller (HanFlow Design System).
+ * Dark-first default with System / Dark / Light support;
+ * persisted via storage and reflected as data-* attributes on <html>.
  */
 
 export const THEME_STORAGE_KEY = 'settings.theme';
 export const PRESET_STORAGE_KEY = 'settings.themePreset';
 export const BG_STYLE_STORAGE_KEY = 'settings.bgStyle';
 
-export const VALID_THEMES = Object.freeze(['dark', 'light']);
-export const DEFAULT_THEME = 'dark';
+export const VALID_THEMES = Object.freeze(['dark', 'light', 'system']);
+export const DEFAULT_THEME = 'system';
 
 export const THEME_PRESETS = Object.freeze([
   {
     id: 'jade',
-    label: 'หยกจีน',
-    subtitle: 'เขียวหยกสดใส (ค่าเริ่มต้น)',
-    swatchDark: '#5eead4',
-    swatchLight: '#0f766e'
+    label: 'HanFlow สายน้ำ',
+    subtitle: 'ม่วง-ฟ้าไล่เฉด (ค่าเริ่มต้น)',
+    swatchDark: '#a855f7',
+    swatchLight: '#22d3ee'
   },
   {
     id: 'orchid',
@@ -75,34 +75,50 @@ export function sanitizeBgStyle(value) {
   return VALID_BG_STYLES.includes(value) ? value : DEFAULT_BG_STYLE;
 }
 
+export function resolveEffectiveTheme(
+  preference,
+  win = typeof window !== 'undefined' ? window : null
+) {
+  if (preference === 'light' || preference === 'dark') return preference;
+  if (win && typeof win.matchMedia === 'function') {
+    return win.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  return 'dark';
+}
+
 /**
  * @param {object} options
  * @param {{ get: Function, set: Function }} options.storage
  * @param {{ emit: Function }} [options.eventBus]
  * @param {HTMLElement} [options.root]
+ * @param {Window} [options.win]
  */
-export function createThemeController({ storage, eventBus = null, root = null }) {
+export function createThemeController({ storage, eventBus = null, root = null, win = null }) {
   if (!storage) {
     throw new TypeError('Theme controller requires a storage instance');
   }
 
   const targetRoot =
     root || (typeof document !== 'undefined' ? document.documentElement : null);
+  const targetWin = win || (typeof window !== 'undefined' ? window : null);
 
-  let currentTheme = DEFAULT_THEME;
+  let themePreference = DEFAULT_THEME;
+  let currentTheme = resolveEffectiveTheme(themePreference, targetWin);
   let currentPreset = DEFAULT_PRESET;
   let currentBgStyle = DEFAULT_BG_STYLE;
+  let mediaQuery = null;
 
-  function applyToDom(theme, preset, bgStyle) {
+  function applyToDom(effectiveTheme, preference, preset, bgStyle) {
     if (targetRoot && typeof targetRoot.setAttribute === 'function') {
-      targetRoot.setAttribute('data-theme', theme);
+      targetRoot.setAttribute('data-theme', effectiveTheme);
+      targetRoot.setAttribute('data-theme-pref', preference);
       targetRoot.setAttribute('data-theme-preset', preset);
       targetRoot.setAttribute('data-bg-style', bgStyle);
     }
     if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#131822');
+        meta.setAttribute('content', effectiveTheme === 'light' ? '#F4F2FA' : '#0B0F1A');
       }
     }
   }
@@ -111,9 +127,24 @@ export function createThemeController({ storage, eventBus = null, root = null })
     if (eventBus) {
       eventBus.emit('theme:change', {
         theme: currentTheme,
+        preference: themePreference,
         preset: currentPreset,
         bgStyle: currentBgStyle
       });
+    }
+  }
+
+  const handleSystemSchemeChange = () => {
+    if (themePreference !== 'system') return;
+    currentTheme = resolveEffectiveTheme('system', targetWin);
+    applyToDom(currentTheme, themePreference, currentPreset, currentBgStyle);
+    emitChange();
+  };
+
+  if (targetWin && typeof targetWin.matchMedia === 'function') {
+    mediaQuery = targetWin.matchMedia('(prefers-color-scheme: light)');
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleSystemSchemeChange);
     }
   }
 
@@ -123,25 +154,27 @@ export function createThemeController({ storage, eventBus = null, root = null })
       storage.get(PRESET_STORAGE_KEY, DEFAULT_PRESET),
       storage.get(BG_STYLE_STORAGE_KEY, DEFAULT_BG_STYLE)
     ]);
-    currentTheme = sanitizeTheme(savedTheme);
+    themePreference = sanitizeTheme(savedTheme);
+    currentTheme = resolveEffectiveTheme(themePreference, targetWin);
     currentPreset = sanitizePreset(savedPreset);
     currentBgStyle = sanitizeBgStyle(savedBg);
-    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    applyToDom(currentTheme, themePreference, currentPreset, currentBgStyle);
     emitChange();
     return currentTheme;
   }
 
   async function setTheme(nextTheme) {
-    currentTheme = sanitizeTheme(nextTheme);
-    applyToDom(currentTheme, currentPreset, currentBgStyle);
-    await storage.set(THEME_STORAGE_KEY, currentTheme);
+    themePreference = sanitizeTheme(nextTheme);
+    currentTheme = resolveEffectiveTheme(themePreference, targetWin);
+    applyToDom(currentTheme, themePreference, currentPreset, currentBgStyle);
+    await storage.set(THEME_STORAGE_KEY, themePreference);
     emitChange();
     return currentTheme;
   }
 
   async function setPreset(nextPreset) {
     currentPreset = sanitizePreset(nextPreset);
-    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    applyToDom(currentTheme, themePreference, currentPreset, currentBgStyle);
     await storage.set(PRESET_STORAGE_KEY, currentPreset);
     emitChange();
     return currentPreset;
@@ -149,7 +182,7 @@ export function createThemeController({ storage, eventBus = null, root = null })
 
   async function setBgStyle(nextBgStyle) {
     currentBgStyle = sanitizeBgStyle(nextBgStyle);
-    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    applyToDom(currentTheme, themePreference, currentPreset, currentBgStyle);
     await storage.set(BG_STYLE_STORAGE_KEY, currentBgStyle);
     emitChange();
     return currentBgStyle;
@@ -162,6 +195,10 @@ export function createThemeController({ storage, eventBus = null, root = null })
 
   function getTheme() {
     return currentTheme;
+  }
+
+  function getThemePreference() {
+    return themePreference;
   }
 
   function getPreset() {
@@ -179,6 +216,7 @@ export function createThemeController({ storage, eventBus = null, root = null })
     setBgStyle,
     toggle,
     getTheme,
+    getThemePreference,
     getPreset,
     getBgStyle
   };

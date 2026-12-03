@@ -8,6 +8,7 @@ import {
   getCachedOfflinePacks,
   downloadOfflineVocabPacks
 } from '../../core/backup.js';
+import { createInkProgress } from './hanflow-brand.js';
 
 export function createSettingsBackupCard({ storage, eventBus = null }) {
   const card = document.createElement('div');
@@ -111,14 +112,28 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
     }
   });
 
+  const inkProgress = createInkProgress({ value: 0, label: 'พร้อมดาวน์โหลดแพ็กออฟไลน์' });
+  inkProgress.element.hidden = true;
+
   offlineBtn.addEventListener('click', async () => {
     offlineBtn.disabled = true;
-    offlineBtn.textContent = 'กำลังดาวน์โหลด HSK 2–6...';
+    offlineBtn.textContent = 'กำลังดาวน์โหลด HSK 2–9...';
+    inkProgress.element.hidden = false;
+    inkProgress.setValue(12, 'กำลังดาวน์โหลดแพ็กคำศัพท์ HSK 2–9...');
+    let fakeTick = 12;
+    const progressTimer = setInterval(() => {
+      fakeTick = Math.min(88, fakeTick + 14);
+      inkProgress.setValue(fakeTick);
+    }, 240);
     try {
       const downloaded = await downloadOfflineVocabPacks();
+      clearInterval(progressTimer);
+      inkProgress.setValue(100, 'ดาวน์โหลดครบแล้ว!');
       statusText.textContent = `ดาวน์โหลดและแคชออฟไลน์สำเร็จ: ${downloaded.join(', ')}`;
-      offlineBtn.textContent = '✓ แพ็กออฟไลน์ HSK 2–6 พร้อมใช้งาน';
+      offlineBtn.textContent = '✓ แพ็กออฟไลน์ HSK 2–9 พร้อมใช้งาน';
     } catch (err) {
+      clearInterval(progressTimer);
+      inkProgress.element.hidden = true;
       statusText.textContent = `ดาวน์โหลดไม่สำเร็จ: ${err.message}`;
       offlineBtn.textContent = '📦 ลองดาวน์โหลดแพ็กออฟไลน์อีกครั้ง';
     } finally {
@@ -127,7 +142,7 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
   });
 
   btnRow.append(exportBtn, importBtn);
-  card.append(heading, desc, statusText, btnRow, offlineBtn, importInput);
+  card.append(heading, desc, statusText, inkProgress.element, btnRow, offlineBtn, importInput);
   refreshOfflineStatus();
   return card;
 }

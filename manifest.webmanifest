@@ -1,14 +1,14 @@
 {
-  "name": "HSK ไทย — เรียนภาษาจีนตั้งแต่ศูนย์ถึง HSK 6",
-  "short_name": "HSK ไทย",
-  "description": "แอปเรียนภาษาจีนสำหรับวัยรุ่นไทย ตั้งแต่ศูนย์ถึง HSK 6 ใช้งานออฟไลน์ได้",
+  "name": "HanFlow — เรียนภาษาจีนตั้งแต่ศูนย์ถึง HSK 9",
+  "short_name": "HanFlow",
+  "description": "แอปเรียนภาษาจีนสำหรับวัยรุ่นไทย ตั้งแต่ศูนย์ถึง HSK 9 ใช้งานออฟไลน์ได้",
   "lang": "th",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0e14",
-  "theme_color": "#131822",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
   "icons": [
     {
       "src": "./icons/icon-192.png",

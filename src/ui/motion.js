@@ -6,10 +6,11 @@
 
 export const MOTION_TOKENS = Object.freeze({
   durationInstant: '0ms',
-  durationFast: '140ms',
-  durationNormal: '220ms',
-  durationSlow: '340ms',
-  easeStandard: 'cubic-bezier(0.2, 0, 0, 1)',
+  durationFast: '150ms',
+  durationNormal: '250ms',
+  durationSlow: '500ms',
+  easeStandard: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+  easeEmphasis: 'cubic-bezier(0.55, 0, 0.25, 1)',
   easeSpring: 'cubic-bezier(0.22, 1.28, 0.36, 1)',
   easeExit: 'cubic-bezier(0.4, 0, 1, 1)'
 });

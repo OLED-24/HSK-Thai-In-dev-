@@ -4,7 +4,7 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v8';
+const SHELL_CACHE = 'hsk-thai-shell-v9';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 const DATA_CACHE = 'hsk-thai-data-v2';
 
@@ -72,6 +72,7 @@ const PRECACHE_URLS = [
   './src/screens/writing-screen.js',
   './src/ui/exam.css',
   './src/ui/coach.css',
+  './src/ui/hanflow.css',
   './src/ui/home.css',
   './src/ui/lesson.css',
   './src/ui/leagues.css',
@@ -88,6 +89,7 @@ const PRECACHE_URLS = [
   './src/ui/components/exam-views.js',
   './src/ui/components/exercise-views.js',
   './src/ui/components/flashcard-view.js',
+  './src/ui/components/hanflow-brand.js',
   './src/ui/components/onboarding-view.js',
   './src/ui/components/pitch-overlay.js',
   './src/ui/components/reader-sheet.js',

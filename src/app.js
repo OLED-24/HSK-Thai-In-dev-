@@ -12,6 +12,7 @@ import { countDueCards } from './core/deck.js';
 import { initMotion } from './ui/motion.js';
 import { createTopBar } from './ui/components/top-bar.js';
 import { createBottomNav } from './ui/components/bottom-nav.js';
+import { mountSplashOverlay } from './ui/components/hanflow-brand.js';
 import { buildRouteTable } from './screens/routes.js';
 import {
   registerAppServiceWorker,
@@ -76,6 +77,8 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
 
   shell.append(topBar, offlineBanner, outlet, bottomNav.element);
   mountRoot.replaceChildren(shell);
+
+  mountSplashOverlay();
 
   registerAppServiceWorker();
 

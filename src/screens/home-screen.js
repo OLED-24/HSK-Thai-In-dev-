@@ -25,6 +25,10 @@ import {
   createEmptyStateCard,
   createErrorStateCard
 } from '../ui/components/state-cards.js';
+import {
+  createWaterStreakIcon,
+  getHskWaterTheme
+} from '../ui/components/hanflow-brand.js';
 
 function getFlameTier(streakDays) {
   if (streakDays >= 7) return 3;
@@ -103,11 +107,7 @@ export function createHomeScreen(options = {}) {
     const streakCluster = document.createElement('div');
     streakCluster.className = 'streak-cluster';
 
-    const flame = document.createElement('span');
-    flame.className = 'streak-flame';
-    flame.dataset.tier = String(getFlameTier(state.streakDays));
-    flame.setAttribute('aria-hidden', 'true');
-    flame.textContent = '🔥';
+    const waveIcon = createWaterStreakIcon(getFlameTier(state.streakDays));
 
     const streakCol = document.createElement('div');
     streakCol.className = 'hud-metric';
@@ -121,22 +121,24 @@ export function createHomeScreen(options = {}) {
     freezeBadge.textContent = `เกราะ ${state.streakFreezes}`;
     streakCol.append(streakVal, freezeBadge);
 
-    streakCluster.append(flame, streakCol);
+    streakCluster.append(waveIcon, streakCol);
     hud.append(ringWrap, streakCluster);
     root.appendChild(hud);
 
-    // 1b. HSK 1-6 Level Switcher
+    // 1b. HSK 1-9 Water-Theme Level Switcher
     const levelBar = document.createElement('div');
     levelBar.className = 'level-switcher';
     levelBar.setAttribute('role', 'group');
     levelBar.setAttribute('aria-label', 'เลือกระดับ HSK');
     for (const meta of HSK_LEVELS) {
+      const water = getHskWaterTheme(meta.level);
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'level-chip';
       chip.dataset.hskLevel = String(meta.level);
+      chip.style.setProperty('--hsk-chip-bg', water.hex);
       chip.setAttribute('aria-pressed', String(meta.level === activeLevel));
-      chip.textContent = meta.code;
+      chip.innerHTML = `<span class="level-chip-code">${meta.code}</span><span class="level-chip-water">${water.nameThai}</span>`;
       chip.addEventListener('click', async () => {
         if (meta.level === activeLevel) return;
         activeLevel = await setSelectedHskLevel(storage, meta.level);
