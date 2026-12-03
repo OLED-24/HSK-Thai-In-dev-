@@ -16,14 +16,18 @@ export function createLoadingCard(messageThai = 'กำลังโหลดข�
 }
 
 export function createEmptyStateCard(titleThai, noteThai) {
+  const resolvedTitle =
+    titleThai && typeof titleThai === 'object' ? titleThai.title || '' : titleThai;
+  const resolvedNote =
+    titleThai && typeof titleThai === 'object' ? titleThai.message || titleThai.note || '' : noteThai;
   const card = document.createElement('div');
   card.className = 'shell-card';
   const title = document.createElement('h1');
   title.className = 'shell-title';
-  title.textContent = titleThai;
+  title.textContent = resolvedTitle;
   const note = document.createElement('p');
   note.className = 'shell-note';
-  note.textContent = noteThai;
+  note.textContent = resolvedNote;
   card.append(title, note);
   return card;
 }

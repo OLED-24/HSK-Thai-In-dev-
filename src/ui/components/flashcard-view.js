@@ -5,6 +5,7 @@
 
 import { Rating } from '../../core/scheduler.js';
 import { formatNextDueThai } from '../../core/deck.js';
+import { deriveToneNumber } from '../../core/tones.js';
 import { createRubyHanzi, createTonePinyinChips } from './ruby-pinyin.js';
 
 const RATING_LABELS = Object.freeze([
@@ -48,9 +49,16 @@ export function createFlashcardElement({
   inner.className = `flashcard-inner${isFlipped ? ' is-flipped' : ''}`;
   inner.dataset.testid = 'flashcard-inner';
 
+  const firstSyllable =
+    String(word.pinyinNumbers || word.pinyinMarks || '')
+      .trim()
+      .split(/\s+/)[0] || '';
+  const primaryTone = deriveToneNumber(firstSyllable);
+
   // FRONT FACE
   const front = document.createElement('article');
   front.className = 'card-face card-face-front';
+  front.dataset.primaryTone = String(primaryTone);
   front.setAttribute('aria-hidden', String(isFlipped));
 
   const frontMeta = document.createElement('div');
@@ -64,6 +72,7 @@ export function createFlashcardElement({
   frontAudioBtn.type = 'button';
   frontAudioBtn.className = 'audio-btn';
   frontAudioBtn.dataset.testid = 'front-audio-btn';
+  frontAudioBtn.dataset.sfx = 'none';
   frontAudioBtn.textContent = '🔊 ฟังเสียง';
   frontAudioBtn.setAttribute('aria-label', `ฟังเสียงคำว่า ${word.hanzi.simplified} แตะซ้ำเพื่อฟังช้าลง`);
   frontAudioBtn.addEventListener('click', (e) => {
@@ -110,6 +119,7 @@ export function createFlashcardElement({
   // BACK FACE
   const back = document.createElement('article');
   back.className = 'card-face card-face-back';
+  back.dataset.primaryTone = String(primaryTone);
   back.setAttribute('aria-hidden', String(!isFlipped));
 
   const backTop = document.createElement('div');
@@ -120,6 +130,7 @@ export function createFlashcardElement({
   backAudioBtn.type = 'button';
   backAudioBtn.className = 'audio-btn';
   backAudioBtn.dataset.testid = 'back-audio-btn';
+  backAudioBtn.dataset.sfx = 'none';
   backAudioBtn.textContent = '🔊';
   backAudioBtn.setAttribute('aria-label', `ฟังเสียงคำว่า ${word.hanzi.simplified}`);
   backAudioBtn.addEventListener('click', () => {
@@ -167,6 +178,7 @@ export function createFlashcardElement({
   const exAudio = document.createElement('button');
   exAudio.type = 'button';
   exAudio.className = 'audio-btn';
+  exAudio.dataset.sfx = 'none';
   exAudio.textContent = '🔊';
   exAudio.setAttribute('aria-label', 'ฟังเสียงประโยคตัวอย่าง');
   exAudio.addEventListener('click', () => {

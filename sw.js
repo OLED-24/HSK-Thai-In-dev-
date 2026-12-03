@@ -4,13 +4,17 @@
  * and serves lessons + flashcards cleanly in airplane mode.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v5';
+const SHELL_CACHE = 'hsk-thai-shell-v7';
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
+const DATA_CACHE = 'hsk-thai-data-v1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './vendor/hanzi-writer-3.7.2.min.js',
@@ -25,6 +29,7 @@ const PRECACHE_URLS = [
   './data/reader-texts.json',
   './src/app.js',
   './src/core/audio.js',
+  './src/core/backup.js',
   './src/core/cloud-sync.js',
   './src/core/coach.js',
   './src/core/content.js',
@@ -43,6 +48,7 @@ const PRECACHE_URLS = [
   './src/core/review-log.js',
   './src/core/router.js',
   './src/core/scheduler.js',
+  './src/core/sfx.js',
   './src/core/share-card.js',
   './src/core/social.js',
   './src/core/storage.js',
@@ -85,6 +91,7 @@ const PRECACHE_URLS = [
   './src/ui/components/pitch-overlay.js',
   './src/ui/components/reader-sheet.js',
   './src/ui/components/ruby-pinyin.js',
+  './src/ui/components/settings-backup-card.js',
   './src/ui/components/state-cards.js',
   './src/ui/components/tone-contours.js',
   './src/ui/components/top-bar.js'
@@ -100,7 +107,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE]);
+  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE, DATA_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -153,11 +160,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin shell & data: cache-first with background refresh, index.html fallback on navigate
+  // Same-origin shell & data: check SHELL_CACHE + DATA_CACHE (for on-demand HSK 2-6 packs)
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
-        const cached = await cache.match(request, { ignoreSearch: true });
+        let cached = await cache.match(request, { ignoreSearch: true });
+        if (!cached) {
+          const dataCache = await caches.open(DATA_CACHE);
+          cached = await dataCache.match(request, { ignoreSearch: true });
+        }
         const fetchPromise = fetch(request)
           .then((netRes) => {
             if (netRes && netRes.ok) {

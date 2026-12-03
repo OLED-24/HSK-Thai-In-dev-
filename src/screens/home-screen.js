@@ -6,6 +6,7 @@
  */
 
 import { storage } from '../core/storage.js';
+import { events } from '../core/events.js';
 import { fetchHsk1Words } from '../core/deck.js';
 import {
   HSK_LEVELS,
@@ -139,6 +140,7 @@ export function createHomeScreen(options = {}) {
       chip.addEventListener('click', async () => {
         if (meta.level === activeLevel) return;
         activeLevel = await setSelectedHskLevel(storage, meta.level);
+        events.emit('curriculum:levelChange', { level: activeLevel });
         init();
       });
       levelBar.appendChild(chip);
@@ -308,12 +310,20 @@ export function createHomeScreen(options = {}) {
     }
   }
 
+  const unsubscribeLevel = events.on('curriculum:levelChange', ({ level }) => {
+    if (!destroyed && level && level !== activeLevel) {
+      activeLevel = level;
+      init();
+    }
+  });
+
   init();
 
   return {
     element: root,
     cleanup() {
       destroyed = true;
+      unsubscribeLevel();
     }
   };
 }

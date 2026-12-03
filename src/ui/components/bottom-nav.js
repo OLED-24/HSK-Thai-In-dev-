@@ -50,6 +50,7 @@ export function createBottomNav({ eventBus, items = MAIN_NAV_ITEMS }) {
 
   /** @type {Map<string, HTMLAnchorElement>} */
   const linkMap = new Map();
+  let dueBadgeEl = null;
 
   for (const item of items) {
     const link = document.createElement('a');
@@ -62,8 +63,28 @@ export function createBottomNav({ eventBus, items = MAIN_NAV_ITEMS }) {
     text.textContent = item.label;
 
     link.append(icon, text);
+    if (item.path === '/study') {
+      dueBadgeEl = document.createElement('span');
+      dueBadgeEl.className = 'nav-due-badge';
+      dueBadgeEl.dataset.testid = 'nav-due-badge';
+      dueBadgeEl.hidden = true;
+      link.appendChild(dueBadgeEl);
+    }
     nav.appendChild(link);
     linkMap.set(item.path, link);
+  }
+
+  function setDueCount(count) {
+    if (!dueBadgeEl) return;
+    const n = Math.max(0, Math.floor(Number(count) || 0));
+    if (n <= 0) {
+      dueBadgeEl.hidden = true;
+      dueBadgeEl.textContent = '';
+      return;
+    }
+    dueBadgeEl.hidden = false;
+    dueBadgeEl.textContent = n > 99 ? '99+' : String(n);
+    dueBadgeEl.setAttribute('aria-label', `${n} การ์ดรอทบทวน`);
   }
 
   function setActive(navGroup) {
@@ -80,7 +101,10 @@ export function createBottomNav({ eventBus, items = MAIN_NAV_ITEMS }) {
     eventBus.on('route:change', ({ navGroup }) => {
       setActive(navGroup);
     });
+    eventBus.on('deck:dueCount', ({ count }) => {
+      setDueCount(count);
+    });
   }
 
-  return { element: nav, setActive };
+  return { element: nav, setActive, setDueCount };
 }

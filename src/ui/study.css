@@ -148,6 +148,7 @@
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--accent-primary);
   box-shadow: var(--shadow-card);
   padding: var(--space-5) var(--space-4);
   display: flex;
@@ -155,6 +156,26 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 304px;
+}
+
+.card-face[data-primary-tone="1"] {
+  border-top-color: var(--tone-1);
+}
+
+.card-face[data-primary-tone="2"] {
+  border-top-color: var(--tone-2);
+}
+
+.card-face[data-primary-tone="3"] {
+  border-top-color: var(--tone-3);
+}
+
+.card-face[data-primary-tone="4"] {
+  border-top-color: var(--tone-4);
+}
+
+.card-face[data-primary-tone="5"] {
+  border-top-color: var(--tone-neutral);
 }
 
 .card-face-front {

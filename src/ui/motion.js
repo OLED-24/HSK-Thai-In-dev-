@@ -129,3 +129,106 @@ export function animateXpCountUp(element, fromValue, toValue, durationMs = 450) 
   }
   requestAnimationFrame(step);
 }
+
+/**
+ * Plays a GPU-composited entrance animation on a mounted screen element and removes
+ * the class after completion so no resting transform traps fixed-position descendants.
+ * @param {HTMLElement | null} element
+ */
+export function animateScreenEnter(element) {
+  if (!element || !element.classList || typeof element.classList.add !== 'function') {
+    return;
+  }
+  element.classList.remove('screen-enter-anim');
+  element.classList.add('screen-enter-anim');
+
+  const cleanup = () => {
+    element.classList.remove('screen-enter-anim');
+  };
+
+  if (typeof element.addEventListener === 'function') {
+    element.addEventListener('animationend', cleanup, { once: true });
+  }
+  if (typeof setTimeout === 'function') {
+    setTimeout(cleanup, 420);
+  }
+}
+
+const CELEBRATION_COLORS = Object.freeze([
+  'var(--accent-primary)',
+  'var(--tone-1)',
+  'var(--tone-2)',
+  'var(--tone-3)',
+  'var(--tone-4)'
+]);
+
+/**
+ * Spawns a lightweight, GPU-composited confetti burst (transform & opacity only).
+ * Skips particle motion completely when prefers-reduced-motion is active.
+ * @param {HTMLElement | null} container
+ * @param {{ count?: number, durationMs?: number }} [options]
+ */
+export function launchCelebrationBurst(container, options = {}) {
+  if (
+    !container ||
+    typeof document === 'undefined' ||
+    prefersReducedMotion()
+  ) {
+    return false;
+  }
+
+  const count = Math.min(Math.max(options.count || 18, 6), 28);
+  const durationMs = options.durationMs || 820;
+
+  const layer = document.createElement('div');
+  layer.className = 'celebration-layer';
+  layer.setAttribute('aria-hidden', 'true');
+
+  for (let i = 0; i < count; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'celebration-particle';
+    const angle = (Math.PI * 2 * i) / count + (i % 3) * 0.14;
+    const distance = 58 + (i % 4) * 26;
+    const tx = Math.round(Math.cos(angle) * distance);
+    const ty = Math.round(Math.sin(angle) * distance - 24);
+    const rot = (i % 2 === 0 ? 1 : -1) * (120 + (i % 5) * 45);
+    piece.style.setProperty('--tx', `${tx}px`);
+    piece.style.setProperty('--ty', `${ty}px`);
+    piece.style.setProperty('--rot', `${rot}deg`);
+    piece.style.setProperty('--particle-color', CELEBRATION_COLORS[i % CELEBRATION_COLORS.length]);
+    piece.style.setProperty('--particle-delay', `${(i % 5) * 22}ms`);
+    layer.appendChild(piece);
+  }
+
+  container.appendChild(layer);
+  setTimeout(() => {
+    layer.remove();
+  }, durationMs + 160);
+
+  return true;
+}
+
+/**
+ * Displays a floating GPU-composited XP toast near the top of the viewport.
+ * @param {number} xpAmount
+ * @param {string} [label]
+ */
+export function showXpToast(xpAmount, label = '') {
+  if (typeof document === 'undefined' || !document.body || !xpAmount) {
+    return null;
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'xp-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.textContent = label ? `+${xpAmount} XP · ${label}` : `+${xpAmount} XP`;
+
+  document.body.appendChild(toast);
+  const lifetime = prefersReducedMotion() ? 1400 : 1850;
+  setTimeout(() => {
+    toast.remove();
+  }, lifetime);
+
+  return toast;
+}

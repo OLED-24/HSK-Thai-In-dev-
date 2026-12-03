@@ -13,6 +13,7 @@ import {
 } from './scheduler.js';
 import { createReviewStore } from './review-log.js';
 import { createProgressionService } from './progression.js';
+import { fetchLevelWords, getSelectedHskLevel } from './curriculum.js';
 
 export const PINYIN_MODE_KEY = 'settings.pinyinMode';
 export const VALID_PINYIN_MODES = Object.freeze(['always', 'tap', 'hidden']);
@@ -66,8 +67,17 @@ export async function fetchHsk1Words(fetcher = globalThis.fetch) {
   return data;
 }
 
+export async function countDueCards(storage, nowMs = Date.now()) {
+  const reviewStore = createReviewStore(storage);
+  const existingMap = await reviewStore.getCardsMap();
+  const cards = Object.values(existingMap);
+  if (cards.length === 0) return DEFAULT_SESSION_LIMIT;
+  return buildDueQueue(cards, nowMs, cards.length).length;
+}
+
 /**
  * Creates a study deck service bound to storage and a word loader.
+ * Defaults to loading the learner's active HSK level (1-6) from curriculum.js.
  * @param {object} options
  * @param {{ get: Function, set: Function, append: Function, list: Function }} options.storage
  * @param {() => Promise<any[]>} [options.loadWords]
@@ -77,29 +87,45 @@ export async function fetchHsk1Words(fetcher = globalThis.fetch) {
 export function createDeckService(options) {
   const {
     storage,
-    loadWords = () => fetchHsk1Words(),
+    loadWords,
     clock = () => Date.now(),
     sessionLimit = DEFAULT_SESSION_LIMIT
   } = options;
 
+  const resolveWords =
+    typeof loadWords === 'function'
+      ? loadWords
+      : async () => {
+          const level = await getSelectedHskLevel(storage);
+          return fetchLevelWords(level);
+        };
+
   const reviewStore = createReviewStore(storage);
   const progression = createProgressionService({ storage, clock });
 
-  async function ensureInitialCohort(words, nowMs) {
+  async function ensureInitialCohort(words, wordById, nowMs) {
     const existingMap = await reviewStore.getCardsMap();
-    const existingIds = Object.keys(existingMap);
-    if (existingIds.length > 0) {
-      return Object.values(existingMap);
+    const levelWordIds = new Set(words.map((w) => w.id));
+    const existingLevelCards = Object.values(existingMap).filter((c) =>
+      levelWordIds.has(c.id)
+    );
+    if (existingLevelCards.length === 0 && words.length > 0) {
+      const starterWords = words.slice(0, sessionLimit);
+      const starterCards = starterWords.map((w) => createCard(w.id, nowMs));
+      await reviewStore.saveCards(starterCards);
+      for (const card of starterCards) {
+        existingMap[card.id] = card;
+      }
     }
-    const starterWords = words.slice(0, sessionLimit);
-    const starterCards = starterWords.map((w) => createCard(w.id, nowMs));
-    await reviewStore.saveCards(starterCards);
-    return starterCards;
+    return {
+      existingMap,
+      activeCards: Object.values(existingMap).filter((c) => wordById.has(c.id))
+    };
   }
 
   async function unlockNextBatch(count = sessionLimit) {
     const nowMs = clock();
-    const words = await loadWords();
+    const words = await resolveWords();
     const existingMap = await reviewStore.getCardsMap();
     const unseen = words.filter((w) => !existingMap[w.id]).slice(0, count);
     if (unseen.length === 0) return [];
@@ -110,7 +136,7 @@ export function createDeckService(options) {
 
   async function loadSession(limit = sessionLimit) {
     const nowMs = clock();
-    const words = await loadWords();
+    const words = await resolveWords();
     const wordById = new Map(words.map((w) => [w.id, w]));
     const savedReaderWords = (await storage.get('reader.savedWords', {})) || {};
     for (const [id, rw] of Object.entries(savedReaderWords)) {
@@ -118,8 +144,12 @@ export function createDeckService(options) {
         wordById.set(id, rw);
       }
     }
-    const allCards = await ensureInitialCohort(words, nowMs);
-    const dueCards = buildDueQueue(allCards, nowMs, limit);
+    const { existingMap, activeCards } = await ensureInitialCohort(
+      words,
+      wordById,
+      nowMs
+    );
+    const dueCards = buildDueQueue(activeCards, nowMs, limit);
 
     const queue = dueCards
       .map((card) => ({
@@ -128,17 +158,19 @@ export function createDeckService(options) {
       }))
       .filter((item) => item.word !== null);
 
-    const futureDueTimes = allCards
+    const futureDueTimes = activeCards
       .filter((c) => c.due > nowMs)
       .map((c) => c.due);
     const nextDueMs =
       futureDueTimes.length > 0 ? Math.min(...futureDueTimes) : null;
 
+    const remainingUnseenCount = words.filter((w) => !existingMap[w.id]).length;
+
     return {
       queue,
-      totalActiveCards: allCards.length,
+      totalActiveCards: activeCards.length,
       totalWords: words.length,
-      remainingUnseenCount: Math.max(0, words.length - allCards.length),
+      remainingUnseenCount,
       nextDueMs,
       nowMs
     };

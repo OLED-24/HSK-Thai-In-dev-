@@ -7,7 +7,7 @@
 import { storage } from '../core/storage.js';
 import { TONE_META } from '../core/tones.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
-import { prefersReducedMotion } from '../ui/motion.js';
+import { prefersReducedMotion, launchCelebrationBurst } from '../ui/motion.js';
 import {
   DRILL_QUESTION_COUNT,
   buildToneFeedbackThai,
@@ -32,6 +32,7 @@ const CHOICE_SPECS = Object.freeze([
 export function createTonesScreen(options = {}) {
   const service = options.service || createToneTrainerService({ storage });
   const speech = options.speech || createSpeechPlayer();
+  const sfx = options.sfxController || null;
 
   const root = document.createElement('section');
   root.className = 'tones-screen';
@@ -101,6 +102,8 @@ export function createTonesScreen(options = {}) {
 
       card.append(tag, title, note, restartBtn);
       drillSlot.replaceChildren(card);
+      if (sfx) sfx.play('celebrate');
+      launchCelebrationBurst(card);
       return;
     }
 
@@ -124,6 +127,7 @@ export function createTonesScreen(options = {}) {
     listenBtn.type = 'button';
     listenBtn.className = 'drill-listen-btn';
     listenBtn.dataset.testid = 'tone-listen-btn';
+    listenBtn.dataset.sfx = 'none';
     listenBtn.textContent = '🔊 ฟังเสียงคำศัพท์';
     listenBtn.addEventListener('click', () => {
       const res = speech.speak(q.targetWord.hanzi.simplified, `tone-q-${qIndex}`);
@@ -208,8 +212,12 @@ export function createTonesScreen(options = {}) {
     if (answeredChoice !== null || !drill) return;
     answeredChoice = chosenTone;
     const q = drill.questions[qIndex];
-    if (chosenTone === q.targetTone) {
+    const isCorrect = chosenTone === q.targetTone;
+    if (isCorrect) {
       correctCount += 1;
+    }
+    if (sfx) {
+      sfx.play(isCorrect ? 'success' : 'wrong');
     }
     triggerHaptic(12, { reducedMotion: prefersReducedMotion() });
     const updatedStats = await service.submitAttempt(q.targetTone, chosenTone);

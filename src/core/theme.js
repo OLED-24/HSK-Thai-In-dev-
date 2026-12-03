@@ -1,14 +1,78 @@
 /**
- * Theme controller.
- * Dark theme is the default; light theme is supported and persisted via storage.
+ * Theme, Accent Preset, and Custom Background controller.
+ * Dark theme is the default; light theme, accent presets, and canvas background styles
+ * are persisted via storage and reflected as data-* attributes on <html>.
  */
 
 export const THEME_STORAGE_KEY = 'settings.theme';
+export const PRESET_STORAGE_KEY = 'settings.themePreset';
+export const BG_STYLE_STORAGE_KEY = 'settings.bgStyle';
+
 export const VALID_THEMES = Object.freeze(['dark', 'light']);
 export const DEFAULT_THEME = 'dark';
 
+export const THEME_PRESETS = Object.freeze([
+  {
+    id: 'jade',
+    label: 'หยกจีน',
+    subtitle: 'เขียวหยกสดใส (ค่าเริ่มต้น)',
+    swatchDark: '#5eead4',
+    swatchLight: '#0f766e'
+  },
+  {
+    id: 'orchid',
+    label: 'กล้วยไม้',
+    subtitle: 'ม่วงละมุน สบายตา',
+    swatchDark: '#c084fc',
+    swatchLight: '#7e22ce'
+  },
+  {
+    id: 'lotus',
+    label: 'ดอกบัว',
+    subtitle: 'ชมพูสดใส ทันสมัย',
+    swatchDark: '#f472b6',
+    swatchLight: '#be185d'
+  },
+  {
+    id: 'sunburst',
+    label: 'ตะวันออก',
+    subtitle: 'ส้มอบอุ่น มีพลัง',
+    swatchDark: '#fb923c',
+    swatchLight: '#c2410c'
+  },
+  {
+    id: 'ink',
+    label: 'หมึกพู่กัน',
+    subtitle: 'มินิมอล เรียบหรู',
+    swatchDark: '#cbd5e1',
+    swatchLight: '#334155'
+  }
+]);
+
+export const VALID_PRESETS = Object.freeze(THEME_PRESETS.map((p) => p.id));
+export const DEFAULT_PRESET = 'jade';
+
+export const BG_STYLES = Object.freeze([
+  { id: 'solid', label: 'เรียบสะอาด', subtitle: 'พื้นหลังสีล้วน ไม่มีลวดลาย' },
+  { id: 'hanzi-grid', label: 'ตารางคัดจีน', subtitle: 'ลายเส้นสมุดคัดอักษรจีนบางๆ' },
+  { id: 'bamboo-dots', label: 'จุดมินิมอล', subtitle: 'ลายจุดสมุดโน้ต สบายตา' },
+  { id: 'lantern-glow', label: 'แสงโคมจีน', subtitle: 'แสงเรืองนุ่มบริเวณมุมจอ' },
+  { id: 'clouds', label: 'ลายคลื่น', subtitle: 'ลายคลื่นเรขาคณิตจีนบางเบา' }
+]);
+
+export const VALID_BG_STYLES = Object.freeze(BG_STYLES.map((b) => b.id));
+export const DEFAULT_BG_STYLE = 'solid';
+
 export function sanitizeTheme(value) {
   return VALID_THEMES.includes(value) ? value : DEFAULT_THEME;
+}
+
+export function sanitizePreset(value) {
+  return VALID_PRESETS.includes(value) ? value : DEFAULT_PRESET;
+}
+
+export function sanitizeBgStyle(value) {
+  return VALID_BG_STYLES.includes(value) ? value : DEFAULT_BG_STYLE;
 }
 
 /**
@@ -26,32 +90,69 @@ export function createThemeController({ storage, eventBus = null, root = null })
     root || (typeof document !== 'undefined' ? document.documentElement : null);
 
   let currentTheme = DEFAULT_THEME;
+  let currentPreset = DEFAULT_PRESET;
+  let currentBgStyle = DEFAULT_BG_STYLE;
 
-  function applyToDom(theme) {
+  function applyToDom(theme, preset, bgStyle) {
     if (targetRoot && typeof targetRoot.setAttribute === 'function') {
       targetRoot.setAttribute('data-theme', theme);
+      targetRoot.setAttribute('data-theme-preset', preset);
+      targetRoot.setAttribute('data-bg-style', bgStyle);
+    }
+    if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#131822');
+      }
+    }
+  }
+
+  function emitChange() {
+    if (eventBus) {
+      eventBus.emit('theme:change', {
+        theme: currentTheme,
+        preset: currentPreset,
+        bgStyle: currentBgStyle
+      });
     }
   }
 
   async function init() {
-    const saved = await storage.get(THEME_STORAGE_KEY, DEFAULT_THEME);
-    currentTheme = sanitizeTheme(saved);
-    applyToDom(currentTheme);
-    if (eventBus) {
-      eventBus.emit('theme:change', { theme: currentTheme });
-    }
+    const [savedTheme, savedPreset, savedBg] = await Promise.all([
+      storage.get(THEME_STORAGE_KEY, DEFAULT_THEME),
+      storage.get(PRESET_STORAGE_KEY, DEFAULT_PRESET),
+      storage.get(BG_STYLE_STORAGE_KEY, DEFAULT_BG_STYLE)
+    ]);
+    currentTheme = sanitizeTheme(savedTheme);
+    currentPreset = sanitizePreset(savedPreset);
+    currentBgStyle = sanitizeBgStyle(savedBg);
+    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    emitChange();
     return currentTheme;
   }
 
   async function setTheme(nextTheme) {
-    const resolved = sanitizeTheme(nextTheme);
-    currentTheme = resolved;
-    applyToDom(resolved);
-    await storage.set(THEME_STORAGE_KEY, resolved);
-    if (eventBus) {
-      eventBus.emit('theme:change', { theme: resolved });
-    }
-    return resolved;
+    currentTheme = sanitizeTheme(nextTheme);
+    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    await storage.set(THEME_STORAGE_KEY, currentTheme);
+    emitChange();
+    return currentTheme;
+  }
+
+  async function setPreset(nextPreset) {
+    currentPreset = sanitizePreset(nextPreset);
+    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    await storage.set(PRESET_STORAGE_KEY, currentPreset);
+    emitChange();
+    return currentPreset;
+  }
+
+  async function setBgStyle(nextBgStyle) {
+    currentBgStyle = sanitizeBgStyle(nextBgStyle);
+    applyToDom(currentTheme, currentPreset, currentBgStyle);
+    await storage.set(BG_STYLE_STORAGE_KEY, currentBgStyle);
+    emitChange();
+    return currentBgStyle;
   }
 
   async function toggle() {
@@ -63,5 +164,22 @@ export function createThemeController({ storage, eventBus = null, root = null })
     return currentTheme;
   }
 
-  return { init, setTheme, toggle, getTheme };
+  function getPreset() {
+    return currentPreset;
+  }
+
+  function getBgStyle() {
+    return currentBgStyle;
+  }
+
+  return {
+    init,
+    setTheme,
+    setPreset,
+    setBgStyle,
+    toggle,
+    getTheme,
+    getPreset,
+    getBgStyle
+  };
 }

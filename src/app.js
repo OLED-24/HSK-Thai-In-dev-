@@ -7,6 +7,8 @@ import { events } from './core/events.js';
 import { storage } from './core/storage.js';
 import { createRouter } from './core/router.js';
 import { createThemeController } from './core/theme.js';
+import { createSfxController } from './core/sfx.js';
+import { countDueCards } from './core/deck.js';
 import { initMotion } from './ui/motion.js';
 import { createTopBar } from './ui/components/top-bar.js';
 import { createBottomNav } from './ui/components/bottom-nav.js';
@@ -26,14 +28,20 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     storage,
     eventBus: events
   });
-  await themeController.init();
+  const sfxController = createSfxController({
+    storage,
+    eventBus: events
+  });
+  await Promise.all([themeController.init(), sfxController.init()]);
+  const detachSfx = sfxController.attachGlobalListeners(document);
 
   const shell = document.createElement('div');
   shell.className = 'app-shell';
 
   const topBar = createTopBar({
     themeController,
-    eventBus: events
+    eventBus: events,
+    storage
   });
 
   const networkMonitor = createNetworkMonitor({ eventBus: events });
@@ -56,13 +64,23 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     eventBus: events
   });
 
+  const refreshDueBadge = () => {
+    countDueCards(storage)
+      .then((count) => bottomNav.setDueCount(count))
+      .catch(() => {});
+  };
+  events.on('deck:updated', refreshDueBadge);
+  events.on('curriculum:levelChange', refreshDueBadge);
+  events.on('route:change', refreshDueBadge);
+  refreshDueBadge();
+
   shell.append(topBar, offlineBanner, outlet, bottomNav.element);
   mountRoot.replaceChildren(shell);
 
   registerAppServiceWorker();
 
   const router = createRouter({
-    routes: buildRouteTable(),
+    routes: buildRouteTable({ themeController, sfxController }),
     outlet,
     defaultPath: '/home',
     eventBus: events
@@ -73,9 +91,11 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
   return {
     router,
     themeController,
+    sfxController,
     motion,
     events,
-    storage
+    storage,
+    detachSfx
   };
 }
 

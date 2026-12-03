@@ -114,7 +114,8 @@ export const PLANNED_SPECS = Object.freeze([
   }
 ]);
 
-export function buildRouteTable() {
+export function buildRouteTable(context = {}) {
+  const { themeController = null, sfxController = null } = context;
   /** @type {Record<string, { title: string, navGroup: string | null, render: () => HTMLElement }>} */
   const table = {};
   for (const spec of PLANNED_SPECS) {
@@ -125,15 +126,15 @@ export function buildRouteTable() {
         spec.path === '/home'
           ? () => createHomeScreen()
           : spec.path === '/study'
-            ? () => createStudyScreen()
+            ? () => createStudyScreen({ sfxController })
             : spec.path === '/tones'
-              ? () => createTonesScreen()
+              ? () => createTonesScreen({ sfxController })
               : spec.path === '/lesson'
-                ? ({ query }) => createLessonScreen({ lessonId: query?.get('id') || null })
+                ? ({ query }) => createLessonScreen({ lessonId: query?.get('id') || null, sfxController })
                 : spec.path === '/writing'
                   ? ({ query }) => createWritingScreen({ initialChar: query?.get('char') || null })
                   : spec.path === '/settings'
-                    ? () => createSettingsScreen()
+                    ? () => createSettingsScreen({ themeController, sfxController })
                     : spec.path === '/exam'
                       ? ({ query }) => createExamScreen({ level: query?.get('level') || 1 })
                       : spec.path === '/reader'

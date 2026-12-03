@@ -3,6 +3,8 @@
  * Normalizes hashes like "#/study", "#study", or "" into canonical "/study" paths.
  */
 
+import { animateScreenEnter } from '../ui/motion.js';
+
 export function parseHashQuery(rawHash) {
   if (typeof rawHash !== 'string') return new URLSearchParams();
   const qIndex = rawHash.indexOf('?');
@@ -95,9 +97,11 @@ export function createRouter(options) {
 
     if (result && typeof result === 'object' && 'element' in result) {
       outlet.appendChild(result.element);
+      animateScreenEnter(result.element);
       currentCleanup = typeof result.cleanup === 'function' ? result.cleanup : null;
     } else if (result) {
       outlet.appendChild(result);
+      animateScreenEnter(result);
     }
 
     if (win && win.document && route.title) {

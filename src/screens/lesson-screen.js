@@ -7,7 +7,12 @@
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
-import { prefersReducedMotion, animateXpCountUp } from '../ui/motion.js';
+import {
+  prefersReducedMotion,
+  animateXpCountUp,
+  launchCelebrationBurst,
+  showXpToast
+} from '../ui/motion.js';
 import { createProgressionService } from '../core/progression.js';
 import {
   createLessonSession,
@@ -35,6 +40,7 @@ export function createLessonScreen(options = {}) {
   const targetLevel = options.level || resolveLevelFromLessonId(requestedId);
   const loadLessons = options.loadLessons || (() => fetchLessons(targetLevel));
   const speech = options.speech || createSpeechPlayer();
+  const sfx = options.sfxController || null;
   const progression = options.progression || createProgressionService({ storage });
 
   const root = document.createElement('section');
@@ -93,6 +99,9 @@ export function createLessonScreen(options = {}) {
     pendingGrade = { grade, nextSession };
 
     triggerHaptic(grade.correct ? 10 : 20, { reducedMotion: prefersReducedMotion() });
+    if (sfx) {
+      sfx.play(grade.correct ? 'success' : 'wrong');
+    }
 
     await recordExerciseOutcomeToLog({
       storage,
@@ -169,6 +178,9 @@ export function createLessonScreen(options = {}) {
     const prevXp = completionReward ? completionReward.prevXp : 0;
     const newXp = completionReward ? completionReward.state.totalXp : activeLesson.xpReward || 20;
     animateXpCountUp(xpTicker, prevXp, newXp, 420);
+    if (sfx) sfx.play('celebrate');
+    launchCelebrationBurst(card);
+    showXpToast(activeLesson.xpReward || 20, 'ผ่านบทเรียนแล้ว!');
 
     const streakSpan = document.createElement('div');
     streakSpan.className = 'sub-meaning';

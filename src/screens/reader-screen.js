@@ -80,10 +80,10 @@ export function createReaderScreen(options = {}) {
     const passage = allTexts.find((t) => t.hskLevel === activeLevel);
     if (!passage) {
       root.appendChild(
-        createEmptyStateCard({
-          title: `ยังไม่มีบทอ่านระดับ HSK ${activeLevel}`,
-          message: 'ลองเลือกระดับ HSK อื่นด้านบนเพื่อฝึกอ่านได้เลย'
-        })
+        createEmptyStateCard(
+          `ยังไม่มีบทอ่านระดับ HSK ${activeLevel}`,
+          'ลองเลือกระดับ HSK อื่นด้านบนเพื่อฝึกอ่านได้เลย'
+        )
       );
       root.appendChild(sheet.element);
       return;
@@ -110,6 +110,7 @@ export function createReaderScreen(options = {}) {
     const listenBtn = document.createElement('button');
     listenBtn.type = 'button';
     listenBtn.className = 'reader-icon-btn';
+    listenBtn.dataset.sfx = 'none';
     listenBtn.setAttribute('aria-label', 'ฟังเสียงทั้งบทความ');
     listenBtn.textContent = '🔊';
     listenBtn.addEventListener('click', () => {

@@ -5,9 +5,10 @@
  */
 
 import { storage } from '../core/storage.js';
+import { events } from '../core/events.js';
 import { createDeckService, DEFAULT_SESSION_LIMIT } from '../core/deck.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
-import { prefersReducedMotion } from '../ui/motion.js';
+import { prefersReducedMotion, launchCelebrationBurst } from '../ui/motion.js';
 import {
   createStudySkeleton,
   createFlashcardElement,
@@ -25,6 +26,7 @@ const PINYIN_MODES = Object.freeze([
 export function createStudyScreen(options = {}) {
   const deck = options.deck || createDeckService({ storage });
   const speech = options.speech || createSpeechPlayer();
+  const sfx = options.sfxController || null;
 
   const root = document.createElement('section');
   root.className = 'study-screen';
@@ -149,8 +151,12 @@ export function createStudyScreen(options = {}) {
 
     const currentItem = sessionData.queue[currentIndex];
     await deck.submitCardRating(currentItem.card, rating);
+    events.emit('deck:updated', { rating });
     ratingCounts[rating] = (ratingCounts[rating] || 0) + 1;
     speech.resetTapMemory();
+    if (sfx && rating >= 3) {
+      sfx.play('success');
+    }
 
     showFeedback(`บันทึก "${label}" · ทบทวนอีกครั้งใน ${intervalLabel}`);
 
@@ -210,6 +216,8 @@ export function createStudyScreen(options = {}) {
           }
         })
       );
+      if (sfx) sfx.play('celebrate');
+      launchCelebrationBurst(stageSlot);
       return;
     }
 
@@ -273,12 +281,16 @@ export function createStudyScreen(options = {}) {
 
   toolbar.append(progressRow, modeGroup);
   root.append(toolbar, stageSlot, feedbackBar, thumbZone);
+  const unsubscribeLevel = events.on('curriculum:levelChange', () => {
+    if (!destroyed) startFreshSession();
+  });
   startFreshSession();
 
   return {
     element: root,
     cleanup() {
       destroyed = true;
+      unsubscribeLevel();
       if (feedbackTimer) clearTimeout(feedbackTimer);
     }
   };

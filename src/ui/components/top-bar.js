@@ -1,9 +1,16 @@
 /**
- * Top application bar with home brand link, settings route button, and persistent theme toggle.
+ * Top application bar with home brand link, compact HSK 1-6 level pill,
+ * persistent theme toggle, and settings route button.
  * Every interactive control meets >= 48x48 px minimum tap target.
  */
 
-export function createTopBar({ themeController, eventBus }) {
+import {
+  HSK_LEVELS,
+  getSelectedHskLevel,
+  setSelectedHskLevel
+} from '../../core/curriculum.js';
+
+export function createTopBar({ themeController, eventBus, storage = null }) {
   const header = document.createElement('header');
   header.className = 'top-bar';
 
@@ -24,6 +31,33 @@ export function createTopBar({ themeController, eventBus }) {
   const actions = document.createElement('div');
   actions.className = 'top-bar-actions';
 
+  const levelSelect = document.createElement('select');
+  levelSelect.className = 'hsk-level-pill';
+  levelSelect.dataset.testid = 'topbar-hsk-select';
+  levelSelect.setAttribute('aria-label', 'เลือกระดับ HSK');
+  for (const meta of HSK_LEVELS) {
+    const opt = document.createElement('option');
+    opt.value = String(meta.level);
+    opt.textContent = meta.code;
+    levelSelect.appendChild(opt);
+  }
+
+  if (storage) {
+    getSelectedHskLevel(storage).then((lvl) => {
+      levelSelect.value = String(lvl);
+    });
+  }
+
+  levelSelect.addEventListener('change', async () => {
+    const nextLvl = Number(levelSelect.value);
+    if (storage) {
+      await setSelectedHskLevel(storage, nextLvl);
+    }
+    if (eventBus) {
+      eventBus.emit('curriculum:levelChange', { level: nextLvl });
+    }
+  });
+
   const themeBtn = document.createElement('button');
   themeBtn.type = 'button';
   themeBtn.className = 'icon-btn';
@@ -31,11 +65,10 @@ export function createTopBar({ themeController, eventBus }) {
 
   function syncThemeButton(theme) {
     const isDark = theme === 'dark';
-    themeBtn.textContent = isDark ? '☀ สว่าง' : '☾ มืด';
-    themeBtn.setAttribute(
-      'aria-label',
-      isDark ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด'
-    );
+    themeBtn.textContent = isDark ? '☀' : '☾';
+    const label = isDark ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
     themeBtn.setAttribute('aria-pressed', String(!isDark));
   }
 
@@ -49,10 +82,14 @@ export function createTopBar({ themeController, eventBus }) {
   settingsLink.className = 'icon-btn';
   settingsLink.href = '#/settings';
   settingsLink.setAttribute('aria-label', 'ตั้งค่าและซิงก์ข้อมูล');
+  settingsLink.title = 'ตั้งค่าและซิงก์ข้อมูล';
   settingsLink.textContent = '⚙';
 
   if (eventBus) {
     eventBus.on('theme:change', ({ theme }) => syncThemeButton(theme));
+    eventBus.on('curriculum:levelChange', ({ level }) => {
+      if (level) levelSelect.value = String(level);
+    });
     eventBus.on('route:change', ({ path }) => {
       if (path === '/settings') {
         settingsLink.setAttribute('aria-current', 'page');
@@ -62,7 +99,7 @@ export function createTopBar({ themeController, eventBus }) {
     });
   }
 
-  actions.append(themeBtn, settingsLink);
+  actions.append(levelSelect, themeBtn, settingsLink);
   header.append(brand, actions);
   return header;
 }

@@ -8,23 +8,190 @@ import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
 import { MIGRATION_MARKER_KEY } from '../core/idb-storage.js';
 import {
+  THEME_PRESETS,
+  BG_STYLES,
+  createThemeController
+} from '../core/theme.js';
+import { createSfxController } from '../core/sfx.js';
+import {
   SUPABASE_PLACEHOLDERS,
   SYNC_STATUS_THAI,
   createCloudSyncService
 } from '../core/cloud-sync.js';
+import { createSettingsBackupCard } from '../ui/components/settings-backup-card.js';
 
 export function createSettingsScreen(options = {}) {
   const syncService = options.syncService || createCloudSyncService({ storage });
+  const themeController =
+    options.themeController || createThemeController({ storage, eventBus: events });
+  const sfxController =
+    options.sfxController || createSfxController({ storage, eventBus: events });
 
   const root = document.createElement('section');
   root.className = 'settings-screen';
   root.dataset.screen = '/settings';
 
+  // 0. Appearance, Custom Background & Click Sounds Card
+  const appearanceCard = document.createElement('div');
+  appearanceCard.className = 'settings-card';
+  appearanceCard.dataset.testid = 'appearance-settings-card';
+
+  const appHeading = document.createElement('h1');
+  appHeading.className = 'settings-heading';
+  appHeading.textContent = 'ธีม พื้นหลัง และเสียงคลิก';
+
+  // Dark / Light mode row
+  const modeGroup = document.createElement('div');
+  modeGroup.className = 'settings-field';
+  const modeLabel = document.createElement('span');
+  modeLabel.className = 'settings-label';
+  modeLabel.textContent = 'โหมดสีหน้าจอ';
+  const modeRow = document.createElement('div');
+  modeRow.className = 'settings-btn-row';
+
+  const darkBtn = document.createElement('button');
+  darkBtn.type = 'button';
+  darkBtn.className = 'theme-choice-btn';
+  darkBtn.dataset.testid = 'mode-dark-btn';
+  darkBtn.textContent = '☾ โหมดมืด';
+
+  const lightBtn = document.createElement('button');
+  lightBtn.type = 'button';
+  lightBtn.className = 'theme-choice-btn';
+  lightBtn.dataset.testid = 'mode-light-btn';
+  lightBtn.textContent = '☀ โหมดสว่าง';
+
+  modeRow.append(darkBtn, lightBtn);
+  modeGroup.append(modeLabel, modeRow);
+
+  // Accent Preset Swatches
+  const presetGroup = document.createElement('div');
+  presetGroup.className = 'settings-field';
+  const presetLabel = document.createElement('span');
+  presetLabel.className = 'settings-label';
+  presetLabel.textContent = 'ชุดสีธีมหลัก (คงสีโทนเสียงชัดเจนตามมาตรฐาน WCAG AA)';
+  const presetGrid = document.createElement('div');
+  presetGrid.className = 'preset-grid';
+  presetGrid.dataset.testid = 'theme-preset-grid';
+
+  const presetButtons = new Map();
+  for (const preset of THEME_PRESETS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preset-chip';
+    btn.dataset.presetId = preset.id;
+    btn.dataset.testid = `preset-${preset.id}`;
+
+    const dot = document.createElement('span');
+    dot.className = 'preset-swatch';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.setProperty('--swatch-dark', preset.swatchDark);
+    dot.style.setProperty('--swatch-light', preset.swatchLight);
+
+    const textWrap = document.createElement('span');
+    textWrap.className = 'preset-text';
+    textWrap.textContent = preset.label;
+
+    btn.append(dot, textWrap);
+    btn.addEventListener('click', () => {
+      themeController.setPreset(preset.id);
+    });
+    presetGrid.appendChild(btn);
+    presetButtons.set(preset.id, btn);
+  }
+  presetGroup.append(presetLabel, presetGrid);
+
+  // Background Style Picker
+  const bgGroup = document.createElement('div');
+  bgGroup.className = 'settings-field';
+  const bgLabel = document.createElement('span');
+  bgLabel.className = 'settings-label';
+  bgLabel.textContent = 'สไตล์พื้นหลัง';
+  const bgGrid = document.createElement('div');
+  bgGrid.className = 'bg-style-grid';
+  bgGrid.dataset.testid = 'bg-style-grid';
+
+  const bgButtons = new Map();
+  for (const bg of BG_STYLES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bg-style-chip';
+    btn.dataset.bgStyle = bg.id;
+    btn.dataset.testid = `bg-style-${bg.id}`;
+
+    const preview = document.createElement('span');
+    preview.className = `bg-preview bg-preview--${bg.id}`;
+    preview.setAttribute('aria-hidden', 'true');
+
+    const name = document.createElement('span');
+    name.className = 'bg-style-name';
+    name.textContent = bg.label;
+
+    btn.append(preview, name);
+    btn.addEventListener('click', () => {
+      themeController.setBgStyle(bg.id);
+    });
+    bgGrid.appendChild(btn);
+    bgButtons.set(bg.id, btn);
+  }
+  bgGroup.append(bgLabel, bgGrid);
+
+  // Click Sound Effects Toggle Row
+  const sfxRow = document.createElement('div');
+  sfxRow.className = 'settings-toggle-row';
+
+  const sfxInfo = document.createElement('div');
+  sfxInfo.className = 'settings-toggle-info';
+  const sfxTitle = document.createElement('span');
+  sfxTitle.className = 'settings-toggle-title';
+  sfxTitle.textContent = 'เสียงคลิกปุ่มและเอฟเฟกต์ (Click SFX)';
+  const sfxDesc = document.createElement('span');
+  sfxDesc.className = 'settings-toggle-desc';
+  sfxDesc.textContent = 'เล่นเสียงคลิกนุ่มๆ เมื่อกดปุ่มและเสียงฉลองเมื่อทำสำเร็จ';
+  sfxInfo.append(sfxTitle, sfxDesc);
+
+  const sfxToggleBtn = document.createElement('button');
+  sfxToggleBtn.type = 'button';
+  sfxToggleBtn.className = 'sfx-toggle-pill';
+  sfxToggleBtn.dataset.testid = 'sfx-toggle-btn';
+  sfxToggleBtn.setAttribute('role', 'switch');
+
+  sfxRow.append(sfxInfo, sfxToggleBtn);
+
+  function syncAppearanceUi() {
+    const activeTheme = themeController.getTheme();
+    const activePreset = themeController.getPreset();
+    const activeBg = themeController.getBgStyle();
+    const sfxOn = sfxController.isEnabled();
+
+    darkBtn.setAttribute('aria-pressed', String(activeTheme === 'dark'));
+    lightBtn.setAttribute('aria-pressed', String(activeTheme === 'light'));
+
+    for (const [id, btn] of presetButtons.entries()) {
+      btn.setAttribute('aria-pressed', String(id === activePreset));
+    }
+    for (const [id, btn] of bgButtons.entries()) {
+      btn.setAttribute('aria-pressed', String(id === activeBg));
+    }
+
+    sfxToggleBtn.setAttribute('aria-checked', String(sfxOn));
+    sfxToggleBtn.textContent = sfxOn ? 'เปิดอยู่' : 'ปิดอยู่';
+  }
+
+  darkBtn.addEventListener('click', () => themeController.setTheme('dark'));
+  lightBtn.addEventListener('click', () => themeController.setTheme('light'));
+  sfxToggleBtn.addEventListener('click', async () => {
+    await sfxController.setEnabled(!sfxController.isEnabled());
+    if (!destroyed) syncAppearanceUi();
+  });
+
+  appearanceCard.append(appHeading, modeGroup, presetGroup, bgGroup, sfxRow);
+
   // 1. Offline & Local Storage Status Card
   const storageCard = document.createElement('div');
   storageCard.className = 'settings-card';
 
-  const stHeading = document.createElement('h1');
+  const stHeading = document.createElement('h2');
   stHeading.className = 'settings-heading';
   stHeading.textContent = 'สถานะออฟไลน์และพื้นที่เก็บข้อมูล';
 
@@ -111,10 +278,20 @@ export function createSettingsScreen(options = {}) {
     '  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);'
   ].join('\n');
 
+  const backupCard = createSettingsBackupCard({ storage, eventBus: events });
+
   guideCard.append(guideHeading, list, sqlPre);
-  root.append(storageCard, accountCard, guideCard);
+  root.append(appearanceCard, backupCard, storageCard, accountCard, guideCard);
 
   let destroyed = false;
+  syncAppearanceUi();
+
+  const unsubTheme = events.on('theme:change', () => {
+    if (!destroyed) syncAppearanceUi();
+  });
+  const unsubSfx = events.on('sfx:change', () => {
+    if (!destroyed) syncAppearanceUi();
+  });
 
   function setSyncBanner(state, messageThai) {
     syncBox.dataset.state = state;
@@ -244,6 +421,8 @@ export function createSettingsScreen(options = {}) {
     cleanup() {
       destroyed = true;
       unsubNet();
+      unsubTheme();
+      unsubSfx();
     }
   };
 }
