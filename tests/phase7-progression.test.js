@@ -15,6 +15,7 @@ import {
   buildPlacementQuestions,
   evaluatePlacementScore
 } from '../src/core/placement.js';
+import { ONBOARDING_QUESTIONS } from '../src/ui/components/onboarding-view.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const D1 = Date.UTC(2026, 11, 1, 9, 0, 0);
@@ -81,4 +82,32 @@ test('progression & placement: unlocks next map level and evaluates 10-question 
   const highPlacement = evaluatePlacementScore(9);
   assert.equal(highPlacement.recommendedLessonId, 'hsk1-u2-l1');
   assert.equal(highPlacement.unlockedLessonIds.length, 4);
+});
+
+test('onboarding: includes 6 questions targeting HSK 1-9 (never HSK 1-6) and persists extended answers', () => {
+  assert.equal(ONBOARDING_QUESTIONS.length, 6);
+
+  const allText = ONBOARDING_QUESTIONS.flatMap((q) => [
+    q.title,
+    q.subtitle || '',
+    ...q.options.map((o) => o.label)
+  ]).join('\n');
+
+  assert.match(allText, /HSK 1–9/);
+  assert.doesNotMatch(allText, /HSK 1[–-]6/);
+
+  let state = createInitialProgressState();
+  state = applyOnboardingResult(state, {
+    goal: 'exam',
+    targetHsk: 'hsk7-9',
+    level: 'zero',
+    focusSkill: 'listening-tones',
+    learningStyle: 'exam-prep',
+    dailyMinutes: 20
+  });
+  assert.equal(state.onboarding.completed, true);
+  assert.equal(state.onboarding.targetHsk, 'hsk7-9');
+  assert.equal(state.onboarding.focusSkill, 'listening-tones');
+  assert.equal(state.onboarding.learningStyle, 'exam-prep');
+  assert.equal(state.dailyGoalXp, 80);
 });

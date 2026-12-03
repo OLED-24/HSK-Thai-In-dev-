@@ -117,6 +117,60 @@ test('router: normalizeHash and hash navigation without reload', () => {
   router.stop();
 });
 
+test('router: guard forces first-time users onto /home until unlocked', () => {
+  const listeners = new Map();
+  const mockWin = {
+    location: { hash: '#/study' },
+    document: { title: '' },
+    history: {
+      replaceState(_s, _t, url) {
+        mockWin.location.hash = url;
+      }
+    },
+    addEventListener(type, fn) {
+      listeners.set(type, fn);
+    },
+    removeEventListener(type) {
+      listeners.delete(type);
+    }
+  };
+
+  const outlet = {
+    replaceChildren() {},
+    appendChild() {}
+  };
+
+  let locked = true;
+  const router = createRouter({
+    outlet,
+    win: mockWin,
+    defaultPath: '/home',
+    guard: (requestedPath) => (locked && requestedPath !== '/home' ? '/home' : null),
+    routes: {
+      '/home': { title: 'หน้าแรก', render: () => ({ tag: 'home-screen' }) },
+      '/study': { title: 'ทบทวน', render: () => ({ tag: 'study-screen' }) },
+      '/settings': { title: 'ตั้งค่า', render: () => ({ tag: 'settings-screen' }) }
+    }
+  });
+
+  router.start();
+  assert.equal(router.getCurrentPath(), '/home');
+  assert.equal(mockWin.location.hash, '#/home');
+
+  mockWin.location.hash = '#/settings';
+  listeners.get('hashchange')();
+  assert.equal(router.getCurrentPath(), '/home');
+  assert.equal(mockWin.location.hash, '#/home');
+
+  // Once onboarding completes, other routes become accessible
+  locked = false;
+  mockWin.location.hash = '#/study';
+  listeners.get('hashchange')();
+  assert.equal(router.getCurrentPath(), '/study');
+
+  router.stop();
+});
+
 test('theme: defaults to dark and persists toggled theme across reload', async () => {
   const store = createStorage(createMemoryStorageAdapter('theme_test'));
   const attrs = new Map();
