@@ -66,7 +66,8 @@ export function createFlashcardElement({
 
   const hskTag = document.createElement('span');
   hskTag.className = 'hsk-pill';
-  hskTag.textContent = `HSK ${word.hsk2Level}`;
+  const lvl = word.hsk3Level ?? word.hsk2Level ?? 1;
+  hskTag.textContent = lvl === 7 ? 'HSK 7-9' : `HSK ${lvl}`;
 
   const frontAudioBtn = document.createElement('button');
   frontAudioBtn.type = 'button';

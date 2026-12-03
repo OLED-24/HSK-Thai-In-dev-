@@ -47,7 +47,8 @@ export function createRouter(options) {
     outlet,
     defaultPath = '/home',
     eventBus = null,
-    win = typeof window !== 'undefined' ? window : null
+    win = typeof window !== 'undefined' ? window : null,
+    guard = null
   } = options;
 
   if (!routes || typeof routes !== 'object') {
@@ -64,6 +65,17 @@ export function createRouter(options) {
   function resolve(rawHash) {
     const requested = normalizeHash(rawHash, defaultPath);
     const query = parseHashQuery(rawHash);
+    if (typeof guard === 'function') {
+      const guardedPath = guard(requested, query);
+      if (typeof guardedPath === 'string' && Object.prototype.hasOwnProperty.call(routes, guardedPath)) {
+        return {
+          path: guardedPath,
+          query: new URLSearchParams(),
+          route: routes[guardedPath],
+          redirected: true
+        };
+      }
+    }
     if (Object.prototype.hasOwnProperty.call(routes, requested)) {
       return { path: requested, query, route: routes[requested], redirected: false };
     }

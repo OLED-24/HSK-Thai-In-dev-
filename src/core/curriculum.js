@@ -73,6 +73,11 @@ export function normalizeHskLevel(level) {
   return 1;
 }
 
+export function formatHskCode(level) {
+  const lvl = normalizeHskLevel(level);
+  return lvl === 7 ? 'HSK 7-9' : `HSK ${lvl}`;
+}
+
 export function getLevelMeta(level) {
   const lvl = normalizeHskLevel(level);
   return HSK_LEVELS[lvl - 1];

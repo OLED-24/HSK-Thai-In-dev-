@@ -143,7 +143,7 @@ export function createExamScreen(options = {}) {
 
   async function startExam() {
     stopTimer();
-    root.replaceChildren(createLoadingCard(`กำลังจัดชุดข้อสอบจำลอง HSK ${selectedLevel}...`));
+    root.replaceChildren(createLoadingCard(`กำลังจัดชุดข้อสอบจำลอง ${selectedLevel === 7 ? 'HSK 7-9' : `HSK ${selectedLevel}`}...`));
     try {
       const words = await loadWords(selectedLevel);
       if (destroyed) return;

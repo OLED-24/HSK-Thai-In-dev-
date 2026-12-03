@@ -9,7 +9,8 @@ export const MAX_STREAK_FREEZES = 2;
 export const DAILY_TIME_GOALS = Object.freeze({
   5: 20,
   10: 40,
-  15: 60
+  15: 60,
+  20: 80
 });
 
 export function toLocalDateKey(timestampMs = Date.now()) {
@@ -43,7 +44,10 @@ export function createInitialProgressState() {
     onboarding: {
       completed: false,
       goal: null,
+      targetHsk: null,
       level: null,
+      focusSkill: null,
+      learningStyle: null,
       dailyMinutes: 10
     }
   };
@@ -162,9 +166,20 @@ export function completeLessonNode(state, lessonId, xpReward = 20, nowMs = Date.
 }
 
 /**
- * Saves the 3-question onboarding answers and optional placement unlocks.
+ * Saves onboarding questionnaire answers and optional placement unlocks.
  */
-export function applyOnboardingResult(state, { goal, level, dailyMinutes, unlockedLessonIds = [] }) {
+export function applyOnboardingResult(
+  state,
+  {
+    goal,
+    targetHsk = null,
+    level,
+    focusSkill = null,
+    learningStyle = null,
+    dailyMinutes,
+    unlockedLessonIds = []
+  }
+) {
   const s = sanitizeProgressState(state);
   const mins = DAILY_TIME_GOALS[dailyMinutes] ? Number(dailyMinutes) : 10;
   const completedSet = new Set([...s.completedLessonIds, ...unlockedLessonIds]);
@@ -176,7 +191,10 @@ export function applyOnboardingResult(state, { goal, level, dailyMinutes, unlock
     onboarding: {
       completed: true,
       goal: goal || 'travel',
+      targetHsk: targetHsk || null,
       level: level || 'zero',
+      focusSkill: focusSkill || 'balanced',
+      learningStyle: learningStyle || 'guided',
       dailyMinutes: mins
     }
   };

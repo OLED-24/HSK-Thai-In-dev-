@@ -99,6 +99,19 @@ button:disabled:active,
   overflow-x: clip; /* safety net against horizontal overflow; keeps sticky working */
 }
 
+.app-shell.is-onboarding-locked .bottom-nav {
+  display: none !important;
+}
+
+.app-shell.is-onboarding-locked .brand-link {
+  pointer-events: none;
+  cursor: default;
+}
+
+.app-shell.is-onboarding-locked .screen-outlet {
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+}
+
 /* Selectable background styles on canvas (low-contrast to keep WCAG AA legibility) */
 :root[data-bg-style="hanzi-grid"] .app-shell {
   background-image:

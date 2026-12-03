@@ -9,6 +9,7 @@ import { createRouter } from './core/router.js';
 import { createThemeController } from './core/theme.js';
 import { createSfxController } from './core/sfx.js';
 import { countDueCards } from './core/deck.js';
+import { createProgressionService } from './core/progression.js';
 import { initMotion } from './ui/motion.js';
 import { createTopBar } from './ui/components/top-bar.js';
 import { createBottomNav } from './ui/components/bottom-nav.js';
@@ -33,8 +34,15 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     storage,
     eventBus: events
   });
-  await Promise.all([themeController.init(), sfxController.init()]);
+  const progression = createProgressionService({ storage });
+  const [, , initialProgress] = await Promise.all([
+    themeController.init(),
+    sfxController.init(),
+    progression.getState()
+  ]);
   const detachSfx = sfxController.attachGlobalListeners(document);
+
+  let onboardingLocked = !initialProgress.onboarding?.completed;
 
   const shell = document.createElement('div');
   shell.className = 'app-shell';
@@ -75,6 +83,26 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
   events.on('route:change', refreshDueBadge);
   refreshDueBadge();
 
+  function applyOnboardingLock(locked) {
+    onboardingLocked = Boolean(locked);
+    shell.classList.toggle('is-onboarding-locked', onboardingLocked);
+    shell.dataset.onboardingLocked = String(onboardingLocked);
+    bottomNav.element.hidden = onboardingLocked;
+    bottomNav.element.setAttribute('aria-hidden', String(onboardingLocked));
+    if (typeof topBar.setNavigationLocked === 'function') {
+      topBar.setNavigationLocked(onboardingLocked);
+    }
+  }
+
+  events.on('onboarding:lock', ({ locked }) => {
+    applyOnboardingLock(locked);
+  });
+  events.on('onboarding:complete', () => {
+    applyOnboardingLock(false);
+  });
+
+  applyOnboardingLock(onboardingLocked);
+
   shell.append(topBar, offlineBanner, outlet, bottomNav.element);
   mountRoot.replaceChildren(shell);
 
@@ -86,7 +114,8 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     routes: buildRouteTable({ themeController, sfxController }),
     outlet,
     defaultPath: '/home',
-    eventBus: events
+    eventBus: events,
+    guard: (requestedPath) => (onboardingLocked && requestedPath !== '/home' ? '/home' : null)
   });
 
   router.start();

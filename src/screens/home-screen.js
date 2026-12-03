@@ -246,7 +246,7 @@ export function createHomeScreen(options = {}) {
     examLink.className = 'subroute-link';
     examLink.dataset.testid = 'home-exam-link';
     examLink.href = `#/exam?level=${activeLevel}`;
-    examLink.textContent = `📝 สอบจำลอง HSK ${activeLevel} →`;
+    examLink.textContent = `📝 สอบจำลอง ${activeLevel === 7 ? 'HSK 7-9' : `HSK ${activeLevel}`} →`;
 
     const writeLink = document.createElement('a');
     writeLink.className = 'subroute-link';
@@ -287,14 +287,35 @@ export function createHomeScreen(options = {}) {
       }
 
       if (!state.onboarding.completed) {
+        events.emit('onboarding:lock', { locked: true });
         const flow = createOnboardingFlow({
           loadWords,
-          onFinish: async ({ goal, level, dailyMinutes, unlockedLessonIds, targetLessonId }) => {
+          onFinish: async ({
+            goal,
+            targetHsk,
+            level,
+            focusSkill,
+            learningStyle,
+            dailyMinutes,
+            unlockedLessonIds,
+            targetLessonId
+          }) => {
             await progression.completeOnboarding({
               goal,
+              targetHsk,
               level,
+              focusSkill,
+              learningStyle,
               dailyMinutes,
               unlockedLessonIds
+            });
+            events.emit('onboarding:complete', {
+              goal,
+              targetHsk,
+              level,
+              focusSkill,
+              learningStyle,
+              dailyMinutes
             });
             window.location.hash = `#/lesson?id=${encodeURIComponent(targetLessonId)}`;
           }
@@ -303,6 +324,7 @@ export function createHomeScreen(options = {}) {
         return;
       }
 
+      events.emit('onboarding:lock', { locked: false });
       renderMapDashboard(state, lessons);
     } catch (err) {
       if (destroyed) return;

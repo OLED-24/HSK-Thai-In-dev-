@@ -12,6 +12,57 @@
   gap: var(--space-4);
 }
 
+/* Mandatory first-time onboarding card */
+.onboarding-card {
+  gap: var(--space-3);
+}
+
+.onboarding-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.onboarding-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast, 150ms) var(--ease-standard),
+    opacity var(--dur-fast, 150ms) var(--ease-standard);
+}
+
+.onboarding-back-btn:active {
+  transform: scale(0.97);
+}
+
+.onboarding-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-interactive);
+  overflow: hidden;
+}
+
+.onboarding-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  transform-origin: left center;
+  transition: transform var(--duration-normal, 260ms) var(--ease-standard);
+}
+
 .stats-hud {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);

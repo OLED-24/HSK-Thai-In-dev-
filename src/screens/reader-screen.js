@@ -81,7 +81,7 @@ export function createReaderScreen(options = {}) {
     if (!passage) {
       root.appendChild(
         createEmptyStateCard(
-          `ยังไม่มีบทอ่านระดับ HSK ${activeLevel}`,
+          `ยังไม่มีบทอ่านระดับ ${activeLevel === 7 ? 'HSK 7-9' : `HSK ${activeLevel}`}`,
           'ลองเลือกระดับ HSK อื่นด้านบนเพื่อฝึกอ่านได้เลย'
         )
       );

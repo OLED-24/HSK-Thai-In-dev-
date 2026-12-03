@@ -112,7 +112,40 @@ export function createTopBar({ themeController, eventBus, storage = null }) {
     });
   }
 
+  function setNavigationLocked(locked) {
+    const isLocked = Boolean(locked);
+    levelSelect.hidden = isLocked;
+    levelSelect.disabled = isLocked;
+    settingsLink.hidden = isLocked;
+    settingsLink.setAttribute('aria-hidden', String(isLocked));
+    if (isLocked) {
+      settingsLink.setAttribute('tabindex', '-1');
+      brand.setAttribute('tabindex', '-1');
+      brand.setAttribute('aria-disabled', 'true');
+    } else {
+      settingsLink.removeAttribute('tabindex');
+      brand.removeAttribute('tabindex');
+      brand.removeAttribute('aria-disabled');
+    }
+  }
+
+  brand.addEventListener('click', (e) => {
+    if (brand.getAttribute('aria-disabled') === 'true') {
+      e.preventDefault();
+    }
+  });
+
+  if (eventBus) {
+    eventBus.on('onboarding:lock', ({ locked }) => {
+      setNavigationLocked(locked);
+    });
+    eventBus.on('onboarding:complete', () => {
+      setNavigationLocked(false);
+    });
+  }
+
   actions.append(levelSelect, themeBtn, settingsLink);
   header.append(brand, actions);
+  header.setNavigationLocked = setNavigationLocked;
   return header;
 }
