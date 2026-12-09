@@ -6,7 +6,7 @@
  * - Uses event.waitUntil() for background stale-while-revalidate refresh and notifies clients on update.
  */
 
-const SW_CACHE_VERSION = '2026.12.09-v14';
+const SW_CACHE_VERSION = '2026.12.09-v15';
 const SHELL_CACHE = `hsk-thai-shell-${SW_CACHE_VERSION}`;
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 const DATA_CACHE = 'hsk-thai-data-v2';
@@ -140,7 +140,10 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
   );
 });
 
