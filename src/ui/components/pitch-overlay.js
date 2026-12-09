@@ -22,6 +22,16 @@ export function renderPitchOverlayCard(assessment) {
   wrap.className = 'pitch-overlay-card';
   wrap.dataset.testid = 'pitch-overlay-card';
 
+  if (!assessment || assessment.mode === 'unavailable') {
+    const msg = document.createElement('p');
+    msg.className = 'pitch-unavailable-msg';
+    msg.dataset.testid = 'pitch-unavailable-msg';
+    msg.setAttribute('role', 'status');
+    msg.textContent = assessment?.messageThai || 'ฟังไม่ชัด ลองอัดใหม่';
+    wrap.appendChild(msg);
+    return wrap;
+  }
+
   const header = document.createElement('div');
   header.className = 'pitch-header';
 
@@ -73,11 +83,13 @@ export function renderPitchOverlayCard(assessment) {
     refPath.setAttribute('class', 'pitch-curve-ref');
     svg.appendChild(refPath);
 
-    const userPath = document.createElementNS(ns, 'path');
-    userPath.setAttribute('d', pointsToSvgPath(syl.learnerCurve, xStart, segWidth, svgH));
-    userPath.setAttribute('class', 'pitch-curve-user');
-    userPath.style.stroke = syl.colorToken;
-    svg.appendChild(userPath);
+    if (Array.isArray(syl.learnerCurve) && syl.learnerCurve.length > 0) {
+      const userPath = document.createElementNS(ns, 'path');
+      userPath.setAttribute('d', pointsToSvgPath(syl.learnerCurve, xStart, segWidth, svgH));
+      userPath.setAttribute('class', 'pitch-curve-user');
+      userPath.style.stroke = syl.colorToken;
+      svg.appendChild(userPath);
+    }
   });
 
   // Per-syllable score chips
@@ -113,6 +125,14 @@ export function renderPitchOverlayCard(assessment) {
     sylGrid.appendChild(chip);
   }
 
-  wrap.append(header, svg, sylGrid);
+  const svgWrap = document.createElement('div');
+  svgWrap.className = 'pitch-svg-wrap';
+  const revealMask = document.createElement('div');
+  revealMask.className = 'pitch-reveal-mask';
+  revealMask.dataset.testid = 'pitch-reveal-mask';
+  revealMask.setAttribute('aria-hidden', 'true');
+  svgWrap.append(svg, revealMask);
+
+  wrap.append(header, svgWrap, sylGrid);
   return wrap;
 }

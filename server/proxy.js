@@ -10,12 +10,28 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
-const HOST = process.env.HOST || '0.0.0.0';
+
+/**
+ * Resolves bind host. Defaults to loopback (127.0.0.1) — including in production (NODE_ENV=production).
+ * Binding to 0.0.0.0 is allowed ONLY when explicitly requested via the HOST env var.
+ */
+export function resolveBindHost(env = process.env) {
+  if (env.HOST && String(env.HOST).trim()) {
+    return String(env.HOST).trim();
+  }
+  return '127.0.0.1';
+}
+
+const HOST = resolveBindHost(process.env);
 const MAX_DAILY_REQUESTS_PER_USER = Number(process.env.COACH_DAILY_LIMIT || 30);
+const MAX_RATE_BUCKETS = 10_000;
 const DEFAULT_CLAUDE_MODEL = 'claude-haiku-4-5-20251001';
+const SESSION_COOKIE_NAME = 'hf_session';
+const SESSION_SECRET = process.env.SESSION_SECRET || randomBytes(32).toString('hex');
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_LENGTH = 500;
 
@@ -47,19 +63,89 @@ const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.webmanifes
 
 /** @type {Map<string, { date: string, count: number }>} */
 const rateBuckets = new Map();
+let lastPrunedDate = '';
 
 function getTodayKey() {
   return new Date().toISOString().slice(0, 10);
 }
 
 /**
- * Resolves a server-trusted rate-limit key bound to client IP (never trusting client-spoofed x-learner-id alone).
+ * Creates a server-signed session token (`<id>.<hmac-sha256>`).
+ */
+export function createSessionToken(sessionId = randomBytes(16).toString('hex')) {
+  const cleanId = String(sessionId).replace(/[^a-zA-Z0-9_-]/g, '');
+  const sig = createHmac('sha256', SESSION_SECRET).update(cleanId).digest('hex');
+  return `${cleanId}.${sig}`;
+}
+
+/**
+ * Verifies a server-signed session token using constant-time comparison.
+ * Returns the verified session ID or null if missing/forged.
+ */
+export function verifySessionToken(token) {
+  if (typeof token !== 'string' || !token.includes('.')) return null;
+  const [id, sig] = token.split('.');
+  if (!id || !sig || sig.length !== 64) return null;
+  const expected = createHmac('sha256', SESSION_SECRET).update(id).digest('hex');
+  try {
+    const a = Buffer.from(sig, 'hex');
+    const b = Buffer.from(expected, 'hex');
+    if (a.length !== b.length) return null;
+    return timingSafeEqual(a, b) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function readSessionTokenFromReq(req) {
+  const cookieHeader = String(req.headers?.cookie || '');
+  for (const part of cookieHeader.split(';')) {
+    const [rawName, ...rest] = part.trim().split('=');
+    if (rawName === SESSION_COOKIE_NAME) {
+      return rest.join('=').trim();
+    }
+  }
+  const headerToken = req.headers?.['x-session-token'];
+  return typeof headerToken === 'string' ? headerToken.trim() : '';
+}
+
+/**
+ * Resolves a server-trusted rate-limit key bound to client IP plus verified server-signed session token.
+ * Never trusts client-spoofed x-learner-id headers.
  */
 export function resolveClientRateKey(req) {
   const trustProxy = process.env.TRUST_PROXY === 'true';
   const forwarded = trustProxy ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '';
   const ip = forwarded || req.socket?.remoteAddress || 'unknown-ip';
-  return `ip:${ip}`;
+  const verifiedSessionId = verifySessionToken(readSessionTokenFromReq(req));
+  return verifiedSessionId ? `ip:${ip}:sess:${verifiedSessionId}` : `ip:${ip}`;
+}
+
+function ensureSessionCookie(req, res) {
+  const existing = verifySessionToken(readSessionTokenFromReq(req));
+  if (existing) return;
+  const freshToken = createSessionToken();
+  res.setHeader(
+    'Set-Cookie',
+    `${SESSION_COOKIE_NAME}=${freshToken}; HttpOnly; SameSite=Lax; Path=/api`
+  );
+}
+
+/**
+ * Evicts expired (previous-day) rate-limit buckets and enforces MAX_RATE_BUCKETS cap.
+ */
+export function pruneRateBuckets(today = getTodayKey(), buckets = rateBuckets, maxEntries = MAX_RATE_BUCKETS) {
+  for (const [key, entry] of buckets.entries()) {
+    if (!entry || entry.date !== today) {
+      buckets.delete(key);
+    }
+  }
+  while (buckets.size > maxEntries) {
+    const oldestKey = buckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    buckets.delete(oldestKey);
+  }
+  return buckets.size;
 }
 
 /**
@@ -81,6 +167,10 @@ function verifyCoachAuth(req) {
 
 function checkRateLimit(userKey) {
   const today = getTodayKey();
+  if (lastPrunedDate !== today || rateBuckets.size >= MAX_RATE_BUCKETS) {
+    pruneRateBuckets(today);
+    lastPrunedDate = today;
+  }
   const bucket = rateBuckets.get(userKey);
   if (!bucket || bucket.date !== today) {
     rateBuckets.set(userKey, { date: today, count: 1 });
@@ -171,6 +261,7 @@ async function handleCoachChat(req, res) {
     return sendJson(res, 401, { error: auth.error, code: 'UNAUTHORIZED' });
   }
 
+  ensureSessionCookie(req, res);
   const userKey = resolveClientRateKey(req);
   const quota = checkRateLimit(`chat:${userKey}`);
   if (!quota.allowed) {
@@ -252,6 +343,7 @@ async function handlePronunciation(req, res) {
     return sendJson(res, 401, { error: auth.error, code: 'UNAUTHORIZED' });
   }
 
+  ensureSessionCookie(req, res);
   const userKey = resolveClientRateKey(req);
   const quota = checkRateLimit(`pron:${userKey}`);
   if (!quota.allowed) {
@@ -292,6 +384,8 @@ async function handlePronunciation(req, res) {
       })
     ).toString('base64');
 
+    // Privacy guarantee (PDPA): learner audio is kept strictly in transient RAM for this single
+    // upstream Azure Speech request — it is NEVER written to disk and NEVER logged.
     const audioBytes = Buffer.from(body.audioBase64 || '', 'base64');
     const url = `https://${azureRegion}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=zh-CN`;
 

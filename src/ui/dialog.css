@@ -1,0 +1,165 @@
+/* Reusable accessible modal dialog — tokens only, transform & opacity only */
+
+.hf-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: var(--backdrop-scrim);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.hf-dialog-backdrop.is-open {
+  opacity: 1;
+}
+
+.hf-dialog-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-exit);
+}
+
+.hf-dialog-card {
+  width: min(100%, 400px);
+  max-height: calc(100dvh - var(--space-7));
+  overflow-y: auto;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-normal) var(--ease-standard),
+    transform var(--duration-normal) var(--ease-spring);
+}
+
+.hf-dialog-backdrop.is-open .hf-dialog-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hf-dialog-backdrop.is-closing .hf-dialog-card {
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity var(--duration-fast) var(--ease-exit),
+    transform var(--duration-fast) var(--ease-exit);
+}
+
+.hf-dialog-card:focus {
+  outline: none;
+}
+
+.hf-dialog-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-h2-size);
+  line-height: var(--font-h2-lh);
+  color: var(--text-primary);
+}
+
+.hf-dialog-body {
+  font-size: var(--font-body-size);
+  line-height: var(--line-height-thai);
+  color: var(--text-secondary);
+}
+
+.hf-dialog-body p {
+  margin: 0;
+}
+
+.hf-dialog-bullets {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hf-dialog-bullets li {
+  line-height: var(--line-height-thai);
+}
+
+.hf-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.hf-dialog-btn {
+  flex: 1 1 120px;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--font-body-size);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform var(--duration-press) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.hf-dialog-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.hf-dialog-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.hf-dialog-btn--decline {
+  background: var(--bg-interactive);
+  color: var(--text-primary);
+}
+
+.hf-dialog-btn--accept {
+  background: var(--accent-gradient);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+
+.hf-dialog-btn--danger {
+  background: var(--status-danger);
+  color: var(--color-text);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-dialog-backdrop,
+  .hf-dialog-backdrop.is-closing {
+    transition: opacity 100ms linear;
+  }
+
+  .hf-dialog-card,
+  .hf-dialog-backdrop.is-open .hf-dialog-card,
+  .hf-dialog-backdrop.is-closing .hf-dialog-card {
+    transform: none;
+    transition: opacity 100ms linear;
+  }
+}
+
+:root[data-reduced-motion="true"] .hf-dialog-backdrop,
+:root[data-reduced-motion="true"] .hf-dialog-backdrop.is-closing {
+  transition: opacity 100ms linear;
+}
+
+:root[data-reduced-motion="true"] .hf-dialog-card,
+:root[data-reduced-motion="true"] .hf-dialog-backdrop.is-open .hf-dialog-card,
+:root[data-reduced-motion="true"] .hf-dialog-backdrop.is-closing .hf-dialog-card {
+  transform: none;
+  transition: opacity 100ms linear;
+}

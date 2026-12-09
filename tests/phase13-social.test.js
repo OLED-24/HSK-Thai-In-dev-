@@ -21,18 +21,20 @@ test('phase13 leagues: join league, accurate-recall XP updates rank, and manage 
 
   const initial = await getSocialState(storage);
   assert.equal(initial.joinedLeague, false);
+  assert.equal(initial.friends.length, 0);
+  assert.equal(initial.friendCode, undefined);
 
   const joined = await joinWeeklyLeague(storage, 'PimGenZ');
   assert.equal(joined.joinedLeague, true);
   assert.equal(joined.displayName, 'PimGenZ');
 
-  const boardLow = buildLeaderboard({ socialState: joined, userXp: 100, userStreak: 2 });
-  const boardHigh = buildLeaderboard({ socialState: joined, userXp: 600, userStreak: 10 });
-  assert.ok(boardLow.selfRank > boardHigh.selfRank, 'Higher accurate-recall XP should improve rank');
-  assert.equal(boardHigh.selfRank, 1);
-
   const added = await addFriend(storage, { displayName: 'BestieCN', xp: 300 });
   assert.ok(added.state.friends.some((f) => f.displayName === 'BestieCN'));
+
+  const boardLow = buildLeaderboard({ socialState: added.state, userXp: 100, userStreak: 2 });
+  const boardHigh = buildLeaderboard({ socialState: added.state, userXp: 600, userStreak: 10 });
+  assert.ok(boardLow.selfRank > boardHigh.selfRank, 'Higher accurate-recall XP should improve rank');
+  assert.equal(boardHigh.selfRank, 1);
 
   const afterRemove = await removeFriend(storage, added.friend.id);
   assert.equal(afterRemove.friends.some((f) => f.id === added.friend.id), false);

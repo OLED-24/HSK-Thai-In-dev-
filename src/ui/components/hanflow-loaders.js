@@ -1,0 +1,248 @@
+/**
+ * HanFlow Enso Loader, Ink Progress bar, and Water-Wave Streak Icon.
+ * Split from hanflow-brand.js to keep every module under ~300 lines.
+ */
+
+import { prefersReducedMotion } from '../motion.js';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+export const ENSO_GLYPHS = Object.freeze(['你', '好', '学', '汉', '流']);
+
+let loaderUidCounter = 0;
+function nextLoaderUid(prefix) {
+  loaderUidCounter += 1;
+  return `${prefix}-${loaderUidCounter}`;
+}
+
+/**
+ * Creates the HanFlow Enso Loader (SVG + CSS + cycling HSK glyphs).
+ */
+export function createEnsoLoader({
+  label = 'กำลังโหลด',
+  state = 'loading',
+  errorMessage = '',
+  onRetry = null,
+  delayMs = 300,
+  slowThresholdMs = 10000,
+  size = 96,
+  useBrushFilter = false
+} = {}) {
+  const wrap = document.createElement('div');
+  wrap.className = `enso-loader${state === 'error' || state === 'offline' ? ' is-error' : ''}`;
+  wrap.dataset.testid = 'enso-loader';
+  wrap.dataset.state = state;
+  wrap.setAttribute('role', state === 'error' || state === 'offline' ? 'alert' : 'status');
+  wrap.setAttribute('aria-label', errorMessage || label);
+
+  const gradId = nextLoaderUid('gE');
+  const filterId = nextLoaderUid('enso-brush');
+
+  const stage = document.createElement('div');
+  stage.className = 'enso-stage';
+  stage.style.width = `${size}px`;
+  stage.style.height = `${size}px`;
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('class', 'enso-svg');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const defs = document.createElementNS(SVG_NS, 'defs');
+  const grad = document.createElementNS(SVG_NS, 'linearGradient');
+  grad.setAttribute('id', gradId);
+  grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+  grad.setAttribute('x1', '10');
+  grad.setAttribute('y1', '10');
+  grad.setAttribute('x2', '90');
+  grad.setAttribute('y2', '90');
+
+  const st1 = document.createElementNS(SVG_NS, 'stop');
+  st1.setAttribute('offset', '0');
+  st1.setAttribute('stop-color', '#A855F7');
+  const st2 = document.createElementNS(SVG_NS, 'stop');
+  st2.setAttribute('offset', '1');
+  st2.setAttribute('stop-color', '#22D3EE');
+  grad.append(st1, st2);
+  defs.appendChild(grad);
+
+  if (useBrushFilter) {
+    const flt = document.createElementNS(SVG_NS, 'filter');
+    flt.setAttribute('id', filterId);
+    const turb = document.createElementNS(SVG_NS, 'feTurbulence');
+    turb.setAttribute('type', 'fractalNoise');
+    turb.setAttribute('baseFrequency', '.035 .07');
+    turb.setAttribute('numOctaves', '3');
+    turb.setAttribute('seed', '7');
+    const disp = document.createElementNS(SVG_NS, 'feDisplacementMap');
+    disp.setAttribute('in', 'SourceGraphic');
+    disp.setAttribute('scale', '8');
+    flt.append(turb, disp);
+    defs.appendChild(flt);
+  }
+
+  svg.appendChild(defs);
+
+  const circle = document.createElementNS(SVG_NS, 'circle');
+  circle.setAttribute('cx', '50');
+  circle.setAttribute('cy', '50');
+  circle.setAttribute('r', '40');
+  circle.setAttribute('pathLength', '100');
+  circle.setAttribute('fill', 'none');
+  circle.setAttribute('stroke', state === 'error' || state === 'offline' ? 'var(--color-seal, #FF3B5C)' : `url(#${gradId})`);
+  circle.setAttribute('stroke-width', '9');
+  circle.setAttribute('stroke-linecap', 'round');
+  circle.setAttribute('stroke-dasharray', state === 'error' || state === 'offline' ? '78 100' : '6 100');
+  circle.setAttribute('class', 'enso-circle');
+  if (useBrushFilter) {
+    circle.setAttribute('filter', `url(#${filterId})`);
+  }
+  svg.appendChild(circle);
+
+  const glyphEl = document.createElement('span');
+  glyphEl.className = 'enso-glyph';
+  glyphEl.lang = 'zh-CN';
+  glyphEl.setAttribute('aria-hidden', 'true');
+  glyphEl.textContent = state === 'error' || state === 'offline' ? '!' : ENSO_GLYPHS[0];
+
+  stage.append(svg, glyphEl);
+
+  const caption = document.createElement('p');
+  caption.className = 'enso-caption';
+  caption.textContent = errorMessage || label;
+
+  wrap.append(stage, caption);
+
+  let retryBtn = null;
+  function attachRetry() {
+    if (retryBtn || typeof onRetry !== 'function') return;
+    retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'primary-action-btn enso-retry-btn';
+    retryBtn.textContent = 'ลองใหม่อีกครั้ง';
+    retryBtn.addEventListener('click', onRetry);
+    wrap.appendChild(retryBtn);
+  }
+
+  let delayTimer = null;
+  let slowTimer = null;
+  let glyphTimer = null;
+  let glyphIdx = 0;
+
+  if (state === 'error' || state === 'offline') {
+    attachRetry();
+  } else {
+    if (delayMs > 0) {
+      wrap.classList.add('is-delayed');
+      delayTimer = setTimeout(() => {
+        wrap.classList.remove('is-delayed');
+      }, delayMs);
+    }
+
+    if (!prefersReducedMotion() && typeof setInterval === 'function') {
+      glyphTimer = setInterval(() => {
+        if (typeof document !== 'undefined' && !document.body?.contains(wrap)) {
+          clearInterval(glyphTimer);
+          return;
+        }
+        glyphEl.classList.add('is-fading');
+        setTimeout(() => {
+          glyphIdx = (glyphIdx + 1) % ENSO_GLYPHS.length;
+          glyphEl.textContent = ENSO_GLYPHS[glyphIdx];
+          glyphEl.classList.remove('is-fading');
+        }, 125);
+      }, 900);
+    }
+
+    if (slowThresholdMs > 0 && typeof setTimeout === 'function') {
+      slowTimer = setTimeout(() => {
+        if (typeof document !== 'undefined' && !document.body?.contains(wrap)) return;
+        caption.textContent = 'ใช้เวลานานกว่าปกติ';
+        attachRetry();
+      }, slowThresholdMs);
+    }
+  }
+
+  function destroy() {
+    if (delayTimer) clearTimeout(delayTimer);
+    if (slowTimer) clearTimeout(slowTimer);
+    if (glyphTimer) clearInterval(glyphTimer);
+  }
+
+  wrap._destroyEnso = destroy;
+  return wrap;
+}
+
+/**
+ * Creates the HanFlow Ink Progress bar (0%-100%).
+ */
+export function createInkProgress({ value = 0, label = 'กำลังดาวน์โหลด...' } = {}) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ink-progress';
+  wrap.dataset.testid = 'ink-progress';
+
+  const header = document.createElement('div');
+  header.className = 'ink-progress-header';
+
+  const labelEl = document.createElement('span');
+  labelEl.className = 'ink-progress-label';
+  labelEl.textContent = label;
+
+  const pctEl = document.createElement('span');
+  pctEl.className = 'ink-progress-pct';
+  header.append(labelEl, pctEl);
+
+  const track = document.createElement('div');
+  track.className = 'ink-progress-track';
+  track.setAttribute('role', 'progressbar');
+  track.setAttribute('aria-valuemin', '0');
+  track.setAttribute('aria-valuemax', '100');
+
+  const fill = document.createElement('div');
+  fill.className = 'ink-progress-fill';
+
+  track.appendChild(fill);
+  wrap.append(header, track);
+
+  function setValue(nextVal, nextLabel) {
+    const clamped = Math.max(0, Math.min(100, Math.round(Number(nextVal) || 0)));
+    track.setAttribute('aria-valuenow', String(clamped));
+    pctEl.textContent = `${clamped}%`;
+    fill.style.width = `${clamped}%`;
+    if (typeof nextLabel === 'string') {
+      labelEl.textContent = nextLabel;
+    }
+  }
+
+  setValue(value, label);
+  return { element: wrap, setValue };
+}
+
+/**
+ * Creates the HanFlow Water-Wave / Droplet Streak Icon.
+ */
+export function createWaterStreakIcon(tier = 0) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 28 28');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'streak-wave-icon');
+  svg.dataset.tier = String(tier);
+
+  const droplet = document.createElementNS(SVG_NS, 'path');
+  droplet.setAttribute(
+    'd',
+    'M14 3.2C14 3.2 6.5 11.4 6.5 16.8C6.5 21 9.9 24.4 14 24.4C18.1 24.4 21.5 21 21.5 16.8C21.5 11.4 14 3.2 14 3.2Z'
+  );
+  droplet.setAttribute('fill', 'var(--color-accent, #FF3B5C)');
+  droplet.setAttribute('fill-opacity', tier >= 2 ? '0.96' : '0.82');
+
+  const wave = document.createElementNS(SVG_NS, 'path');
+  wave.setAttribute('d', 'M9.5 17.4C11.2 15.8 12.8 15.8 14.3 17.2C15.8 18.5 17.2 18.5 18.7 17');
+  wave.setAttribute('stroke', 'var(--color-bg, #0B0F1A)');
+  wave.setAttribute('stroke-width', '2.1');
+  wave.setAttribute('stroke-linecap', 'round');
+
+  svg.append(droplet, wave);
+  return svg;
+}

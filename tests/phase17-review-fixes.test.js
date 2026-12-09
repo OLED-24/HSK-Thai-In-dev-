@@ -10,8 +10,12 @@ import {
 } from '../src/core/content.js';
 import {
   createAppServer,
+  createSessionToken,
+  pruneRateBuckets,
+  resolveBindHost,
   resolveClientRateKey,
-  validateCoachPayload
+  validateCoachPayload,
+  verifySessionToken
 } from '../server/proxy.js';
 import { buildLeaderboard, createInitialSocialState } from '../src/core/social.js';
 import { HSK_LEVELS, VOCAB_SOURCE_METADATA } from '../src/core/curriculum.js';
@@ -115,6 +119,36 @@ test('server proxy: malformed URL returns 400 instead of crashing and coach vali
   });
   assert.equal(keyA, keyB);
 
+  // Server-signed session token binds key to IP + verified session; forged token is ignored
+  const signedTok = createSessionToken('sess_abc');
+  assert.equal(verifySessionToken(signedTok), 'sess_abc');
+  assert.equal(verifySessionToken('sess_abc.' + '0'.repeat(64)), null);
+  const keyWithSession = resolveClientRateKey({
+    headers: { cookie: `hf_session=${signedTok}` },
+    socket: { remoteAddress: '127.0.0.1' }
+  });
+  const keyWithForged = resolveClientRateKey({
+    headers: { cookie: `hf_session=sess_abc.${'0'.repeat(64)}` },
+    socket: { remoteAddress: '127.0.0.1' }
+  });
+  assert.ok(keyWithSession.includes(':sess:sess_abc'));
+  assert.equal(keyWithForged, keyA);
+
+  // Rate-limit bucket eviction removes previous days and enforces max size
+  const buckets = new Map([
+    ['old-1', { date: '2026-01-01', count: 5 }],
+    ['today-1', { date: '2026-12-09', count: 1 }],
+    ['today-2', { date: '2026-12-09', count: 2 }],
+    ['today-3', { date: '2026-12-09', count: 3 }]
+  ]);
+  pruneRateBuckets('2026-12-09', buckets, 2);
+  assert.equal(buckets.has('old-1'), false);
+  assert.equal(buckets.size, 2);
+
+  // Host defaults to 127.0.0.1 in production; 0.0.0.0 only via HOST env var
+  assert.equal(resolveBindHost({ NODE_ENV: 'production' }), '127.0.0.1');
+  assert.equal(resolveBindHost({ NODE_ENV: 'production', HOST: '0.0.0.0' }), '0.0.0.0');
+
   // Live server test for malformed percent-encoding URL
   const server = createAppServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -139,13 +173,14 @@ test('server proxy: malformed URL returns 400 instead of crashing and coach vali
   }
 });
 
-test('social & curriculum: simulated peers are explicitly labeled and curriculum exposes source metadata', () => {
+test('social & curriculum: no fabricated peers or demo friends and curriculum exposes source metadata', () => {
   const state = createInitialSocialState();
+  assert.equal(state.friends.length, 0);
+  assert.equal(state.friendCode, undefined);
   state.joinedLeague = true;
   const board = buildLeaderboard({ socialState: state, userXp: 100 });
   const nonSelfRows = board.rows.filter((r) => !r.isSelf);
-  assert.ok(nonSelfRows.length > 0);
-  assert.ok(nonSelfRows.every((r) => r.isSimulated === true));
+  assert.equal(nonSelfRows.length, 0);
 
   assert.ok(VOCAB_SOURCE_METADATA.referenceStandard.includes('2021'));
   assert.ok(HSK_LEVELS.every((lvl) => typeof lvl.confidenceLevel === 'string' && lvl.wordCount > 0));

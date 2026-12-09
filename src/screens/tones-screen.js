@@ -16,6 +16,7 @@ import {
   getWeakTonePairs
 } from '../core/tone-drill.js';
 import { createToneContoursGrid } from '../ui/components/tone-contours.js';
+import { setIconLabel } from '../ui/components/icons.js';
 import {
   createLoadingCard,
   createEmptyStateCard,
@@ -128,10 +129,10 @@ export function createTonesScreen(options = {}) {
     listenBtn.className = 'drill-listen-btn';
     listenBtn.dataset.testid = 'tone-listen-btn';
     listenBtn.dataset.sfx = 'none';
-    listenBtn.textContent = '🔊 ฟังเสียงคำศัพท์';
+    setIconLabel(listenBtn, 'speaker', 'ฟังเสียงคำศัพท์');
     listenBtn.addEventListener('click', () => {
       const res = speech.speak(q.targetWord.hanzi.simplified, `tone-q-${qIndex}`);
-      listenBtn.textContent = res.isSlow ? '🐢 เล่นช้าลง' : '🔊 ฟังเสียงคำศัพท์';
+      setIconLabel(listenBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'เล่นช้าลง' : 'ฟังเสียงคำศัพท์');
     });
 
     const subHint = document.createElement('span');

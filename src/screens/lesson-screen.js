@@ -20,6 +20,8 @@ import {
   recordExerciseOutcomeToLog
 } from '../core/lesson-engine.js';
 import { renderExerciseInteractive } from '../ui/components/exercise-views.js';
+import { showDialog } from '../ui/components/dialog.js';
+import { setIconLabel } from '../ui/components/icons.js';
 import {
   createLoadingCard,
   createEmptyStateCard,
@@ -57,6 +59,21 @@ export function createLessonScreen(options = {}) {
   exitLink.dataset.testid = 'lesson-exit-btn';
   exitLink.setAttribute('aria-label', 'ออกจากบทเรียนกลับหน้าแรก');
   exitLink.textContent = '✕ ออก';
+  exitLink.addEventListener('click', async (event) => {
+    const inProgress = Boolean(session && !session.finished && (session.cursor > 0 || pendingGrade));
+    if (!inProgress) return;
+    event.preventDefault();
+    const confirmed = await showDialog({
+      title: 'ออกจากบทเรียนกลางคัน?',
+      body: 'หากออกตอนนี้ ความคืบหน้าของบทเรียนรอบนี้จะยังไม่ถูกบันทึกว่าจบ',
+      accept: 'ออกเลย',
+      decline: 'เรียนต่อ',
+      tone: 'danger'
+    });
+    if (confirmed && !destroyed && typeof window !== 'undefined') {
+      window.location.hash = '#/home';
+    }
+  });
 
   const track = document.createElement('div');
   track.className = 'lesson-progress-track';
@@ -69,7 +86,13 @@ export function createLessonScreen(options = {}) {
   counterEl.dataset.testid = 'lesson-counter';
   counterEl.textContent = '0/0';
 
-  header.append(exitLink, track, counterEl);
+  const comboPill = document.createElement('span');
+  comboPill.className = 'lesson-combo-pill';
+  comboPill.dataset.testid = 'lesson-combo-pill';
+  comboPill.setAttribute('role', 'status');
+  comboPill.hidden = true;
+
+  header.append(exitLink, track, counterEl, comboPill);
 
   const stage = document.createElement('div');
   stage.className = 'lesson-screen';
@@ -82,14 +105,41 @@ export function createLessonScreen(options = {}) {
   let pendingGrade = null;
   let completionReward = null;
   let celebrationTimer = null;
+  let comboCount = 0;
   let destroyed = false;
 
-  function syncProgress() {
+  function syncProgress(pop = false) {
     if (!session) return;
     const total = Math.max(session.queue.length, 1);
     const done = Math.min(session.cursor, total);
     fill.style.setProperty('--lesson-progress', String(done / total));
     counterEl.textContent = `${Math.min(session.cursor + 1, total)}/${total}`;
+    if (pop && !prefersReducedMotion()) {
+      track.classList.remove('is-popping');
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => track.classList.add('is-popping'));
+      } else {
+        track.classList.add('is-popping');
+      }
+    }
+  }
+
+  function syncComboPill() {
+    if (comboCount >= 2) {
+      comboPill.hidden = false;
+      comboPill.textContent = `ต่อเนื่อง x${comboCount}`;
+      if (!prefersReducedMotion()) {
+        comboPill.classList.remove('is-popping');
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => comboPill.classList.add('is-popping'));
+        } else {
+          comboPill.classList.add('is-popping');
+        }
+      }
+    } else {
+      comboPill.hidden = true;
+      comboPill.textContent = '';
+    }
   }
 
   async function handleSubmitAnswer(userAnswer) {
@@ -97,6 +147,7 @@ export function createLessonScreen(options = {}) {
     const currentItem = session.queue[session.cursor];
     const { grade, session: nextSession } = answerCurrentExercise(session, userAnswer);
     pendingGrade = { grade, nextSession };
+    comboCount = grade.correct ? comboCount + 1 : 0;
 
     triggerHaptic(grade.correct ? 10 : 20, { reducedMotion: prefersReducedMotion() });
     if (sfx) {
@@ -110,7 +161,17 @@ export function createLessonScreen(options = {}) {
     });
 
     if (destroyed) return;
+    syncComboPill();
+    syncProgress(grade.correct);
     renderCurrentStep();
+
+    const stepCard = stage.querySelector?.('.lesson-step-card');
+    if (stepCard) {
+      stepCard.classList.add(grade.correct ? 'is-correct-bounce' : 'is-wrong-shake');
+    }
+    if (grade.correct) {
+      launchCelebrationBurst(stage, { count: 10, durationMs: 280 });
+    }
   }
 
   function renderFeedbackBar() {
@@ -185,7 +246,7 @@ export function createLessonScreen(options = {}) {
     const streakSpan = document.createElement('div');
     streakSpan.className = 'sub-meaning';
     const streakDays = completionReward ? completionReward.state.streakDays : 1;
-    streakSpan.textContent = `ปลดล็อกด่านถัดไปแล้ว! · สตรีค ${streakDays} วัน 🔥`;
+    setIconLabel(streakSpan, 'flame', `ปลดล็อกด่านถัดไปแล้ว! · สตรีค ${streakDays} วัน`, 16);
     celText.append(xpTicker, streakSpan);
 
     const skipBtn = document.createElement('button');

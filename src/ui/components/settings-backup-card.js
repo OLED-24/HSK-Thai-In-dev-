@@ -9,6 +9,8 @@ import {
   downloadOfflineVocabPacks
 } from '../../core/backup.js';
 import { createInkProgress } from './hanflow-brand.js';
+import { showDialog } from './dialog.js';
+import { setIconLabel } from './icons.js';
 
 export function createSettingsBackupCard({ storage, eventBus = null }) {
   const card = document.createElement('div');
@@ -37,7 +39,7 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
   exportBtn.type = 'button';
   exportBtn.className = 'secondary-btn';
   exportBtn.dataset.testid = 'export-backup-btn';
-  exportBtn.textContent = '⬇ ส่งออกไฟล์ .json';
+  setIconLabel(exportBtn, 'download', 'ส่งออกไฟล์ .json');
 
   const importInput = document.createElement('input');
   importInput.type = 'file';
@@ -49,13 +51,13 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
   importBtn.type = 'button';
   importBtn.className = 'secondary-btn';
   importBtn.dataset.testid = 'import-backup-btn';
-  importBtn.textContent = '⬆ นำเข้าไฟล์ .json';
+  setIconLabel(importBtn, 'upload', 'นำเข้าไฟล์ .json');
 
   const offlineBtn = document.createElement('button');
   offlineBtn.type = 'button';
   offlineBtn.className = 'primary-action-btn';
   offlineBtn.dataset.testid = 'download-offline-packs-btn';
-  offlineBtn.textContent = '📦 ดาวน์โหลดคำศัพท์ HSK 2–9 ไว้ออฟไลน์';
+  setIconLabel(offlineBtn, 'package', 'ดาวน์โหลดคำศัพท์ HSK 2–9 ไว้ออฟไลน์');
 
   async function refreshOfflineStatus() {
     try {
@@ -102,6 +104,17 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
   importInput.addEventListener('change', async () => {
     const file = importInput.files && importInput.files[0];
     if (!file) return;
+    const confirmed = await showDialog({
+      title: 'นำเข้าข้อมูลสำรอง?',
+      body: 'การนำเข้าจะเขียนทับการตั้งค่าปัจจุบันและรวมประวัติการทบทวนจากไฟล์ที่เลือก',
+      accept: 'นำเข้าข้อมูล',
+      decline: 'ยกเลิก',
+      tone: 'danger'
+    });
+    if (!confirmed) {
+      importInput.value = '';
+      return;
+    }
     try {
       const text = await file.text();
       const result = await importProgressSnapshot(storage, text);
@@ -135,7 +148,7 @@ export function createSettingsBackupCard({ storage, eventBus = null }) {
       clearInterval(progressTimer);
       inkProgress.element.hidden = true;
       statusText.textContent = `ดาวน์โหลดไม่สำเร็จ: ${err.message}`;
-      offlineBtn.textContent = '📦 ลองดาวน์โหลดแพ็กออฟไลน์อีกครั้ง';
+      setIconLabel(offlineBtn, 'package', 'ลองดาวน์โหลดแพ็กออฟไลน์อีกครั้ง');
     } finally {
       offlineBtn.disabled = false;
     }

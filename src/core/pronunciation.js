@@ -1,9 +1,13 @@
 /**
  * Phase 12 Syllable-Level Tone Scoring & Pitch Contour Overlay Engine.
- * Supports server-side Azure Pronunciation Assessment proxy with local pitch-curve analysis fallback.
+ * Uses server-side Azure Pronunciation Assessment proxy when configured,
+ * or real on-device YIN pitch extraction (never synthetic/fabricated curves).
  */
 
 import { tokenizePinyin } from './tones.js';
+import { extractSyllableContoursFromPCM } from './pitch-extractor.js';
+
+export const UNAVAILABLE_MESSAGE_THAI = 'ฟังไม่ชัด ลองอัดใหม่';
 
 /**
  * Normalized 5-point Chao tone reference contours on [0..1] pitch scale.
@@ -47,25 +51,26 @@ function feedbackForScore(score, tone) {
   return `โทนเสียงที่ ${tone} ยังคลาดเคลื่อน ลองฟังเสียงต้นแบบแล้วออกเสียงตาม`;
 }
 
-/**
- * Generates a realistic learner pitch contour when running local/simulated analysis.
- */
-export function synthesizeLearnerCurve(refCurve, seed = 1) {
-  return refCurve.map((val, idx) => {
-    const jitter = Math.sin((idx + 1) * (seed + 1.3)) * 0.09;
-    return Math.max(0.05, Math.min(0.95, Number((val + jitter).toFixed(3))));
-  });
+function hasValidCurves(curves, expectedCount) {
+  return (
+    Array.isArray(curves) &&
+    curves.length === expectedCount &&
+    curves.every((c) => Array.isArray(c) && c.length === 5 && c.every((v) => typeof v === 'number' && Number.isFinite(v)))
+  );
 }
 
 /**
  * Scores pronunciation per syllable via /api/coach/pronunciation (Azure proxy)
- * or local pitch-contour comparison when offline/unconfigured.
+ * or real on-device pitch-contour extraction from PCM audio.
+ * Never fabricates a learner curve or score when audio is missing, silent, or unvoiced.
  */
 export async function assessPronunciation({
   targetHanzi,
   pinyinMarks,
   pinyinNumbers,
   learnerCurves = null,
+  pcmSamples = null,
+  sampleRate = 16000,
   audioBase64 = '',
   proxyUrl = '/api/coach/pronunciation',
   fetcher = globalThis.fetch
@@ -93,22 +98,43 @@ export async function assessPronunciation({
         }
       }
     } catch {
-      // Fall back cleanly to local pitch curve scoring
+      // Fall back cleanly to real on-device pitch extraction if PCM audio is available
     }
+  }
+
+  let resolvedCurves = hasValidCurves(learnerCurves, tokens.length) ? learnerCurves : null;
+  if (!resolvedCurves && pcmSamples && tokens.length > 0) {
+    const extracted = extractSyllableContoursFromPCM(pcmSamples, sampleRate, tokens.length);
+    if (hasValidCurves(extracted, tokens.length)) {
+      resolvedCurves = extracted;
+    }
+  }
+
+  const hasAzureScores =
+    mode === 'azure-proxy' &&
+    Array.isArray(azureSyllableScores) &&
+    azureSyllableScores.some((s) => typeof s === 'number' && Number.isFinite(s));
+
+  if (!hasAzureScores && !resolvedCurves) {
+    return {
+      mode: 'unavailable',
+      overallScore: null,
+      messageThai: UNAVAILABLE_MESSAGE_THAI,
+      syllables: []
+    };
   }
 
   const syllables = tokens.map((tok, idx) => {
     const refCurve = REFERENCE_CONTOURS[tok.tone] || REFERENCE_CONTOURS[5];
-    const learnerCurve =
-      Array.isArray(learnerCurves?.[idx]) && learnerCurves[idx].length === refCurve.length
-        ? learnerCurves[idx]
-        : synthesizeLearnerCurve(refCurve, idx + 1);
-
+    const learnerCurve = resolvedCurves ? resolvedCurves[idx] : null;
     const azureScore = azureSyllableScores?.[idx];
+
     const score =
       typeof azureScore === 'number' && Number.isFinite(azureScore)
         ? Math.round(azureScore)
-        : scorePitchCurve(refCurve, learnerCurve);
+        : learnerCurve
+          ? scorePitchCurve(refCurve, learnerCurve)
+          : 0;
 
     return {
       char: chars[idx] || tok.syllable,

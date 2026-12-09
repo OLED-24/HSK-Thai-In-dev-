@@ -3,6 +3,8 @@
  * multiple_choice, listening_choice, type_pinyin, sentence_order, and match_pairs.
  */
 
+import { setIconLabel } from './icons.js';
+
 export function renderExerciseInteractive({ exercise, speech, locked, onSubmit }) {
   const container = document.createElement('div');
   container.className = 'lesson-step-card';
@@ -21,10 +23,10 @@ export function renderExerciseInteractive({ exercise, speech, locked, onSubmit }
       listenBtn.type = 'button';
       listenBtn.className = 'drill-listen-btn';
       listenBtn.dataset.testid = 'lesson-listen-btn';
-      listenBtn.textContent = '🔊 ฟังเสียง';
+      setIconLabel(listenBtn, 'speaker', 'ฟังเสียง');
       listenBtn.addEventListener('click', () => {
         const res = speech.speak(exercise.audioText, `ex-audio-${exercise.id}`);
-        listenBtn.textContent = res.isSlow ? '🐢 เล่นช้า' : '🔊 ฟังเสียง';
+        setIconLabel(listenBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'เล่นช้า' : 'ฟังเสียง');
       });
       listenWrap.appendChild(listenBtn);
       container.appendChild(listenWrap);

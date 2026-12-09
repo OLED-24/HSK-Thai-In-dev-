@@ -7,6 +7,7 @@ import { Rating } from '../../core/scheduler.js';
 import { formatNextDueThai, buildClozePrompt } from '../../core/deck.js';
 import { deriveToneNumber } from '../../core/tones.js';
 import { createRubyHanzi, createTonePinyinChips } from './ruby-pinyin.js';
+import { createIcon, setIconLabel } from './icons.js';
 
 const RATING_LABELS = Object.freeze([
   { rating: Rating.Again, label: 'ลืม' },
@@ -79,7 +80,7 @@ export function createFlashcardElement({
     frontAudioBtn.className = 'audio-btn';
     frontAudioBtn.dataset.testid = 'front-audio-btn';
     frontAudioBtn.dataset.sfx = 'none';
-    frontAudioBtn.textContent = '🔊 ฟังเสียง';
+    setIconLabel(frontAudioBtn, 'speaker', 'ฟังเสียง');
     frontAudioBtn.setAttribute(
       'aria-label',
       studyMode === 'cloze'
@@ -89,7 +90,7 @@ export function createFlashcardElement({
     frontAudioBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const res = onSpeakWord();
-      frontAudioBtn.textContent = res.isSlow ? '🐢 เล่นช้า' : '🔊 ฟังเสียง';
+      setIconLabel(frontAudioBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'เล่นช้า' : 'ฟังเสียง');
     });
     frontMeta.appendChild(frontAudioBtn);
   }
@@ -120,12 +121,12 @@ export function createFlashcardElement({
     heroAudioBtn.className = 'audio-hero-btn';
     heroAudioBtn.dataset.testid = 'audio-only-play-btn';
     heroAudioBtn.dataset.sfx = 'none';
-    heroAudioBtn.textContent = '🔊 กดเพื่อฟังเสียง';
+    setIconLabel(heroAudioBtn, 'speaker', 'กดเพื่อฟังเสียง');
     heroAudioBtn.setAttribute('aria-label', 'ฟังเสียงคำศัพท์ แตะซ้ำเพื่อฟังช้าลง');
     heroAudioBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const res = onSpeakWord();
-      heroAudioBtn.textContent = res.isSlow ? '🐢 เล่นช้าอีกครั้ง' : '🔊 ฟังเสียงอีกครั้ง';
+      setIconLabel(heroAudioBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'เล่นช้าอีกครั้ง' : 'ฟังเสียงอีกครั้ง');
     });
 
     const audioSub = document.createElement('p');
@@ -226,11 +227,11 @@ export function createFlashcardElement({
   backAudioBtn.className = 'audio-btn';
   backAudioBtn.dataset.testid = 'back-audio-btn';
   backAudioBtn.dataset.sfx = 'none';
-  backAudioBtn.textContent = '🔊';
+  backAudioBtn.appendChild(createIcon('speaker', { size: 18 }));
   backAudioBtn.setAttribute('aria-label', `ฟังเสียงคำว่า ${word.hanzi.simplified}`);
   backAudioBtn.addEventListener('click', () => {
     const res = onSpeakWord();
-    backAudioBtn.textContent = res.isSlow ? '🐢' : '🔊';
+    backAudioBtn.replaceChildren(createIcon(res.isSlow ? 'slow' : 'speaker', { size: 18 }));
   });
   backTop.appendChild(backAudioBtn);
 
@@ -283,11 +284,11 @@ export function createFlashcardElement({
     exAudio.type = 'button';
     exAudio.className = 'audio-btn';
     exAudio.dataset.sfx = 'none';
-    exAudio.textContent = '🔊';
+    exAudio.appendChild(createIcon('speaker', { size: 16 }));
     exAudio.setAttribute('aria-label', 'ฟังเสียงประโยคตัวอย่าง');
     exAudio.addEventListener('click', () => {
       const res = onSpeakExample();
-      exAudio.textContent = res.isSlow ? '🐢' : '🔊';
+      exAudio.replaceChildren(createIcon(res.isSlow ? 'slow' : 'speaker', { size: 16 }));
     });
 
     exBox.append(exText, exAudio);

@@ -30,6 +30,8 @@ import {
   renderExamQuestionCard,
   renderExamResultCard
 } from '../ui/components/exam-views.js';
+import { showDialog } from '../ui/components/dialog.js';
+import { setIconLabel } from '../ui/components/icons.js';
 import {
   createLoadingCard,
   createErrorStateCard
@@ -86,6 +88,26 @@ export function createExamScreen(options = {}) {
     const bar = document.createElement('div');
     bar.className = 'exam-timer-bar';
 
+    const exitExamBtn = document.createElement('button');
+    exitExamBtn.type = 'button';
+    exitExamBtn.className = 'icon-btn';
+    exitExamBtn.dataset.testid = 'exam-exit-btn';
+    exitExamBtn.setAttribute('aria-label', 'ออกจากการสอบจำลอง');
+    exitExamBtn.textContent = '✕ ออก';
+    exitExamBtn.addEventListener('click', async () => {
+      const confirmed = await showDialog({
+        title: 'ออกจากการสอบจำลอง?',
+        body: 'เวลาและคำตอบของการสอบรอบนี้จะถูกยกเลิกทั้งหมด',
+        accept: 'ออกจากการสอบ',
+        decline: 'ทำข้อสอบต่อ',
+        tone: 'danger'
+      });
+      if (confirmed && !destroyed) {
+        session = null;
+        renderLobby();
+      }
+    });
+
     const secPill = document.createElement('span');
     secPill.className = 'exam-section-pill';
     secPill.textContent = `${secMeta?.labelThai || q.section} · ${cursor + 1}/${questions.length}`;
@@ -93,8 +115,8 @@ export function createExamScreen(options = {}) {
     const timerPill = document.createElement('span');
     timerPill.className = `exam-timer-pill${remSec <= 60 ? ' is-urgent' : ''}`;
     timerPill.dataset.testid = 'exam-timer';
-    timerPill.textContent = `⏱ ${formatCountdown(remSec)}`;
-    bar.append(secPill, timerPill);
+    setIconLabel(timerPill, 'timer', formatCountdown(remSec), 16);
+    bar.append(exitExamBtn, secPill, timerPill);
 
     const qCard = renderExamQuestionCard({
       question: q,
@@ -161,7 +183,7 @@ export function createExamScreen(options = {}) {
         const timerEl = root.querySelector('[data-testid="exam-timer"]');
         const rem = getRemainingSeconds(session, Date.now());
         if (timerEl) {
-          timerEl.textContent = `⏱ ${formatCountdown(rem)}`;
+          setIconLabel(timerEl, 'timer', formatCountdown(rem), 16);
           timerEl.classList.toggle('is-urgent', rem <= 60);
         }
         if (isExamExpired(session, Date.now())) {

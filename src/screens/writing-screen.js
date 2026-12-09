@@ -28,6 +28,7 @@ import {
   createMiZiGeSvg,
   readCssColorVar
 } from '../ui/components/state-cards.js';
+import { setIconLabel } from '../ui/components/icons.js';
 import { getHskWaterTheme } from '../ui/components/hanflow-brand.js';
 
 export function createWritingScreen(options = {}) {
@@ -81,7 +82,7 @@ export function createWritingScreen(options = {}) {
   audioBtn.type = 'button';
   audioBtn.className = 'audio-btn';
   audioBtn.setAttribute('aria-label', 'ฟังเสียงอ่านตัวอักษรนี้ แตะซ้ำเพื่อฟังช้าลง');
-  audioBtn.textContent = '🔊 ฟัง';
+  setIconLabel(audioBtn, 'speaker', 'ฟัง', 16);
   metaRow.append(charInfo, audioBtn);
 
   const gridFrame = document.createElement('div');
@@ -326,7 +327,7 @@ export function createWritingScreen(options = {}) {
   audioBtn.addEventListener('click', () => {
     if (!catalog.length) return;
     const res = speech.speak(catalog[currentIdx].char, `write-${catalog[currentIdx].char}`);
-    audioBtn.textContent = res.isSlow ? '🐢 ช้า' : '🔊 ฟัง';
+    setIconLabel(audioBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'ช้า' : 'ฟัง', 16);
   });
 
   prevBtn.addEventListener('click', () => {

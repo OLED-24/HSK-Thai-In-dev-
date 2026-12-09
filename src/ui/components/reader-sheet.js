@@ -14,6 +14,7 @@ import {
   saveSegmentToDeck
 } from '../../core/reader.js';
 import { createRubyHanzi, createTonePinyinChips } from './ruby-pinyin.js';
+import { createIcon } from './icons.js';
 
 export function createReaderBottomSheet({ storage, vocabRadicalsByChar, onDeckUpdated }) {
   const backdrop = document.createElement('div');
@@ -165,7 +166,7 @@ export function createReaderBottomSheet({ storage, vocabRadicalsByChar, onDeckUp
     audioBtn.type = 'button';
     audioBtn.className = 'reader-icon-btn';
     audioBtn.setAttribute('aria-label', 'ฟังเสียงคำนี้');
-    audioBtn.textContent = '🔊';
+    audioBtn.appendChild(createIcon('speaker', { size: 18 }));
     audioBtn.addEventListener('click', () => {
       speakChinese(segment.text, { itemKey: `reader-${segment.text}` });
     });

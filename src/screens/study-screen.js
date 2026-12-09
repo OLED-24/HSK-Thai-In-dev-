@@ -6,6 +6,7 @@
 
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
+import { Rating } from '../core/scheduler.js';
 import { createDeckService, DEFAULT_SESSION_LIMIT, STUDY_MODES } from '../core/deck.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
 import { prefersReducedMotion, launchCelebrationBurst } from '../ui/motion.js';
@@ -204,6 +205,70 @@ export function createStudyScreen(options = {}) {
     }, exitDelay);
   }
 
+  function attachSwipeGesture(stage, currentItem) {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let dragging = false;
+
+    const resetSwipe = () => {
+      dragging = false;
+      pointerId = null;
+      dx = 0;
+      stage.classList.remove('is-swiping');
+      stage.style.transform = '';
+      delete stage.dataset.swipeDir;
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (!isFlipped || isTransitioning) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('button')) return;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      dragging = false;
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (pointerId === null || e.pointerId !== pointerId || !isFlipped || isTransitioning) return;
+      const deltaX = e.clientX - startX;
+      const deltaY = e.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(deltaX) > 12 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          dragging = true;
+          stage.classList.add('is-swiping');
+        } else {
+          return;
+        }
+      }
+      dx = Math.max(-140, Math.min(140, deltaX));
+      if (!prefersReducedMotion()) {
+        stage.style.transform = `translateX(${dx}px) rotate(${(dx * 0.025).toFixed(2)}deg)`;
+      }
+      stage.dataset.swipeDir = dx < -24 ? 'again' : dx > 24 ? 'good' : '';
+    });
+
+    const onEnd = (e) => {
+      if (pointerId === null || e.pointerId !== pointerId) return;
+      const finalDx = dx;
+      const wasDragging = dragging;
+      resetSwipe();
+      if (!wasDragging || !isFlipped || isTransitioning) return;
+      if (finalDx <= -80) {
+        const previews = deck.getButtonPreviews(currentItem.card);
+        handleRate(Rating.Again, 'ลืม', previews[Rating.Again]);
+      } else if (finalDx >= 80) {
+        const previews = deck.getButtonPreviews(currentItem.card);
+        handleRate(Rating.Good, 'จำได้', previews[Rating.Good]);
+      }
+    };
+
+    stage.addEventListener('pointerup', onEnd);
+    stage.addEventListener('pointercancel', resetSwipe);
+  }
+
   function renderActiveStep() {
     if (!sessionData) return;
     const total = sessionData.queue.length;
@@ -271,6 +336,7 @@ export function createStudyScreen(options = {}) {
       }
     });
 
+    attachSwipeGesture(stage, currentItem);
     stageSlot.replaceChildren(stage);
     renderThumbControls(currentItem);
 

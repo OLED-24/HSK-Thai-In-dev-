@@ -14,8 +14,16 @@ export const COACH_LIMITS = Object.freeze({
   maxDailyPronunciations: 15
 });
 
+export const NOTICE_VERSION = '2026-12-v1';
+
 export const PDPA_NOTICE_THAI =
   'นโยบายความเป็นส่วนตัว (PDPA พ.ศ. 2562): เสียงพูดของคุณจะถูกบันทึกเฉพาะเมื่อคุณกดยินยอม และใช้เพื่อวิเคราะห์โทนเสียงภาษาจีนเท่านั้น คุณสามารถลบไฟล์เสียงทั้งหมดได้ทันทีทุกเมื่อ';
+
+export const PDPA_CONSENT_BULLETS = Object.freeze([
+  'อัดเสียงเฉพาะตอนคุณกดอัด เพื่อวัดโทนเสียงบนอุปกรณ์ของคุณ (และส่งไปประเมินผ่านพร็อกซีเฉพาะเมื่อเซิร์ฟเวอร์เปิดใช้ Azure Speech)',
+  'พร็อกซีไม่บันทึกไฟล์เสียงลงดิสก์หรือ log และในเครื่องเก็บเฉพาะประวัติคะแนนล่าสุดไม่เกิน 20 รายการจนกว่าคุณจะลบ',
+  'ถอนความยินยอมหรือลบข้อมูลเสียงทั้งหมดได้ทุกเมื่อใน ตั้งค่า > ข้อมูลเสียงและความเป็นส่วนตัว'
+]);
 
 export const COACH_SCENARIOS = Object.freeze([
   {
@@ -217,15 +225,37 @@ export async function sendCoachTurn({
   };
 }
 
-export async function getVoiceConsent(storage) {
+export async function getVoiceConsentState(storage, currentVersion = NOTICE_VERSION) {
   const val = await storage.get(COACH_CONSENT_KEY, null);
-  return Boolean(val?.granted);
+  const versionMatches = Boolean(val && val.noticeVersion === currentVersion);
+  const granted = Boolean(versionMatches && val.granted === true);
+  const declined = Boolean(versionMatches && val.granted === false);
+  return {
+    granted,
+    declined,
+    noticeVersion: val?.noticeVersion ?? null,
+    updatedAt: val?.updatedAt ?? null,
+    needsConsent: !granted
+  };
 }
 
-export async function setVoiceConsent(storage, granted) {
-  const payload = { granted: Boolean(granted), updatedAt: Date.now() };
+export async function getVoiceConsent(storage, currentVersion = NOTICE_VERSION) {
+  const state = await getVoiceConsentState(storage, currentVersion);
+  return state.granted;
+}
+
+export async function setVoiceConsent(storage, granted, noticeVersion = NOTICE_VERSION) {
+  const payload = {
+    granted: Boolean(granted),
+    noticeVersion,
+    updatedAt: Date.now()
+  };
   await storage.set(COACH_CONSENT_KEY, payload);
   return payload.granted;
+}
+
+export async function withdrawVoiceConsent(storage) {
+  return setVoiceConsent(storage, false, NOTICE_VERSION);
 }
 
 export async function listVoiceRecordings(storage) {

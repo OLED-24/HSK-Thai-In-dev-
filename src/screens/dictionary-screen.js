@@ -24,6 +24,7 @@ import {
   createErrorStateCard
 } from '../ui/components/state-cards.js';
 import { getHskWaterTheme } from '../ui/components/hanflow-brand.js';
+import { setIconLabel } from '../ui/components/icons.js';
 
 export function createDictionaryScreen(options = {}) {
   const loadWords = options.loadWords || (() => loadAllHskWords());
@@ -251,18 +252,18 @@ export function createDictionaryScreen(options = {}) {
     speakBtn.type = 'button';
     speakBtn.className = 'dict-action-btn';
     speakBtn.dataset.sfx = 'none';
-    speakBtn.textContent = '🔊 ฟัง';
+    setIconLabel(speakBtn, 'speaker', 'ฟัง', 16);
     speakBtn.setAttribute('aria-label', `ฟังเสียงคำว่า ${word.hanzi.simplified}`);
     speakBtn.addEventListener('click', () => {
       const res = speech.speak(word.audioRef?.text || word.hanzi.simplified, `dict:${word.id}`);
-      speakBtn.textContent = res.isSlow ? '🐢 ช้า' : '🔊 ฟัง';
+      setIconLabel(speakBtn, res.isSlow ? 'slow' : 'speaker', res.isSlow ? 'ช้า' : 'ฟัง', 16);
     });
 
     const firstHanzi = [...(word.hanzi?.simplified || '')][0] || '';
     const writeLink = document.createElement('a');
     writeLink.className = 'dict-action-btn';
     writeLink.href = `#/writing?char=${encodeURIComponent(firstHanzi)}`;
-    writeLink.textContent = '✍️ คัดอักษร';
+    setIconLabel(writeLink, 'write', 'คัดอักษร', 16);
 
     const saveBtn = document.createElement('button');
     saveBtn.type = 'button';

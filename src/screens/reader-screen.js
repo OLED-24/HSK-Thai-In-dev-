@@ -10,8 +10,9 @@ import { HSK_LEVELS, getSelectedHskLevel, setSelectedHskLevel } from '../core/cu
 import { fetchHsk1Words } from '../core/deck.js';
 import { fetchReaderTexts } from '../core/reader.js';
 import { createReaderBottomSheet } from '../ui/components/reader-sheet.js';
+import { createIcon } from '../ui/components/icons.js';
 import {
-  createLoadingCard,
+  createSkeletonCard,
   createEmptyStateCard,
   createErrorStateCard
 } from '../ui/components/state-cards.js';
@@ -25,6 +26,7 @@ export function createReaderScreen(options = {}) {
   root.dataset.screen = '/reader';
 
   let destroyed = false;
+  let activeLoader = null;
   let allTexts = [];
   let activeLevel = 1;
   let showPinyinInline = false;
@@ -42,7 +44,15 @@ export function createReaderScreen(options = {}) {
       .join(' ');
   }
 
+  function clearLoader() {
+    if (activeLoader && typeof activeLoader._destroyEnso === 'function') {
+      activeLoader._destroyEnso();
+    }
+    activeLoader = null;
+  }
+
   function render() {
+    clearLoader();
     root.replaceChildren();
 
     const header = document.createElement('header');
@@ -112,7 +122,7 @@ export function createReaderScreen(options = {}) {
     listenBtn.className = 'reader-icon-btn';
     listenBtn.dataset.sfx = 'none';
     listenBtn.setAttribute('aria-label', 'ฟังเสียงทั้งบทความ');
-    listenBtn.textContent = '🔊';
+    listenBtn.appendChild(createIcon('speaker', { size: 18 }));
     listenBtn.addEventListener('click', () => {
       speakChinese(getPassagePlainText(passage), { itemKey: `passage-${passage.id}` });
     });
@@ -210,7 +220,8 @@ export function createReaderScreen(options = {}) {
   }
 
   async function init() {
-    root.replaceChildren(createLoadingCard('กำลังโหลดบทอ่านตามระดับ...'));
+    clearLoader();
+    root.replaceChildren(createSkeletonCard({ rows: 5, label: 'กำลังโหลดบทอ่านตามระดับ...' }));
     try {
       const [texts, level, hsk1] = await Promise.all([
         loadTexts(),
@@ -244,8 +255,9 @@ export function createReaderScreen(options = {}) {
 
   return {
     element: root,
-    destroy() {
+    cleanup() {
       destroyed = true;
+      clearLoader();
       sheet.close();
     }
   };

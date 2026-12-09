@@ -603,3 +603,148 @@
     background: var(--tone-1-bg);
   }
 }
+
+.coach-consent-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--font-caption-size);
+  color: var(--text-muted);
+}
+
+.coach-reconsider-link {
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--accent-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.coach-primary-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.pitch-unavailable-msg {
+  margin: 0;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--font-body-size);
+  line-height: var(--line-height-thai);
+}
+
+/* Phase 4: Active recording 5-bar waveform (scaleY only), mic pulse ring, pitch scaleX reveal, list stagger */
+.rec-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 28px;
+  margin-top: var(--space-2);
+}
+
+.waveform-bar {
+  width: 5px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  transform-origin: center bottom;
+  will-change: transform;
+  transition: transform 80ms linear;
+}
+
+.coach-primary-btn.is-recording {
+  position: relative;
+  overflow: visible;
+}
+
+.coach-primary-btn.is-recording::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--status-danger);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: rec-mic-pulse 1100ms var(--ease-standard) infinite;
+}
+
+@keyframes rec-mic-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+.pitch-svg-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.pitch-reveal-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-surface);
+  transform-origin: right center;
+  pointer-events: none;
+  animation: pitch-mask-reveal 280ms var(--ease-standard) forwards;
+}
+
+@keyframes pitch-mask-reveal {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.coach-recording-row {
+  animation: list-item-enter 220ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 35ms);
+}
+
+@keyframes list-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-primary-btn.is-recording::after,
+  .pitch-reveal-mask,
+  .coach-recording-row {
+    animation: none;
+    transform: none;
+  }
+  .pitch-reveal-mask {
+    opacity: 0;
+  }
+}
+
+:root[data-reduced-motion="true"] .coach-primary-btn.is-recording::after,
+:root[data-reduced-motion="true"] .pitch-reveal-mask,
+:root[data-reduced-motion="true"] .coach-recording-row {
+  animation: none;
+  transform: none;
+}
+
+:root[data-reduced-motion="true"] .pitch-reveal-mask {
+  opacity: 0;
+}

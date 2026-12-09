@@ -1,41 +1,24 @@
 /**
- * Phase 7 Home Screen (#/home).
- * Displays onboarding for first-time learners (<60s into Lesson 1),
- * or the daily goal ring, XP count-up, streak flame + freeze shield,
- * one dominant Continue button, and the vertical HSK 1 zone map with boss quizzes.
+ * Home Screen (#/home).
+ * Shows: Stats HUD, ONE dominant Continue button, vertical Zone Map,
+ * and a compact "ฝึกเพิ่ม" entry opening a bottom sheet for Exam, Writing, and Dictionary.
+ * HSK 1–9 switching lives solely in the top bar.
  */
 
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
 import { fetchHsk1Words } from '../core/deck.js';
-import {
-  HSK_LEVELS,
-  fetchLevelLessons,
-  fetchLevelWords,
-  getSelectedHskLevel,
-  setSelectedHskLevel
-} from '../core/curriculum.js';
-import { createReviewStore } from '../core/review-log.js';
-import {
-  computeRetentionStats,
-  findWeakWords,
-  buildSevenDayForecast
-} from '../core/analytics.js';
-import {
-  buildMapProgress,
-  createProgressionService
-} from '../core/progression.js';
-import { animateXpCountUp } from '../ui/motion.js';
+import { fetchLevelLessons, getSelectedHskLevel } from '../core/curriculum.js';
+import { buildMapProgress, createProgressionService } from '../core/progression.js';
+import { animateXpCountUp, prefersReducedMotion } from '../ui/motion.js';
 import { createOnboardingFlow } from '../ui/components/onboarding-view.js';
 import {
-  createLoadingCard,
+  createSkeletonCard,
   createEmptyStateCard,
   createErrorStateCard
 } from '../ui/components/state-cards.js';
-import {
-  createWaterStreakIcon,
-  getHskWaterTheme
-} from '../ui/components/hanflow-brand.js';
+import { createWaterStreakIcon } from '../ui/components/hanflow-brand.js';
+import { createIcon, setIconLabel } from '../ui/components/icons.js';
 
 function getFlameTier(streakDays) {
   if (streakDays >= 7) return 3;
@@ -67,11 +50,107 @@ function createGoalRingSvg(todayXp, dailyGoalXp) {
   fg.setAttribute('cy', '24');
   fg.setAttribute('r', String(r));
   fg.setAttribute('class', 'goal-ring-fill');
+  fg.dataset.targetOffset = String(dashOffset);
+  fg.dataset.circumference = String(circumference);
   fg.setAttribute('stroke-dasharray', String(circumference));
-  fg.setAttribute('stroke-dashoffset', String(dashOffset));
+
+  if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+    fg.setAttribute('stroke-dashoffset', String(dashOffset));
+  } else {
+    fg.setAttribute('stroke-dashoffset', String(circumference));
+    requestAnimationFrame(() => {
+      fg.setAttribute('stroke-dashoffset', String(dashOffset));
+    });
+  }
 
   svg.append(bg, fg);
   return svg;
+}
+
+const SEEN_UNLOCKED_KEY = 'hanflow.seenUnlockedNodes';
+
+function readSeenUnlockedIds() {
+  try {
+    if (typeof sessionStorage === 'undefined') return null;
+    const raw = sessionStorage.getItem(SEEN_UNLOCKED_KEY);
+    return raw ? new Set(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSeenUnlockedIds(ids) {
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(SEEN_UNLOCKED_KEY, JSON.stringify([...ids]));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function openMorePracticeSheet(activeLevel) {
+  if (typeof document === 'undefined' || !document.body) return;
+  const levelLabel = activeLevel === 7 ? 'HSK 7-9' : `HSK ${activeLevel}`;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'practice-sheet-backdrop';
+  backdrop.dataset.testid = 'practice-sheet-backdrop';
+
+  const sheet = document.createElement('div');
+  sheet.className = 'practice-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', 'ฝึกเพิ่ม');
+
+  const head = document.createElement('div');
+  head.className = 'practice-sheet-head';
+  const title = document.createElement('h2');
+  title.className = 'zone-heading';
+  title.textContent = 'ฝึกเพิ่ม';
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'icon-btn';
+  closeBtn.setAttribute('aria-label', 'ปิดหน้าต่างฝึกเพิ่ม');
+  closeBtn.appendChild(createIcon('close', { size: 18 }));
+  head.append(title, closeBtn);
+
+  const items = [
+    { href: `#/exam?level=${activeLevel}`, icon: 'exam', label: `สอบจำลอง ${levelLabel}`, testId: 'sheet-exam-link' },
+    { href: '#/writing', icon: 'write', label: 'คัดลำดับขีดตัวจีน', testId: 'sheet-writing-link' },
+    { href: '#/dictionary', icon: 'book', label: 'พจนานุกรม HSK 1–9', testId: 'sheet-dictionary-link' }
+  ];
+
+  const list = document.createElement('div');
+  list.className = 'practice-sheet-list';
+
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    backdrop.remove();
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') close();
+  };
+
+  for (const item of items) {
+    const a = document.createElement('a');
+    a.className = 'subroute-link practice-sheet-item';
+    a.href = item.href;
+    a.dataset.testid = item.testId;
+    setIconLabel(a, item.icon, item.label, 18);
+    a.addEventListener('click', close);
+    list.appendChild(a);
+  }
+
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener('keydown', onKey);
+
+  sheet.append(head, list);
+  backdrop.appendChild(sheet);
+  document.body.appendChild(backdrop);
 }
 
 export function createHomeScreen(options = {}) {
@@ -85,12 +164,21 @@ export function createHomeScreen(options = {}) {
 
   let destroyed = false;
   let activeLevel = 1;
+  let activeLoader = null;
+
+  function clearLoader() {
+    if (activeLoader && typeof activeLoader._destroyEnso === 'function') {
+      activeLoader._destroyEnso();
+    }
+    activeLoader = null;
+  }
 
   function renderMapDashboard(state, lessons) {
+    clearLoader();
     root.replaceChildren();
     const { nodes, continueNode } = buildMapProgress(lessons, state.completedLessonIds);
 
-    // 1. Stats HUD: Daily goal ring + Total XP + Streak flame + Freeze shield
+    // 1. Stats HUD
     const hud = document.createElement('div');
     hud.className = 'stats-hud';
     hud.dataset.testid = 'stats-hud';
@@ -104,7 +192,7 @@ export function createHomeScreen(options = {}) {
     const xpVal = document.createElement('span');
     xpVal.className = 'hud-value';
     xpVal.dataset.testid = 'home-total-xp';
-    animateXpCountUp(xpVal, 0, state.totalXp, 380);
+    animateXpCountUp(xpVal, 0, state.totalXp, 300);
     const xpSub = document.createElement('span');
     xpSub.className = 'hud-label';
     xpSub.textContent = `วันนี้ ${state.todayXp}/${state.dailyGoalXp} XP`;
@@ -113,7 +201,6 @@ export function createHomeScreen(options = {}) {
 
     const streakCluster = document.createElement('div');
     streakCluster.className = 'streak-cluster';
-
     const waveIcon = createWaterStreakIcon(getFlameTier(state.streakDays));
 
     const streakCol = document.createElement('div');
@@ -132,37 +219,10 @@ export function createHomeScreen(options = {}) {
     hud.append(ringWrap, streakCluster);
     root.appendChild(hud);
 
-    // 1b. HSK 1-9 Water-Theme Level Switcher
-    const levelBar = document.createElement('div');
-    levelBar.className = 'level-switcher';
-    levelBar.setAttribute('role', 'group');
-    levelBar.setAttribute('aria-label', 'เลือกระดับ HSK');
-    for (const meta of HSK_LEVELS) {
-      const water = getHskWaterTheme(meta.level);
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'level-chip';
-      chip.dataset.hskLevel = String(meta.level);
-      chip.style.setProperty('--hsk-chip-bg', water.hex);
-      chip.setAttribute('aria-pressed', String(meta.level === activeLevel));
-      const chipCode = document.createElement('span');
-      chipCode.className = 'level-chip-code';
-      chipCode.textContent = meta.code;
-      const chipWater = document.createElement('span');
-      chipWater.className = 'level-chip-water';
-      chipWater.textContent = water.nameThai;
-      chip.append(chipCode, chipWater);
-      chip.addEventListener('click', async () => {
-        if (meta.level === activeLevel) return;
-        activeLevel = await setSelectedHskLevel(storage, meta.level);
-        events.emit('curriculum:levelChange', { level: activeLevel });
-        init();
-      });
-      levelBar.appendChild(chip);
-    }
-    root.appendChild(levelBar);
+    // 2. One Dominant Continue Button + compact "ฝึกเพิ่ม" entry
+    const actionRow = document.createElement('div');
+    actionRow.className = 'home-primary-actions';
 
-    // 2. One Dominant Continue Button
     if (continueNode) {
       const continueLink = document.createElement('a');
       continueLink.className = 'continue-hero-btn';
@@ -180,12 +240,20 @@ export function createHomeScreen(options = {}) {
 
       const arrow = document.createElement('span');
       arrow.textContent = 'เริ่มเลย →';
-
       continueLink.append(left, arrow);
-      root.appendChild(continueLink);
+      actionRow.appendChild(continueLink);
     }
 
-    // 3. Vertical Level Map grouped by Zone
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'secondary-action-btn home-more-btn';
+    moreBtn.dataset.testid = 'home-more-practice-btn';
+    setIconLabel(moreBtn, 'more', 'ฝึกเพิ่ม (สอบจำลอง · คัดอักษร · พจนานุกรม)', 18);
+    moreBtn.addEventListener('click', () => openMorePracticeSheet(activeLevel));
+    actionRow.appendChild(moreBtn);
+    root.appendChild(actionRow);
+
+    // 3. Vertical Zone Map
     const zonesMap = new Map();
     for (const node of nodes) {
       const zKey = node.lesson.unit;
@@ -198,6 +266,9 @@ export function createHomeScreen(options = {}) {
       zonesMap.get(zKey).items.push(node);
     }
 
+    let nodeIdx = 0;
+    const prevUnlocked = readSeenUnlockedIds();
+    const currentUnlocked = new Set(nodes.filter((n) => n.unlocked).map((n) => n.lesson.id));
     for (const [, zone] of zonesMap.entries()) {
       const zoneCard = document.createElement('section');
       zoneCard.className = 'zone-card';
@@ -215,8 +286,14 @@ export function createHomeScreen(options = {}) {
         if (item.lesson.isBoss) classes.push('is-boss');
         if (item.completed) classes.push('is-completed');
         if (!item.unlocked) classes.push('is-locked');
+        if (continueNode && continueNode.lesson.id === item.lesson.id) classes.push('is-current');
+        if (prevUnlocked && item.unlocked && !prevUnlocked.has(item.lesson.id)) {
+          classes.push('is-just-unlocked');
+        }
         link.className = classes.join(' ');
         link.dataset.lessonNode = item.lesson.id;
+        link.style.setProperty('--stagger-idx', String(Math.min(nodeIdx, 7)));
+        nodeIdx += 1;
 
         if (item.unlocked) {
           link.href = `#/lesson?id=${encodeURIComponent(item.lesson.id)}`;
@@ -228,7 +305,11 @@ export function createHomeScreen(options = {}) {
         col.className = 'node-title-col';
         const t = document.createElement('span');
         t.className = 'node-title';
-        t.textContent = `${item.lesson.isBoss ? '👑 ' : ''}${item.lesson.titleThai}`;
+        if (item.lesson.isBoss) {
+          setIconLabel(t, 'crown', item.lesson.titleThai, 16);
+        } else {
+          t.textContent = item.lesson.titleThai;
+        }
         const s = document.createElement('span');
         s.className = 'node-sub';
         s.textContent = item.lesson.subtitleThai || `+${item.lesson.xpReward} XP`;
@@ -249,118 +330,12 @@ export function createHomeScreen(options = {}) {
       zoneCard.append(heading, spine);
       root.appendChild(zoneCard);
     }
-
-    // 4. Secondary trainer links (Writing & Placement retake)
-    const toolsNav = document.createElement('nav');
-    toolsNav.className = 'subroute-nav';
-    toolsNav.setAttribute('aria-label', 'โหมดฝึกเสริม');
-
-    const examLink = document.createElement('a');
-    examLink.className = 'subroute-link';
-    examLink.dataset.testid = 'home-exam-link';
-    examLink.href = `#/exam?level=${activeLevel}`;
-    examLink.textContent = `📝 สอบจำลอง ${activeLevel === 7 ? 'HSK 7-9' : `HSK ${activeLevel}`} →`;
-
-    const writeLink = document.createElement('a');
-    writeLink.className = 'subroute-link';
-    writeLink.href = '#/writing';
-    writeLink.textContent = '✍️ คัดลำดับขีดตัวจีน →';
-
-    const coachLink = document.createElement('a');
-    coachLink.className = 'subroute-link';
-    coachLink.dataset.testid = 'home-coach-link';
-    coachLink.href = '#/coach';
-    coachLink.textContent = '🤖 โค้ชสนทนา AI & วัดโทนเสียง →';
-
-    const studyLink = document.createElement('a');
-    studyLink.className = 'subroute-link';
-    studyLink.href = '#/study';
-    studyLink.textContent = '🗂 ทบทวนแฟลชการ์ด →';
-
-    const dictLink = document.createElement('a');
-    dictLink.className = 'subroute-link';
-    dictLink.dataset.testid = 'home-dictionary-link';
-    dictLink.href = '#/dictionary';
-    dictLink.textContent = '📖 พจนานุกรม HSK 1–9 →';
-
-    toolsNav.append(examLink, coachLink, writeLink, studyLink, dictLink);
-    root.appendChild(toolsNav);
-
-    // 4. Provable Learning Progress Analytics Card (Retention, Weak Words, 7-Day Forecast)
-    const analyticsCard = document.createElement('div');
-    analyticsCard.className = 'shell-card analytics-card';
-    analyticsCard.dataset.testid = 'home-analytics-card';
-    const analyticsTitle = document.createElement('h2');
-    analyticsTitle.className = 'zone-heading';
-    analyticsTitle.textContent = 'ความก้าวหน้าที่วัดผลได้ (FSRS Analytics)';
-    const analyticsBody = document.createElement('div');
-    analyticsBody.className = 'analytics-body';
-    analyticsCard.append(analyticsTitle, analyticsBody);
-    root.appendChild(analyticsCard);
-
-    const reviewStore = createReviewStore(storage);
-    const loadAnalyticsWords = options.loadWords
-      ? () => loadWords()
-      : () => fetchLevelWords(activeLevel);
-    Promise.all([
-      reviewStore.getReviewLogs(),
-      reviewStore.getCardsMap(),
-      loadAnalyticsWords().catch(() => [])
-    ])
-      .then(([logs, cardsMap, words]) => {
-        if (destroyed) return;
-        const retention = computeRetentionStats(logs);
-        const wordsById = new Map((words || []).map((w) => [w.id, w]));
-        const weakWords = findWeakWords(cardsMap, wordsById, 5);
-        const forecast = buildSevenDayForecast(cardsMap, Date.now());
-        const maxDue = Math.max(1, ...forecast.map((d) => d.dueCount));
-
-        const retLine = document.createElement('p');
-        retLine.className = 'shell-note';
-        retLine.textContent =
-          retention.totalReviews > 0
-            ? `อัตราการจำได้ (Retention): ${retention.retentionPercent}% (${retention.passedReviews}/${retention.totalReviews} ครั้ง)`
-            : 'อัตราการจำได้ (Retention): เริ่มทบทวนแฟลชการ์ดเพื่อวัดผลความจำจริง';
-
-        const forecastWrap = document.createElement('div');
-        forecastWrap.className = 'forecast-grid';
-        forecastWrap.setAttribute('aria-label', 'พยากรณ์จำนวนการ์ดทบทวน 7 วันข้างหน้า');
-        for (const day of forecast) {
-          const col = document.createElement('div');
-          col.className = 'forecast-col';
-          const countEl = document.createElement('span');
-          countEl.className = 'forecast-count';
-          countEl.textContent = String(day.dueCount);
-          const barWrap = document.createElement('div');
-          barWrap.className = 'forecast-bar-wrap';
-          const bar = document.createElement('div');
-          bar.className = 'forecast-bar';
-          bar.style.height = `${Math.max(8, Math.round((day.dueCount / maxDue) * 100))}%`;
-          barWrap.appendChild(bar);
-          const lbl = document.createElement('span');
-          lbl.className = 'forecast-label';
-          lbl.textContent = day.labelThai;
-          col.append(countEl, barWrap, lbl);
-          forecastWrap.appendChild(col);
-        }
-
-        const weakWrap = document.createElement('div');
-        weakWrap.className = 'weak-words-block';
-        const weakHeading = document.createElement('p');
-        weakHeading.className = 'shell-note';
-        weakHeading.textContent =
-          weakWords.length > 0
-            ? `คำที่ควรทบทวนซ้ำ (${weakWords.length} คำอ่อนที่สุด): ${weakWords.map((w) => `${w.hanzi}${w.pinyin ? ` (${w.pinyin})` : ''}`).join(' · ')}`
-            : 'ยังไม่มีคำที่ลืมซ้ำ เยี่ยมมาก!';
-        weakWrap.appendChild(weakHeading);
-
-        analyticsBody.replaceChildren(retLine, forecastWrap, weakWrap);
-      })
-      .catch(() => {});
+    writeSeenUnlockedIds(currentUnlocked);
   }
 
   async function init() {
-    root.replaceChildren(createLoadingCard('กำลังโหลดแผนที่การเรียน...'));
+    clearLoader();
+    root.replaceChildren(createSkeletonCard({ rows: 4, label: 'กำลังโหลดแผนที่การเรียน...' }));
 
     try {
       activeLevel = await getSelectedHskLevel(storage);
@@ -371,6 +346,7 @@ export function createHomeScreen(options = {}) {
       if (destroyed) return;
 
       if (!Array.isArray(lessons) || lessons.length === 0) {
+        clearLoader();
         root.replaceChildren(
           createEmptyStateCard('ยังไม่มีบทเรียน', 'เนื้อหาบทเรียนกำลังเตรียมพร้อมใช้งานเร็วๆ นี้')
         );
@@ -378,37 +354,14 @@ export function createHomeScreen(options = {}) {
       }
 
       if (!state.onboarding.completed) {
+        clearLoader();
         events.emit('onboarding:lock', { locked: true });
         const flow = createOnboardingFlow({
           loadWords,
-          onFinish: async ({
-            goal,
-            targetHsk,
-            level,
-            focusSkill,
-            learningStyle,
-            dailyMinutes,
-            unlockedLessonIds,
-            targetLessonId
-          }) => {
-            await progression.completeOnboarding({
-              goal,
-              targetHsk,
-              level,
-              focusSkill,
-              learningStyle,
-              dailyMinutes,
-              unlockedLessonIds
-            });
-            events.emit('onboarding:complete', {
-              goal,
-              targetHsk,
-              level,
-              focusSkill,
-              learningStyle,
-              dailyMinutes
-            });
-            window.location.hash = `#/lesson?id=${encodeURIComponent(targetLessonId)}`;
+          onFinish: async (payload) => {
+            await progression.completeOnboarding(payload);
+            events.emit('onboarding:complete', payload);
+            window.location.hash = `#/lesson?id=${encodeURIComponent(payload.targetLessonId)}`;
           }
         });
         root.replaceChildren(flow);
@@ -419,6 +372,7 @@ export function createHomeScreen(options = {}) {
       renderMapDashboard(state, lessons);
     } catch (err) {
       if (destroyed) return;
+      clearLoader();
       root.replaceChildren(
         createErrorStateCard(`โหลดหน้าแรกไม่สำเร็จ ลองกดรีเฟรชอีกทีนะ (${err.message})`, () => init())
       );
@@ -438,6 +392,7 @@ export function createHomeScreen(options = {}) {
     element: root,
     cleanup() {
       destroyed = true;
+      clearLoader();
       unsubscribeLevel();
     }
   };

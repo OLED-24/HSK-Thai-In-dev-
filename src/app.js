@@ -13,6 +13,7 @@ import { createProgressionService } from './core/progression.js';
 import { initMotion } from './ui/motion.js';
 import { createTopBar } from './ui/components/top-bar.js';
 import { createBottomNav } from './ui/components/bottom-nav.js';
+import { setDialogSfxController } from './ui/components/dialog.js';
 import { mountSplashOverlay } from './ui/components/hanflow-brand.js';
 import { buildRouteTable } from './screens/routes.js';
 import {
@@ -41,6 +42,7 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
     progression.getState()
   ]);
   const detachSfx = sfxController.attachGlobalListeners(document);
+  setDialogSfxController(sfxController);
 
   let onboardingLocked = !initialProgress.onboarding?.completed;
 
@@ -106,7 +108,7 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
   shell.append(topBar, offlineBanner, outlet, bottomNav.element);
   mountRoot.replaceChildren(shell);
 
-  mountSplashOverlay();
+  mountSplashOverlay({ storage });
 
   registerAppServiceWorker(navigator, {
     onUpdateAvailable(applyUpdate) {

@@ -1,35 +1,17 @@
 /**
- * Bottom navigation bar with the 5 primary routes.
- * Active tab uses HanFlow primary gradient (#A855F7 -> #22D3EE) icon & label.
- * Each tab meets >= 44x44 px minimum touch target; height 64px + safe area.
+ * Bottom navigation bar with the 5 primary routes:
+ * Home, Review, Coach, Tones (Speak), Read.
+ * Uses shared inline SVG icons from icons.js. Tap targets >= 48px.
  */
 
+import { ICON_PATHS } from './icons.js';
+
 export const MAIN_NAV_ITEMS = Object.freeze([
-  {
-    path: '/home',
-    label: 'หน้าแรก',
-    svgPath: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'
-  },
-  {
-    path: '/study',
-    label: 'ทบทวน',
-    svgPath: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5h8m-8 4h5'
-  },
-  {
-    path: '/tones',
-    label: 'โทนเสียง',
-    svgPath: 'M3 15c2.5-6 5-6 7.5 0s5 6 7.5 0 2.5-6 3-6'
-  },
-  {
-    path: '/reader',
-    label: 'อ่านจีน',
-    svgPath: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5V5.5zm0 14.5A2.5 2.5 0 0 1 6.5 17.5H20'
-  },
-  {
-    path: '/leagues',
-    label: 'ลีกเพื่อน',
-    svgPath: 'M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3'
-  }
+  { path: '/home', label: 'หน้าแรก', icon: 'home', svgPath: ICON_PATHS.home },
+  { path: '/study', label: 'ทบทวน', icon: 'study', svgPath: ICON_PATHS.study },
+  { path: '/coach', label: 'โค้ช', icon: 'coach', svgPath: ICON_PATHS.coach },
+  { path: '/speak', label: 'โทนเสียง', icon: 'tones', svgPath: ICON_PATHS.tones },
+  { path: '/reader', label: 'อ่านจีน', icon: 'reader', svgPath: ICON_PATHS.reader }
 ]);
 
 function createSvgIcon(pathData) {

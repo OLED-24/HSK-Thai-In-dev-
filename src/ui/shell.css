@@ -127,31 +127,20 @@ summary:focus-visible,
   padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
 }
 
-/* Selectable background styles on canvas (low-contrast to keep WCAG AA legibility) */
-:root[data-bg-style="hanzi-grid"] .app-shell {
-  background-image:
-    linear-gradient(to right, var(--bg-pattern-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bg-pattern-line) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Inline SVG UI icon alignment */
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
-:root[data-bg-style="bamboo-dots"] .app-shell {
-  background-image: radial-gradient(var(--bg-pattern-dot) 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
-}
-
-:root[data-bg-style="lantern-glow"] .app-shell {
-  background-image:
-    radial-gradient(circle at 12% 8%, var(--bg-glow-a), transparent 46%),
-    radial-gradient(circle at 88% 82%, var(--bg-glow-b), transparent 50%);
-  background-attachment: fixed;
-}
-
-:root[data-bg-style="clouds"] .app-shell {
-  background-image:
-    radial-gradient(circle at 0 50%, transparent 18px, var(--bg-pattern-line) 18.5px, var(--bg-pattern-line) 19.5px, transparent 20px),
-    radial-gradient(circle at 100% 50%, transparent 18px, var(--bg-pattern-line) 18.5px, var(--bg-pattern-line) 19.5px, transparent 20px);
-  background-size: 40px 26px;
+button:has(> .ui-icon),
+a:has(> .ui-icon),
+span:has(> .ui-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
 }
 
 /* Top bar */

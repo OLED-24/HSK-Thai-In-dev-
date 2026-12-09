@@ -8,6 +8,7 @@ import { REVIEW_LOG_KEY, CARDS_MAP_KEY } from './review-log.js';
 import { PROGRESSION_KEY } from './progression.js';
 import { TONE_STATS_KEY } from './tone-drill.js';
 import { mergeSyncPayloads } from './sync-merge.js';
+import { getCloudConfig } from './cloud-config.js';
 
 export const SYNC_CONFIG_KEY = 'sync.supabaseConfig';
 export const SYNC_SESSION_KEY = 'sync.authSession';
@@ -22,7 +23,7 @@ export const SYNC_STATUS_THAI = Object.freeze({
   offline:
     'โหมดออฟไลน์: เรียนและทบทวนต่อได้ตามปกติ ความคืบหน้าถูกเซฟลงเครื่องไว้ครบแล้ว พอต่อเน็ตค่อยกดซิงก์ได้เลย',
   unconfigured:
-    'บันทึกในเครื่องอัตโนมัติ (IndexedDB) — หากต้องการซิงก์ข้ามอุปกรณ์ ให้ใส่ Supabase URL และ Anon Public Key ด้านล่าง',
+    'บันทึกในเครื่องอัตโนมัติ (IndexedDB) — ซิงก์คลาวด์ยังไม่เปิดใช้งานในสภาพแวดล้อมนี้',
   syncing: 'กำลังซิงก์และรวมประวัติการทบทวนกับคลาวด์...',
   synced: 'ซิงก์ข้อมูลสำเร็จ! ข้อมูลในเครื่องและบนคลาวด์ตรงกันเรียบร้อย',
   conflict_merged:
@@ -137,8 +138,12 @@ export function createCloudSyncService({
   clock = () => Date.now()
 }) {
   async function getConfig() {
+    const envCfg = getCloudConfig();
+    if (!isPlaceholderConfig(envCfg)) {
+      return envCfg;
+    }
     const saved = await storage.get(SYNC_CONFIG_KEY, null);
-    return saved || { ...SUPABASE_PLACEHOLDERS };
+    return saved || { url: '', anonKey: '' };
   }
 
   async function saveConfig(url, anonKey) {

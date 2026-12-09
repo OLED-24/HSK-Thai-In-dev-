@@ -330,3 +330,75 @@
     background-color: var(--accent-primary-subtle);
   }
 }
+
+/* Phase 4: Lesson answer bounce, wrong translateX shake, progress pop, combo pill (<=300ms, transform/opacity only) */
+.lesson-combo-pill {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary-subtle);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  font-size: var(--font-caption-size);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lesson-combo-pill.is-popping {
+  animation: combo-pop 240ms var(--ease-spring);
+}
+
+.lesson-progress-track.is-popping {
+  animation: progress-pop 220ms var(--ease-spring);
+}
+
+.lesson-step-card.is-correct-bounce {
+  animation: answer-correct-bounce 240ms var(--ease-spring);
+}
+
+.lesson-step-card.is-wrong-shake {
+  animation: answer-wrong-shake 240ms var(--ease-standard);
+}
+
+@keyframes combo-pop {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  65% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes progress-pop {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(1.28); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes answer-correct-bounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes answer-wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  55% { transform: translateX(6px); }
+  80% { transform: translateX(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-combo-pill.is-popping,
+  .lesson-progress-track.is-popping,
+  .lesson-step-card.is-correct-bounce,
+  .lesson-step-card.is-wrong-shake {
+    animation: none;
+    transform: none;
+  }
+}
+
+:root[data-reduced-motion="true"] .lesson-combo-pill.is-popping,
+:root[data-reduced-motion="true"] .lesson-progress-track.is-popping,
+:root[data-reduced-motion="true"] .lesson-step-card.is-correct-bounce,
+:root[data-reduced-motion="true"] .lesson-step-card.is-wrong-shake {
+  animation: none;
+  transform: none;
+}

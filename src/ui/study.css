@@ -438,3 +438,48 @@
     background-color: var(--accent-primary-subtle);
   }
 }
+
+/* Phase 4: Horizontal swipe on flashcards with direction tint (left = Again, right = Good) */
+.flashcard-stage {
+  position: relative;
+  touch-action: pan-y;
+  transition: transform 200ms var(--ease-spring);
+}
+
+.flashcard-stage.is-swiping {
+  transition: none;
+}
+
+.flashcard-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.flashcard-stage[data-swipe-dir="again"]::after {
+  background: var(--feedback-wrong-bg);
+  border: 2px solid var(--feedback-wrong-border);
+  opacity: 0.9;
+}
+
+.flashcard-stage[data-swipe-dir="good"]::after {
+  background: var(--feedback-correct-bg);
+  border: 2px solid var(--feedback-correct-border);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-stage {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+:root[data-reduced-motion="true"] .flashcard-stage {
+  transition: none;
+  transform: none !important;
+}

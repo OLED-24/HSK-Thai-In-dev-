@@ -4,6 +4,7 @@
  */
 
 import { EXAM_SECTIONS, PASSING_SCORE_300 } from '../../core/mock-exam.js';
+import { setIconLabel } from './icons.js';
 
 export function renderExamQuestionCard({ question, currentAnswer, speech, onAnswerChange }) {
   const body = document.createElement('div');
@@ -19,7 +20,7 @@ export function renderExamQuestionCard({ question, currentAnswer, speech, onAnsw
     playBtn.type = 'button';
     playBtn.className = 'audio-btn';
     playBtn.dataset.testid = 'exam-audio-btn';
-    playBtn.textContent = '🔊 ฟังเสียง (แตะซ้ำเพื่อช้าลง)';
+    setIconLabel(playBtn, 'speaker', 'ฟังเสียง (แตะซ้ำเพื่อช้าลง)');
     playBtn.addEventListener('click', () => speech.speak(question.audioText));
     body.appendChild(playBtn);
   } else if (question.promptHanzi) {

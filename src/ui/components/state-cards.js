@@ -17,6 +17,7 @@ export function createLoadingCard(messageThai = 'กำลังโหลดข�
     slowThresholdMs: 10000
   });
   card.appendChild(enso);
+  card._destroyEnso = enso._destroyEnso;
   return card;
 }
 
@@ -66,6 +67,7 @@ export function createErrorStateCard(messageThai, onRetry) {
     slowThresholdMs: 0
   });
   card.appendChild(enso);
+  card._destroyEnso = enso._destroyEnso;
   return card;
 }
 

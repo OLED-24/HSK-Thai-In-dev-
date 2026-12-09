@@ -511,3 +511,141 @@
     animation: none;
   }
 }
+
+.home-primary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.home-more-btn {
+  min-height: 48px;
+  width: 100%;
+  justify-content: center;
+}
+
+.practice-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--backdrop-scrim);
+  padding: var(--space-3);
+}
+
+.practice-sheet {
+  width: min(100%, var(--shell-max-width));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.practice-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.practice-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.practice-sheet-item {
+  min-height: 48px;
+  justify-content: flex-start;
+}
+
+/* Phase 4: Goal ring mount animation, unlock pop, Continue soft pulse, and list stagger (<=300ms) */
+.goal-ring-fill {
+  transition: stroke-dashoffset 280ms var(--ease-standard);
+}
+
+.map-node-link {
+  animation: home-node-enter 220ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 35ms);
+}
+
+.map-node-link.is-just-unlocked {
+  animation: home-node-unlock 260ms var(--ease-spring) both;
+}
+
+.continue-hero-btn,
+.map-node-link.is-current {
+  animation: home-continue-pulse 280ms var(--ease-spring) both;
+}
+
+@keyframes home-node-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-node-unlock {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes home-continue-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-ring-fill {
+    transition: none;
+  }
+  .map-node-link,
+  .map-node-link.is-just-unlocked,
+  .continue-hero-btn,
+  .map-node-link.is-current {
+    animation: none;
+    transform: none;
+  }
+}
+
+:root[data-reduced-motion="true"] .goal-ring-fill {
+  transition: none;
+}
+
+:root[data-reduced-motion="true"] .map-node-link,
+:root[data-reduced-motion="true"] .map-node-link.is-just-unlocked,
+:root[data-reduced-motion="true"] .continue-hero-btn,
+:root[data-reduced-motion="true"] .map-node-link.is-current {
+  animation: none;
+  transform: none;
+}
