@@ -23,5 +23,5 @@ if (!report.valid) {
 }
 
 console.log(
-  `Validation PASSED for ${targetArg}: ${report.count} words verified (${report.needsReviewCount} marked needsReview).`
+  `Validation PASSED for ${targetArg}: ${report.count} words | examples: ${report.exampleCount} | reviewed: human=${report.reviewedCounts.human}, ai=${report.reviewedCounts.ai}, unreviewed=${report.reviewedCounts.unreviewed} | confidence: ${report.confidenceLevel}.`
 );

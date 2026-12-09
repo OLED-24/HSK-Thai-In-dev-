@@ -31,8 +31,13 @@ export function renderPitchOverlayCard(assessment) {
 
   const legend = document.createElement('div');
   legend.className = 'pitch-legend';
-  legend.innerHTML =
-    '<span class="legend-ref">--- โทนต้นแบบ</span><span class="legend-user">━━ เสียงของคุณ</span>';
+  const legendRef = document.createElement('span');
+  legendRef.className = 'legend-ref';
+  legendRef.textContent = '--- โทนต้นแบบ';
+  const legendUser = document.createElement('span');
+  legendUser.className = 'legend-user';
+  legendUser.textContent = '━━ เสียงของคุณ';
+  legend.append(legendRef, legendUser);
 
   header.append(scoreBadge, legend);
 

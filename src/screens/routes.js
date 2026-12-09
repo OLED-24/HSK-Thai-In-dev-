@@ -14,6 +14,7 @@ import { createExamScreen } from './exam-screen.js';
 import { createReaderScreen } from './reader-screen.js';
 import { createCoachScreen } from './coach-screen.js';
 import { createLeaguesScreen } from './leagues-screen.js';
+import { createDictionaryScreen } from './dictionary-screen.js';
 
 export const PLANNED_SPECS = Object.freeze([
   {
@@ -27,6 +28,7 @@ export const PLANNED_SPECS = Object.freeze([
     subRoutes: [
       { path: '/lesson', label: 'บทเรียน (เฟส 5)' },
       { path: '/writing', label: 'คัดตัวจีน (เฟส 6)' },
+      { path: '/dictionary', label: 'พจนานุกรม HSK 1–9' },
       { path: '/exam', label: 'สอบจำลอง (เฟส 10)' },
       { path: '/coach', label: 'โค้ช AI (เฟส 12)' }
     ]
@@ -104,6 +106,15 @@ export const PLANNED_SPECS = Object.freeze([
     note: 'โครงหน้าจอพร้อมใช้งาน — ลีกรายสัปดาห์และการ์ดแชร์ผลงานจะเชื่อมต่อในเฟส 13'
   },
   {
+    id: 'dictionary',
+    path: '/dictionary',
+    navGroup: '/home',
+    phase: '17',
+    title: 'พจนานุกรม HSK 1–9',
+    hanziLabel: '词典',
+    note: 'ค้นหาคำศัพท์ HSK 1–9 ทั้งหมด 11,000 คำ พร้อมรากศัพท์และเสียงอ่าน'
+  },
+  {
     id: 'settings',
     path: '/settings',
     navGroup: null,
@@ -143,7 +154,9 @@ export function buildRouteTable(context = {}) {
                           ? () => createCoachScreen()
                           : spec.path === '/leagues'
                             ? () => createLeaguesScreen()
-                            : () => createEmptyScreen(spec)
+                            : spec.path === '/dictionary'
+                              ? () => createDictionaryScreen()
+                              : () => createEmptyScreen(spec)
     };
   }
   return table;

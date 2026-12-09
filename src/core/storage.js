@@ -86,7 +86,15 @@ export function createLocalStorageAdapter(options = {}) {
     return keys;
   }
 
-  return { get, set, append, list };
+  async function remove(key) {
+    if (typeof backing.removeItem === 'function') {
+      backing.removeItem(fullKey(key));
+    } else {
+      await set(key, null);
+    }
+  }
+
+  return { get, set, append, list, remove };
 }
 
 /**
@@ -134,7 +142,8 @@ export function createStorage(adapter) {
     get: (key, fallback = null) => adapter.get(key, fallback),
     set: (key, value) => adapter.set(key, value),
     append: (key, item) => adapter.append(key, item),
-    list: (keyPrefix = '') => adapter.list(keyPrefix)
+    list: (keyPrefix = '') => adapter.list(keyPrefix),
+    remove: (key) => (typeof adapter.remove === 'function' ? adapter.remove(key) : adapter.set(key, null))
   };
 }
 

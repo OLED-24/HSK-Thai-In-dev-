@@ -138,6 +138,17 @@ export function createOnboardingFlow({ loadWords, onFinish }) {
 
     const progress = createProgressBar(stepIdx + 1, ONBOARDING_QUESTIONS.length);
 
+    const targetLabelMap = {
+      'hsk1-2': 'HSK 1–2',
+      'hsk3-4': 'HSK 3–4',
+      'hsk5-6': 'HSK 5–6',
+      'hsk7-9': 'HSK 7–9'
+    };
+    const promiseBanner = document.createElement('p');
+    promiseBanner.className = 'shell-phase-tag';
+    promiseBanner.dataset.testid = 'onboarding-promise';
+    promiseBanner.textContent = `แผนของคุณ: จากศูนย์ถึง ${targetLabelMap[answers.targetHsk] || 'HSK 1–2'} วันละ ${answers.dailyMinutes} นาที`;
+
     const title = document.createElement('h1');
     title.className = 'shell-title';
     title.textContent = q.title;
@@ -182,7 +193,7 @@ export function createOnboardingFlow({ loadWords, onFinish }) {
       stack.appendChild(btn);
     }
 
-    wrap.append(headerRow, progress, title, subtitle, stack);
+    wrap.append(headerRow, progress, promiseBanner, title, subtitle, stack);
   }
 
   async function startPlacementTest() {

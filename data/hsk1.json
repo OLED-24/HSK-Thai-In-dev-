@@ -28,7 +28,8 @@
         "meaningThai": "กรงเล็บ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-002",
@@ -58,7 +59,8 @@
         "meaningThai": "เลขแปด / แยก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-003",
@@ -88,7 +90,8 @@
         "meaningThai": "บิดา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-004",
@@ -102,11 +105,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
-    "example": {
-      "hanzi": "这句话里用到了“吧”。",
-      "pinyin": "Zhè jù huà lǐ yòng dào le \"ba\".",
-      "thai": "ประโยคนี้ใช้คำช่วย “吧” (เถอะ)"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -118,7 +117,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-005",
@@ -132,11 +132,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个白天很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge bái tiān hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจตอนกลางวันนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -148,7 +144,8 @@
         "meaningThai": "สีขาว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-006",
@@ -162,11 +159,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有百个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu bǎi gè.",
-      "thai": "ที่นี่มีทั้งหมด ร้อย (100) อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -178,7 +171,8 @@
         "meaningThai": "สีขาว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-007",
@@ -192,11 +186,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有半个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu bàn gè.",
-      "thai": "ที่นี่มีทั้งหมด จำนวน: half อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -208,7 +198,8 @@
         "meaningThai": "สิบ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-008",
@@ -222,11 +213,7 @@
     "hsk2Level": 5,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个包子很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge bāo zi hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจซาลาเปาไส้นึ่งนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -238,7 +225,8 @@
         "meaningThai": "ห่อ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-009",
@@ -268,7 +256,8 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-010",
@@ -298,7 +287,8 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-011",
@@ -313,11 +303,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个边很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge biān hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจด้านข้างนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -329,7 +315,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-012",
@@ -343,11 +330,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个病很重要。",
-      "pinyin": "Zhè ge bìng hěn zhòng yào.",
-      "thai": "ความเจ็บป่วยโรคนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -359,7 +342,8 @@
         "meaningThai": "โรคภัย"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-013",
@@ -389,7 +373,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-014",
@@ -420,7 +405,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-015",
@@ -434,11 +420,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真不要。",
-      "pinyin": "Wǒ men xū yào rèn zhēn bú yào.",
-      "thai": "พวกเราจำเป็นต้องไม่ ไม่ต้องการอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -450,7 +432,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-016",
@@ -480,7 +463,8 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-017",
@@ -510,7 +494,8 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-018",
@@ -524,11 +509,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真唱。",
-      "pinyin": "Wǒ men xū yào rèn zhēn chàng.",
-      "thai": "พวกเราจำเป็นต้องร้องเพลงอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -540,7 +521,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-019",
@@ -554,11 +536,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到超市。",
-      "pinyin": "Wǒ men jīng cháng tí dào chāo shì.",
-      "thai": "พวกเรามักจะพูดถึงซูเปอร์มาร์เก็ตบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -570,7 +548,8 @@
         "meaningThai": "เดิน / วิ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-020",
@@ -585,11 +564,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个车很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge chē hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจยานพาหนะรถยนต์นี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -601,7 +576,8 @@
         "meaningThai": "รถ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-021",
@@ -632,7 +608,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-022",
@@ -663,7 +640,8 @@
         "meaningThai": "ภาชนะเปิด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-023",
@@ -677,11 +655,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你穿一下。",
-      "pinyin": "Qǐng nǐ chuān yī xià.",
-      "thai": "กรุณาสวมใส่ (เสื้อผ้า)สักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -693,7 +667,8 @@
         "meaningThai": "ถ้ำ / โพรง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-024",
@@ -724,7 +699,8 @@
         "meaningThai": "มือ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-025",
@@ -754,7 +730,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-026",
@@ -768,11 +745,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个大家很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge dà jiā hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจทุกคนนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -784,7 +757,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-027",
@@ -799,11 +773,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个大学很重要。",
-      "pinyin": "Zhè ge dà xué hěn zhòng yào.",
-      "thai": "มหาวิทยาลัยนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -815,7 +785,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-028",
@@ -830,11 +801,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到大学生。",
-      "pinyin": "Wǒ men jīng cháng tí dào dà xué shēng.",
-      "thai": "พวกเรามักจะพูดถึงนักศึกษามหาวิทยาลัยบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -846,7 +813,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-029",
@@ -860,11 +828,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你到一下。",
-      "pinyin": "Qǐng nǐ dào yī xià.",
-      "thai": "กรุณาถึงสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -876,7 +840,8 @@
         "meaningThai": "มีด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-030",
@@ -906,7 +871,8 @@
         "meaningThai": "สีขาว"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-031",
@@ -920,11 +886,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
-    "example": {
-      "hanzi": "这句话里用到了“第”。",
-      "pinyin": "Zhè jù huà lǐ yòng dào le \"dì\".",
-      "thai": "ประโยคนี้ใช้คำช่วย “第” (คำนำหน้าสำหรับเลขลำดับ)"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -936,7 +898,8 @@
         "meaningThai": "หมวดนำ ⺮"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-032",
@@ -950,11 +913,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个弟弟很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge dì di hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจน้องชายนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -966,7 +925,8 @@
         "meaningThai": "คันธนู"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-033",
@@ -997,7 +957,8 @@
         "meaningThai": "ไฟ (สี่จุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-034",
@@ -1011,11 +972,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到店。",
-      "pinyin": "Wǒ men jīng cháng tí dào diàn.",
-      "thai": "พวกเรามักจะพูดถึงร้านค้าบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1027,7 +984,8 @@
         "meaningThai": "ตัวอักษร 店"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-035",
@@ -1042,11 +1000,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个电话很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge diàn huà hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจโทรศัพท์นี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1058,7 +1012,8 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-036",
@@ -1089,7 +1044,8 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-037",
@@ -1120,7 +1076,8 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-038",
@@ -1151,7 +1108,8 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-039",
@@ -1166,11 +1124,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个电影院很重要。",
-      "pinyin": "Zhè ge diàn yǐng yuàn hěn zhòng yào.",
-      "thai": "โรงภาพยนตร์นี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1182,7 +1136,8 @@
         "meaningThai": "พูด / กล่าว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-040",
@@ -1213,7 +1168,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-041",
@@ -1243,7 +1199,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-042",
@@ -1274,7 +1231,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-043",
@@ -1289,11 +1247,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力读书。",
-      "pinyin": "Dà jiā dōu zài nǔ lì dú shū.",
-      "thai": "ทุกคนกำลังพยายามอ่านหนังสือ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1305,7 +1259,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-044",
@@ -1320,11 +1275,7 @@
     "hsk2Level": 4,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更对。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng duì.",
-      "thai": "ผลลัพธ์ถูกต้อง ถูกต้องกว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1336,7 +1287,8 @@
         "meaningThai": "นิ้ว (มาตราวัด)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-045",
@@ -1367,7 +1319,8 @@
         "meaningThai": "นิ้ว (มาตราวัด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-046",
@@ -1397,7 +1350,8 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-047",
@@ -1427,7 +1381,8 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-048",
@@ -1458,7 +1413,8 @@
         "meaningThai": "คน / ขา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-049",
@@ -1488,7 +1444,8 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-050",
@@ -1503,11 +1460,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个饭很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge fàn hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจข้าวสวย อาหารนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1519,7 +1472,8 @@
         "meaningThai": "อาหาร"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-051",
@@ -1534,11 +1488,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个饭店很重要。",
-      "pinyin": "Zhè ge fàn diàn hěn zhòng yào.",
-      "thai": "ร้านอาหารนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1550,7 +1500,8 @@
         "meaningThai": "อาหาร"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-052",
@@ -1565,11 +1516,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到房间。",
-      "pinyin": "Wǒ men jīng cháng tí dào fáng jiān.",
-      "thai": "พวกเรามักจะพูดถึงห้องบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1581,7 +1528,8 @@
         "meaningThai": "ประตูบานเดียว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-053",
@@ -1595,11 +1543,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你非常一下。",
-      "pinyin": "Qǐng nǐ fēi cháng yī xià.",
-      "thai": "กรุณามากสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1611,7 +1555,8 @@
         "meaningThai": "ไม่ใช่"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-054",
@@ -1642,7 +1587,8 @@
         "meaningThai": "บิน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-055",
@@ -1656,11 +1602,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
-    "example": {
-      "hanzi": "我买了一分新的。",
-      "pinyin": "Wǒ mǎi le yī fēn xīn de.",
-      "thai": "ฉันซื้ออันใหม่มาหนึ่งนาที"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1672,7 +1614,8 @@
         "meaningThai": "มีด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-056",
@@ -1703,7 +1646,8 @@
         "meaningThai": "มีด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-057",
@@ -1734,7 +1678,8 @@
         "meaningThai": "สูง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-058",
@@ -1749,11 +1694,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到歌。",
-      "pinyin": "Wǒ men jīng cháng tí dào gē.",
-      "thai": "พวกเรามักจะพูดถึงเพลงบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1765,7 +1706,8 @@
         "meaningThai": "ขาด / หาว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-059",
@@ -1779,11 +1721,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个哥哥很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge gē ge hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจพี่ชายนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1795,7 +1733,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-060",
@@ -1826,7 +1765,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-061",
@@ -1841,11 +1781,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力给。",
-      "pinyin": "Dà jiā dōu zài nǔ lì gěi.",
-      "thai": "ทุกคนกำลังพยายามให้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1857,7 +1793,8 @@
         "meaningThai": "เส้นไหม"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-062",
@@ -1871,11 +1808,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个公司很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge gōng sī hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจบริษัทนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1887,7 +1820,8 @@
         "meaningThai": "แปด / แยก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-063",
@@ -1917,7 +1851,8 @@
         "meaningThai": "งาน / ช่าง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-064",
@@ -1947,7 +1882,8 @@
         "meaningThai": "สัตว์สี่เท้า"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-065",
@@ -1962,11 +1898,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更贵。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng guì.",
-      "thai": "ผลลัพธ์แพงกว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -1978,7 +1910,8 @@
         "meaningThai": "หอย / เงิน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-066",
@@ -1993,11 +1926,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个国很重要。",
-      "pinyin": "Zhè ge guó hěn zhòng yào.",
-      "thai": "ประเทศนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2009,7 +1938,8 @@
         "meaningThai": "ล้อมรอบ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-067",
@@ -2024,11 +1954,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力还。",
-      "pinyin": "Dà jiā dōu zài nǔ lì hái.",
-      "thai": "ทุกคนกำลังพยายามยัง"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2040,7 +1966,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-068",
@@ -2054,11 +1981,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个孩子很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge hái zi hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจเด็กนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2070,7 +1993,8 @@
         "meaningThai": "ลูก / เด็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-069",
@@ -2101,7 +2025,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-070",
@@ -2116,11 +2041,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到汉字。",
-      "pinyin": "Wǒ men jīng cháng tí dào hàn zì.",
-      "thai": "พวกเรามักจะพูดถึงตัวอักษรจีนบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2132,7 +2053,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-071",
@@ -2162,7 +2084,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-072",
@@ -2176,11 +2099,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这件事非常好吃。",
-      "pinyin": "Zhè jiàn shì fēi cháng hǎo chī.",
-      "thai": "เรื่องนี้อร่อยมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2192,7 +2111,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-073",
@@ -2206,11 +2126,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这里看起来很好看。",
-      "pinyin": "Zhè lǐ kàn qǐ lái hěn hǎo kàn.",
-      "thai": "ที่นี่ดูดูดีมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2222,7 +2138,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-074",
@@ -2237,11 +2154,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更好听。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng hǎo tīng.",
-      "thai": "ผลลัพธ์น่าฟังกว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2253,7 +2166,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-075",
@@ -2268,11 +2182,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这件事非常好玩儿。",
-      "pinyin": "Zhè jiàn shì fēi cháng hǎo wánr.",
-      "thai": "เรื่องนี้สนุกน่าขบขันมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2284,7 +2194,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-076",
@@ -2299,11 +2210,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到号。",
-      "pinyin": "Wǒ men jīng cháng tí dào hào.",
-      "thai": "พวกเรามักจะพูดถึงวันที่บ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2315,7 +2222,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-077",
@@ -2345,7 +2253,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-078",
@@ -2376,7 +2285,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-079",
@@ -2406,7 +2316,8 @@
         "meaningThai": "ก้าวเดิน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-080",
@@ -2421,11 +2332,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个后很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge hòu hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจข้างหลังในภายหลังนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2437,7 +2344,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-081",
@@ -2468,7 +2376,8 @@
         "meaningThai": "กรอบล้อมรอบ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-082",
@@ -2499,7 +2408,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-083",
@@ -2514,11 +2424,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个火车很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge huǒ chē hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจรถไฟนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2530,7 +2436,8 @@
         "meaningThai": "ไฟ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-084",
@@ -2545,11 +2452,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个鸡蛋很重要。",
-      "pinyin": "Zhè ge jī dàn hěn zhòng yào.",
-      "thai": "ไข่ไก่นี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2561,7 +2464,8 @@
         "meaningThai": "นก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-085",
@@ -2592,7 +2496,8 @@
         "meaningThai": "โต๊ะเตี้ย"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-086",
@@ -2623,7 +2528,8 @@
         "meaningThai": "หลังคาบ้าน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-087",
@@ -2637,11 +2543,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个家人很重要。",
-      "pinyin": "Zhè ge jiā rén hěn zhòng yào.",
-      "thai": "สมาชิกในครอบครัวนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2653,7 +2555,8 @@
         "meaningThai": "หลังคาบ้าน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-088",
@@ -2668,11 +2571,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力见。",
-      "pinyin": "Dà jiā dōu zài nǔ lì jiàn.",
-      "thai": "ทุกคนกำลังพยายามเพื่อดู"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2684,7 +2583,8 @@
         "meaningThai": "เห็น"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-089",
@@ -2698,11 +2598,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
-    "example": {
-      "hanzi": "我买了一件新的。",
-      "pinyin": "Wǒ mǎi le yī jiàn xīn de.",
-      "thai": "ฉันซื้ออันใหม่มาหนึ่งตัว"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2714,7 +2610,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-090",
@@ -2729,11 +2626,7 @@
     "hsk2Level": 4,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个饺子很重要。",
-      "pinyin": "Zhè ge jiǎo zi hěn zhòng yào.",
-      "thai": "เกี๊ยวนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2745,7 +2638,8 @@
         "meaningThai": "อาหาร"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-091",
@@ -2776,7 +2670,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-092",
@@ -2790,11 +2685,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个姐姐很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge jiě jie hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจพี่สาวนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2806,7 +2697,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-093",
@@ -2820,11 +2712,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个今年很重要。",
-      "pinyin": "Zhè ge jīn nián hěn zhòng yào.",
-      "thai": "ปีนี้นี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2836,7 +2724,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-094",
@@ -2866,7 +2755,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-095",
@@ -2896,7 +2786,8 @@
         "meaningThai": "เส้นโค้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-096",
@@ -2911,11 +2802,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真觉得。",
-      "pinyin": "Wǒ men xū yào rèn zhēn jué de.",
-      "thai": "พวกเราจำเป็นต้องรู้สึกว่าอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2927,7 +2814,8 @@
         "meaningThai": "เห็น"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-097",
@@ -2958,7 +2846,8 @@
         "meaningThai": "สองมือประสาน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-098",
@@ -2973,11 +2862,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你开车一下。",
-      "pinyin": "Qǐng nǐ kāi chē yī xià.",
-      "thai": "กรุณาขับรถสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -2989,7 +2874,8 @@
         "meaningThai": "สองมือประสาน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-099",
@@ -3019,7 +2905,8 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-100",
@@ -3033,11 +2920,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力看病。",
-      "pinyin": "Dà jiā dōu zài nǔ lì kàn bìng.",
-      "thai": "ทุกคนกำลังพยายามไปพบแพทย์"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3049,7 +2932,8 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-101",
@@ -3080,7 +2964,8 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-102",
@@ -3094,11 +2979,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真可以。",
-      "pinyin": "Wǒ men xū yào rèn zhēn kě yǐ.",
-      "thai": "พวกเราจำเป็นต้องได้อย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3110,7 +2991,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-103",
@@ -3125,11 +3007,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到课。",
-      "pinyin": "Wǒ men jīng cháng tí dào kè.",
-      "thai": "พวกเรามักจะพูดถึงบทเรียนบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3141,7 +3019,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-104",
@@ -3155,11 +3034,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个口很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge kǒu hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจปากนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3171,7 +3046,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-105",
@@ -3202,7 +3078,8 @@
         "meaningThai": "ดิน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-106",
@@ -3233,7 +3110,8 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-107",
@@ -3264,7 +3142,8 @@
         "meaningThai": "ผู้สูงอายุ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-108",
@@ -3295,7 +3174,8 @@
         "meaningThai": "ตะขอ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-109",
@@ -3325,7 +3205,8 @@
         "meaningThai": "น้ำแข็ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-110",
@@ -3356,7 +3237,8 @@
         "meaningThai": "หมู่บ้าน / ด้านใน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-111",
@@ -3371,11 +3253,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有两个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu liǎng gè.",
-      "thai": "ที่นี่มีทั้งหมด สอง (ใช้กับลักษณนาม) อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3387,7 +3265,8 @@
         "meaningThai": "หนึ่ง / ขีดนอน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-112",
@@ -3417,7 +3296,8 @@
         "meaningThai": "ฝน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-113",
@@ -3447,7 +3327,8 @@
         "meaningThai": "เลขแปด / แยก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-114",
@@ -3478,7 +3359,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-115",
@@ -3509,7 +3391,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-116",
@@ -3540,7 +3423,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-117",
@@ -3555,11 +3439,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真卖。",
-      "pinyin": "Wǒ men xū yào rèn zhēn mài.",
-      "thai": "พวกเราจำเป็นต้องขายอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3571,7 +3451,8 @@
         "meaningThai": "สิบ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-118",
@@ -3585,11 +3466,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这里看起来很忙。",
-      "pinyin": "Zhè lǐ kàn qǐ lái hěn máng.",
-      "thai": "ที่นี่ดูยุ่งมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3601,7 +3478,8 @@
         "meaningThai": "หัวใจ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-119",
@@ -3632,7 +3510,8 @@
         "meaningThai": "สัตว์สี่เท้า"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-120",
@@ -3663,7 +3542,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-121",
@@ -3678,11 +3558,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力没事。",
-      "pinyin": "Dà jiā dōu zài nǔ lì méi shì.",
-      "thai": "ทุกคนกำลังพยายามไม่มีอะไรทำก็ไม่สำคัญ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3694,7 +3570,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-122",
@@ -3709,11 +3586,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你没有一下。",
-      "pinyin": "Qǐng nǐ méi yǒu yī xià.",
-      "thai": "กรุณาไม่มีสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3725,7 +3598,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-123",
@@ -3739,11 +3613,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个妹妹很重要。",
-      "pinyin": "Zhè ge mèi mei hěn zhòng yào.",
-      "thai": "น้องสาวนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3755,7 +3625,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-124",
@@ -3770,11 +3641,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "particle",
-    "example": {
-      "hanzi": "这句话里用到了“们”。",
-      "pinyin": "Zhè jù huà lǐ yòng dào le \"men\".",
-      "thai": "ประโยคนี้ใช้คำช่วย “们” (คำต่อท้ายพหูพจน์สำหรับคำสรรพนามและคำ)"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3786,7 +3653,8 @@
         "meaningThai": "ตัวอักษร 们"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-125",
@@ -3817,7 +3685,8 @@
         "meaningThai": "ข้าวสาร"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-126",
@@ -3832,11 +3701,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个面包很重要。",
-      "pinyin": "Zhè ge miàn bāo hěn zhòng yào.",
-      "thai": "ขนมปังนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3848,7 +3713,8 @@
         "meaningThai": "ใบหน้า"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-127",
@@ -3863,11 +3729,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到面条儿。",
-      "pinyin": "Wǒ men jīng cháng tí dào miàn tiáor.",
-      "thai": "พวกเรามักจะพูดถึงก๋วยเตี๋ยวบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3879,7 +3741,8 @@
         "meaningThai": "ใบหน้า"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-128",
@@ -3893,11 +3756,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个明年很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge míng nián hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจปีหน้านี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -3909,7 +3768,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-129",
@@ -3939,7 +3799,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-130",
@@ -3969,7 +3830,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-131",
@@ -3999,7 +3861,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-132",
@@ -4014,11 +3877,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个哪个很重要。",
-      "pinyin": "Zhè ge nǎ ge hěn zhòng yào.",
-      "thai": "อันไหนนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4030,7 +3889,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-133",
@@ -4045,11 +3905,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到哪里。",
-      "pinyin": "Wǒ men jīng cháng tí dào nǎ lǐ.",
-      "thai": "พวกเรามักจะพูดถึงที่ไหนบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4061,7 +3917,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-134",
@@ -4076,11 +3933,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个哪儿很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge nǎr hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจที่ไหนนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4092,7 +3945,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-135",
@@ -4106,11 +3960,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个哪些很重要。",
-      "pinyin": "Zhè ge nǎ xiē hěn zhòng yào.",
-      "thai": "อันไหนนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4122,7 +3972,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-136",
@@ -4152,7 +4003,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-137",
@@ -4167,11 +4019,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个那边很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge nà biān hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจที่นั่นนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4183,7 +4031,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-138",
@@ -4198,11 +4047,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个那个很重要。",
-      "pinyin": "Zhè ge nà ge hěn zhòng yào.",
-      "thai": "อันนั้นนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4214,7 +4059,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-139",
@@ -4229,11 +4075,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到那里。",
-      "pinyin": "Wǒ men jīng cháng tí dào nà lǐ.",
-      "thai": "พวกเรามักจะพูดถึงที่นั่นบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4245,7 +4087,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-140",
@@ -4260,11 +4103,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个那儿很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge nàr hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจที่นั่นนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4276,7 +4115,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-141",
@@ -4290,11 +4130,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个那些很重要。",
-      "pinyin": "Zhè ge nà xiē hěn zhòng yào.",
-      "thai": "เหล่านั้นนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4306,7 +4142,8 @@
         "meaningThai": "เนินดิน / เมือง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-142",
@@ -4320,11 +4157,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这里看起来很男。",
-      "pinyin": "Zhè lǐ kàn qǐ lái hěn nán.",
-      "thai": "ที่นี่ดูชายมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4336,7 +4169,8 @@
         "meaningThai": "ทุ่งนา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-143",
@@ -4350,11 +4184,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个男朋友很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge nán péng you hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจแฟนนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4366,7 +4196,8 @@
         "meaningThai": "ทุ่งนา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-144",
@@ -4396,7 +4227,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-145",
@@ -4426,7 +4258,8 @@
         "meaningThai": "เนื้อ / ร่างกาย"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-146",
@@ -4457,7 +4290,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-147",
@@ -4471,11 +4305,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个你好很重要。",
-      "pinyin": "Zhè ge nǐ hǎo hěn zhòng yào.",
-      "thai": "สวัสดีนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4487,7 +4317,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-148",
@@ -4502,11 +4333,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到你们。",
-      "pinyin": "Wǒ men jīng cháng tí dào nǐ men.",
-      "thai": "พวกเรามักจะพูดถึงคุณพหูพจน์บ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4518,7 +4345,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-149",
@@ -4549,7 +4377,8 @@
         "meaningThai": "ก้าน / แห้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-150",
@@ -4563,11 +4392,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个您很重要。",
-      "pinyin": "Zhè ge nín hěn zhòng yào.",
-      "thai": "ท่านนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4579,7 +4404,8 @@
         "meaningThai": "หัวใจ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-151",
@@ -4593,11 +4419,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到牛奶。",
-      "pinyin": "Wǒ men jīng cháng tí dào niú nǎi.",
-      "thai": "พวกเรามักจะพูดถึงนมวัวบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4609,7 +4431,8 @@
         "meaningThai": "วัว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-152",
@@ -4623,11 +4446,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更女。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng nǚ.",
-      "thai": "ผลลัพธ์หญิงกว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4639,7 +4458,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-153",
@@ -4670,7 +4490,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-154",
@@ -4684,11 +4505,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到女朋友。",
-      "pinyin": "Wǒ men jīng cháng tí dào nǚ péng you.",
-      "thai": "พวกเรามักจะพูดถึงแฟนสาวบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4700,7 +4517,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-155",
@@ -4714,11 +4532,7 @@
     "hsk2Level": 5,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个女士很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge nǚ shì hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจคุณหญิง คุณ...นี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4730,7 +4544,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-156",
@@ -4760,7 +4575,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-157",
@@ -4774,11 +4590,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这里看起来很便宜。",
-      "pinyin": "Zhè lǐ kàn qǐ lái hěn pián yi.",
-      "thai": "ที่นี่ดูราคาถูกมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4790,7 +4602,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-158",
@@ -4820,7 +4633,8 @@
         "meaningThai": "น้ำ (สามจุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-159",
@@ -4851,7 +4665,8 @@
         "meaningThai": "หญ้า / พืช"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-160",
@@ -4881,7 +4696,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-161",
@@ -4895,11 +4711,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你起床一下。",
-      "pinyin": "Qǐng nǐ qǐ chuáng yī xià.",
-      "thai": "กรุณาตื่นนอนสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4911,7 +4723,8 @@
         "meaningThai": "เดิน / วิ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-162",
@@ -4926,11 +4739,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有千个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu qiān gè.",
-      "thai": "ที่นี่มีทั้งหมด พัน (1 อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4942,7 +4751,8 @@
         "meaningThai": "สิบ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-163",
@@ -4956,11 +4766,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到前。",
-      "pinyin": "Wǒ men jīng cháng tí dào qián.",
-      "thai": "พวกเรามักจะพูดถึงด้านหน้าก่อนบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -4972,7 +4778,8 @@
         "meaningThai": "มีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-164",
@@ -5003,7 +4810,8 @@
         "meaningThai": "โลหะ / ทอง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-165",
@@ -5034,7 +4842,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-166",
@@ -5049,11 +4858,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力请问。",
-      "pinyin": "Dà jiā dōu zài nǔ lì qǐng wèn.",
-      "thai": "ทุกคนกำลังพยายามฉันขอถามได้ไหม"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5065,7 +4870,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-167",
@@ -5095,7 +4901,8 @@
         "meaningThai": "ส่วนตัว"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-168",
@@ -5109,11 +4916,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个去年很重要。",
-      "pinyin": "Zhè ge qù nián hěn zhòng yào.",
-      "thai": "ปีที่แล้วนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5125,7 +4928,8 @@
         "meaningThai": "ส่วนตัว"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-169",
@@ -5156,7 +4960,8 @@
         "meaningThai": "ไฟ (สี่จุด)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-170",
@@ -5186,7 +4991,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-171",
@@ -5217,7 +5023,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-172",
@@ -5247,7 +5054,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-173",
@@ -5277,7 +5085,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-174",
@@ -5307,7 +5116,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-175",
@@ -5337,7 +5147,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-176",
@@ -5351,11 +5162,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你上班一下。",
-      "pinyin": "Qǐng nǐ shàng bān yī xià.",
-      "thai": "กรุณาเข้างานสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5367,7 +5174,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-177",
@@ -5382,11 +5190,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真上课。",
-      "pinyin": "Wǒ men xū yào rèn zhēn shàng kè.",
-      "thai": "พวกเราจำเป็นต้องเพื่อเข้าชั้นเรียนอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5398,7 +5202,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-178",
@@ -5428,7 +5233,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-179",
@@ -5443,11 +5249,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你上学一下。",
-      "pinyin": "Qǐng nǐ shàng xué yī xià.",
-      "thai": "กรุณาเพื่อไปโรงเรียนสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5459,7 +5261,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-180",
@@ -5489,7 +5292,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-181",
@@ -5520,7 +5324,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-182",
@@ -5551,7 +5356,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-183",
@@ -5565,11 +5371,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真生病。",
-      "pinyin": "Wǒ men xū yào rèn zhēn shēng bìng.",
-      "thai": "พวกเราจำเป็นต้องป่วยอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5581,7 +5383,8 @@
         "meaningThai": "เกิด / ชีวิต"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-184",
@@ -5611,7 +5414,8 @@
         "meaningThai": "สิบ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-185",
@@ -5642,7 +5446,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-186",
@@ -5657,11 +5462,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个时间很重要。",
-      "pinyin": "Zhè ge shí jiān hěn zhòng yào.",
-      "thai": "เวลานี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5673,7 +5474,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-187",
@@ -5687,11 +5489,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到事。",
-      "pinyin": "Wǒ men jīng cháng tí dào shì.",
-      "thai": "พวกเรามักจะพูดถึงเรื่องสิ่งบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5703,7 +5501,8 @@
         "meaningThai": "ตะขอ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-188",
@@ -5734,7 +5533,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-189",
@@ -5749,11 +5549,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个手机很重要。",
-      "pinyin": "Zhè ge shǒu jī hěn zhòng yào.",
-      "thai": "โทรศัพท์มือถือนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5765,7 +5561,8 @@
         "meaningThai": "มือ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-190",
@@ -5796,7 +5593,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-191",
@@ -5811,11 +5609,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个书店很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge shū diàn hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจร้านหนังสือนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5827,7 +5621,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-192",
@@ -5857,7 +5652,8 @@
         "meaningThai": "น้ำ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-193",
@@ -5887,7 +5683,8 @@
         "meaningThai": "น้ำ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-194",
@@ -5901,11 +5698,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你睡一下。",
-      "pinyin": "Qǐng nǐ shuì yī xià.",
-      "thai": "กรุณาที่จะนอนหลับสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5917,7 +5710,8 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-195",
@@ -5948,7 +5742,8 @@
         "meaningThai": "ดวงตา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-196",
@@ -5963,11 +5758,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力说。",
-      "pinyin": "Dà jiā dōu zài nǔ lì shuō.",
-      "thai": "ทุกคนกำลังพยายามที่จะพูดที่จะพูด"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -5979,7 +5770,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-197",
@@ -6010,7 +5802,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-198",
@@ -6040,7 +5833,8 @@
         "meaningThai": "กรอบล้อมรอบ"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-199",
@@ -6071,7 +5865,8 @@
         "meaningThai": "ภูเขา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-200",
@@ -6101,7 +5896,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-201",
@@ -6116,11 +5912,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个它很重要。",
-      "pinyin": "Zhè ge tā hěn zhòng yào.",
-      "thai": "มัน (ใช้กับสัตว์/สิ่งของ)นี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6132,7 +5924,8 @@
         "meaningThai": "หลังคา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-202",
@@ -6162,7 +5955,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-203",
@@ -6177,11 +5971,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个他们很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge tā men hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจพวกเขานี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6193,7 +5983,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-204",
@@ -6208,11 +5999,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个它们很重要。",
-      "pinyin": "Zhè ge tā men hěn zhòng yào.",
-      "thai": "พวกเขานี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6224,7 +6011,8 @@
         "meaningThai": "หลังคา"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-205",
@@ -6239,11 +6027,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到她们。",
-      "pinyin": "Wǒ men jīng cháng tí dào tā men.",
-      "thai": "พวกเรามักจะพูดถึงพวกเขาบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6255,7 +6039,8 @@
         "meaningThai": "ผู้หญิง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-206",
@@ -6285,7 +6070,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-207",
@@ -6299,11 +6085,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个天很重要。",
-      "pinyin": "Zhè ge tiān hěn zhòng yào.",
-      "thai": "วันนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6315,7 +6097,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-208",
@@ -6346,7 +6129,8 @@
         "meaningThai": "ใหญ่"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-209",
@@ -6377,7 +6161,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-210",
@@ -6392,11 +6177,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真听见。",
-      "pinyin": "Wǒ men xū yào rèn zhēn tīng jiàn.",
-      "thai": "พวกเราจำเป็นต้องที่จะได้ยินอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6408,7 +6189,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-211",
@@ -6439,7 +6221,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-212",
@@ -6453,11 +6236,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个外很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge wài hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจข้างนอกนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6469,7 +6248,8 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-213",
@@ -6484,11 +6264,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个外边很重要。",
-      "pinyin": "Zhè ge wài bian hěn zhòng yào.",
-      "thai": "ภายนอกนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6500,7 +6276,8 @@
         "meaningThai": "ยามเย็น"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-214",
@@ -6515,11 +6292,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力玩。",
-      "pinyin": "Dà jiā dōu zài nǔ lì wán.",
-      "thai": "ทุกคนกำลังพยายามเล่น"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6531,7 +6304,8 @@
         "meaningThai": "กษัตริย์ / หยก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-215",
@@ -6545,11 +6319,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更晚。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng wǎn.",
-      "thai": "ผลลัพธ์สายกว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6561,7 +6331,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-216",
@@ -6576,11 +6347,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个晚饭很重要。",
-      "pinyin": "Zhè ge wǎn fàn hěn zhòng yào.",
-      "thai": "อาหารเย็นนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6592,7 +6359,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-217",
@@ -6606,11 +6374,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到晚上。",
-      "pinyin": "Wǒ men jīng cháng tí dào wǎn shang.",
-      "thai": "พวกเรามักจะพูดถึงตอนเย็นบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6622,7 +6386,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-218",
@@ -6653,7 +6418,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-219",
@@ -6668,11 +6434,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真问。",
-      "pinyin": "Wǒ men xū yào rèn zhēn wèn.",
-      "thai": "พวกเราจำเป็นต้องถามอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6684,7 +6446,8 @@
         "meaningThai": "ประตู"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-220",
@@ -6699,11 +6462,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到问题。",
-      "pinyin": "Wǒ men jīng cháng tí dào wèn tí.",
-      "thai": "พวกเรามักจะพูดถึงคำถามบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6715,7 +6474,8 @@
         "meaningThai": "ประตู"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-221",
@@ -6745,7 +6505,8 @@
         "meaningThai": "หอก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-222",
@@ -6776,7 +6537,8 @@
         "meaningThai": "หอก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-223",
@@ -6806,7 +6568,8 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-224",
@@ -6821,11 +6584,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个午饭很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge wǔ fàn hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจอาหารกลางวันนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6837,7 +6596,8 @@
         "meaningThai": "ตัวอักษร 午"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-225",
@@ -6868,7 +6628,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-226",
@@ -6898,7 +6659,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-227",
@@ -6928,7 +6690,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-228",
@@ -6942,11 +6705,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真下班。",
-      "pinyin": "Wǒ men xū yào rèn zhēn xià bān.",
-      "thai": "พวกเราจำเป็นต้องเพื่อออกจากงานอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6958,7 +6717,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-229",
@@ -6973,11 +6733,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力下课。",
-      "pinyin": "Dà jiā dōu zài nǔ lì xià kè.",
-      "thai": "ทุกคนกำลังพยายามเพื่อจบชั้นเรียน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -6989,7 +6745,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-230",
@@ -7019,7 +6776,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-231",
@@ -7049,7 +6807,8 @@
         "meaningThai": "คน / ขา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-232",
@@ -7080,7 +6839,8 @@
         "meaningThai": "หยก / กษัตริย์"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-233",
@@ -7110,7 +6870,8 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-234",
@@ -7140,7 +6901,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-235",
@@ -7154,11 +6916,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到小朋友。",
-      "pinyin": "Wǒ men jīng cháng tí dào xiǎo péng yǒu.",
-      "thai": "พวกเรามักจะพูดถึงเพื่อนตัวน้อยเด็กน้อยบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7170,7 +6928,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-236",
@@ -7185,11 +6944,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个小时很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge xiǎo shí hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจชั่วโมงนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7201,7 +6956,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-237",
@@ -7216,11 +6972,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个小学很重要。",
-      "pinyin": "Zhè ge xiǎo xué hěn zhòng yào.",
-      "thai": "โรงเรียนประถมศึกษานี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7232,7 +6984,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-238",
@@ -7247,11 +7000,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到小学生。",
-      "pinyin": "Wǒ men jīng cháng tí dào xiǎo xué shēng.",
-      "thai": "พวกเรามักจะพูดถึงนักเรียนชั้นประถมศึกษาบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7263,7 +7012,8 @@
         "meaningThai": "เล็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-239",
@@ -7293,7 +7043,8 @@
         "meaningThai": "สอง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-240",
@@ -7324,7 +7075,8 @@
         "meaningThai": "ผ้าคลุม"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-241",
@@ -7355,7 +7107,8 @@
         "meaningThai": "คำพูด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-242",
@@ -7369,11 +7122,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "结果比想象的更新。",
-      "pinyin": "Jié guǒ bǐ xiǎng xiàng de gèng xīn.",
-      "thai": "ผลลัพธ์ใหม่กว่าที่คิดไว้"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7385,7 +7134,8 @@
         "meaningThai": "ขวาน / ชั่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-243",
@@ -7415,7 +7165,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-244",
@@ -7429,11 +7180,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到星期日。",
-      "pinyin": "Wǒ men jīng cháng tí dào xīng qī rì.",
-      "thai": "พวกเรามักจะพูดถึงวันอาทิตย์บ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7445,7 +7192,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-245",
@@ -7459,11 +7207,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个星期天很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge xīng qī tiān hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจวันอาทิตย์นี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7475,7 +7219,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-246",
@@ -7489,11 +7234,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真休息。",
-      "pinyin": "Wǒ men xū yào rèn zhēn xiū xi.",
-      "thai": "พวกเราจำเป็นต้องพักผ่อนอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7505,7 +7246,8 @@
         "meaningThai": "คน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-247",
@@ -7520,11 +7262,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力学。",
-      "pinyin": "Dà jiā dōu zài nǔ lì xué.",
-      "thai": "ทุกคนกำลังพยายามเพื่อเรียนรู้เพื่อศึกษา"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7536,7 +7274,8 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-248",
@@ -7567,7 +7306,8 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-249",
@@ -7598,7 +7338,8 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-250",
@@ -7629,7 +7370,8 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-251",
@@ -7643,11 +7385,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个雪很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge xuě hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจหิมะนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7659,7 +7397,8 @@
         "meaningThai": "ฝน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-252",
@@ -7689,7 +7428,8 @@
         "meaningThai": "หมวดนำ 覀"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-253",
@@ -7703,11 +7443,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力也。",
-      "pinyin": "Dà jiā dōu zài nǔ lì yě.",
-      "thai": "ทุกคนกำลังพยายามก็...ด้วย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7719,7 +7455,8 @@
         "meaningThai": "หมวดนำ 乚"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-254",
@@ -7749,7 +7486,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-255",
@@ -7779,7 +7517,8 @@
         "meaningThai": "เสื้อผ้า"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-256",
@@ -7810,7 +7549,8 @@
         "meaningThai": "กล่องซ่อน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-257",
@@ -7841,7 +7581,8 @@
         "meaningThai": "กล่องซ่อน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-258",
@@ -7855,11 +7596,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有一半个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu yí bàn gè.",
-      "thai": "ที่นี่มีทั้งหมด ครึ่งหนึ่ง อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7871,7 +7608,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-259",
@@ -7885,11 +7623,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有一下个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu yí xià gè.",
-      "thai": "ที่นี่มีทั้งหมด ครั้งหนึ่งเล็กน้อย อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7901,7 +7635,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-260",
@@ -7931,7 +7666,8 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-261",
@@ -7946,11 +7682,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有一点儿个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu yì diǎnr gè.",
-      "thai": "ที่นี่มีทั้งหมด นิดหน่อย นิดหน่อย อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7962,7 +7694,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-262",
@@ -7976,11 +7709,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "numeral",
-    "example": {
-      "hanzi": "这里一共有一些个。",
-      "pinyin": "Zhè lǐ yī gòng yǒu yì xiē gè.",
-      "thai": "ที่นี่มีทั้งหมด บางส่วน อัน"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -7992,7 +7721,8 @@
         "meaningThai": "ขีดนอน / หนึ่ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-263",
@@ -8022,7 +7752,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-264",
@@ -8036,11 +7767,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个有的很重要。",
-      "pinyin": "Zhè ge yǒu de hěn zhòng yào.",
-      "thai": "บางส่วนของพวกเขานี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8052,7 +7779,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-265",
@@ -8067,11 +7795,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力有点儿。",
-      "pinyin": "Dà jiā dōu zài nǔ lì yǒu diǎnr.",
-      "thai": "ทุกคนกำลังพยายามเล็กน้อย เล็กน้อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8083,7 +7807,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-266",
@@ -8097,11 +7822,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个有些很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge yǒu xiē hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจบ้างนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8113,7 +7834,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-267",
@@ -8127,11 +7849,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个雨很重要。",
-      "pinyin": "Zhè ge yǔ hěn zhòng yào.",
-      "thai": "ฝนตกนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8143,7 +7861,8 @@
         "meaningThai": "ตัวอักษร 雨"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-268",
@@ -8157,11 +7876,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
-    "example": {
-      "hanzi": "我买了一元新的。",
-      "pinyin": "Wǒ mǎi le yī yuán xīn de.",
-      "thai": "ฉันซื้ออันใหม่มาหนึ่งหยวน (หน่วยเงินจีน)"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8173,7 +7888,8 @@
         "meaningThai": "ขา / เด็ก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-269",
@@ -8203,7 +7919,8 @@
         "meaningThai": "ดวงจันทร์ / เดือน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-270",
@@ -8217,11 +7934,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真再。",
-      "pinyin": "Wǒ men xū yào rèn zhēn zài.",
-      "thai": "พวกเราจำเป็นต้องอีกครั้งอย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8233,7 +7946,8 @@
         "meaningThai": "ขอบเขต"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-271",
@@ -8263,7 +7977,8 @@
         "meaningThai": "ดิน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-272",
@@ -8294,7 +8009,8 @@
         "meaningThai": "ขอบเขต"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-273",
@@ -8308,11 +8024,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "adjective",
-    "example": {
-      "hanzi": "这件事非常早。",
-      "pinyin": "Zhè jiàn shì fēi cháng zǎo.",
-      "thai": "เรื่องนี้ในช่วงต้นมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8324,7 +8036,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-274",
@@ -8339,11 +8052,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到早饭。",
-      "pinyin": "Wǒ men jīng cháng tí dào zǎo fàn.",
-      "thai": "พวกเรามักจะพูดถึงอาหารเช้าบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8355,7 +8064,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-275",
@@ -8369,11 +8079,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个早上很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge zǎo shang hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจตอนเช้านี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8385,7 +8091,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-276",
@@ -8416,7 +8123,8 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-277",
@@ -8447,7 +8155,8 @@
         "meaningThai": "หัวใจ / ความคิด"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-278",
@@ -8461,11 +8170,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "请你找一下。",
-      "pinyin": "Qǐng nǐ zhǎo yī xià.",
-      "thai": "กรุณาหาสักหน่อย"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8477,7 +8182,8 @@
         "meaningThai": "มือ"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-279",
@@ -8508,7 +8214,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-280",
@@ -8523,11 +8230,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到这边。",
-      "pinyin": "Wǒ men jīng cháng tí dào zhè biān.",
-      "thai": "พวกเรามักจะพูดถึงที่นี่บ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8539,7 +8242,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-281",
@@ -8570,7 +8274,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-282",
@@ -8585,11 +8290,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个这里很重要。",
-      "pinyin": "Zhè ge zhè lǐ hěn zhòng yào.",
-      "thai": "ที่นี่นี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8601,7 +8302,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-283",
@@ -8616,11 +8318,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到这儿。",
-      "pinyin": "Wǒ men jīng cháng tí dào zhèr.",
-      "thai": "พวกเรามักจะพูดถึงที่นี่บ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8632,7 +8330,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-284",
@@ -8647,11 +8346,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个这些很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge zhè xiē hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจเหล่านี้นี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8663,7 +8358,8 @@
         "meaningThai": "การเดินทาง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-285",
@@ -8693,7 +8389,8 @@
         "meaningThai": "ตา"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-286",
@@ -8707,11 +8404,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "大家都在努力正在。",
-      "pinyin": "Dà jiā dōu zài nǔ lì zhèng zài.",
-      "thai": "ทุกคนกำลังพยายามกำลัง...อยู่"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8723,7 +8416,8 @@
         "meaningThai": "หยุด"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-287",
@@ -8738,11 +8432,7 @@
     "hsk2Level": 3,
     "hsk3Level": 1,
     "partOfSpeech": "classifier",
-    "example": {
-      "hanzi": "我买了一只新的。",
-      "pinyin": "Wǒ mǎi le yī zhī xīn de.",
-      "thai": "ฉันซื้ออันใหม่มาหนึ่งวัดคำสำหรับสัตว์อย่างใดอย่างหนึ่งคู่"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8754,7 +8444,8 @@
         "meaningThai": "ปาก"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-288",
@@ -8768,11 +8459,7 @@
     "hsk2Level": 2,
     "hsk3Level": 1,
     "partOfSpeech": "verb",
-    "example": {
-      "hanzi": "我们需要认真知道。",
-      "pinyin": "Wǒ men xū yào rèn zhēn zhī dào.",
-      "thai": "พวกเราจำเป็นต้องรู้อย่างตั้งใจ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8784,7 +8471,8 @@
         "meaningThai": "ลูกศร"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-289",
@@ -8815,7 +8503,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-290",
@@ -8829,11 +8518,7 @@
     "hsk2Level": 4,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个中文很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge zhōng wén hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจภาษาจีนนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8845,7 +8530,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-291",
@@ -8875,7 +8561,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-292",
@@ -8890,11 +8577,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我们经常提到中学。",
-      "pinyin": "Wǒ men jīng cháng tí dào zhōng xué.",
-      "thai": "พวกเรามักจะพูดถึงโรงเรียนมัธยมต้นบ่อยๆ"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8906,7 +8589,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-293",
@@ -8921,11 +8605,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "我对这个中学生很感兴趣。",
-      "pinyin": "Wǒ duì zhè ge zhōng xué shēng hěn gǎn xìng qù.",
-      "thai": "ฉันสนใจนักเรียนมัธยมต้นนี้มาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -8937,7 +8617,8 @@
         "meaningThai": "ขีดตั้ง"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   },
   {
     "id": "hsk1-294",
@@ -8967,7 +8648,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-295",
@@ -8997,7 +8679,8 @@
         "meaningThai": "ต้นไม้ / ไม้"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-296",
@@ -9027,7 +8710,8 @@
         "meaningThai": "เด็ก / ลูก"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-297",
@@ -9057,7 +8741,8 @@
         "meaningThai": "ดวงอาทิตย์ / วัน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-298",
@@ -9087,7 +8772,8 @@
         "meaningThai": "ดิน"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-299",
@@ -9117,7 +8803,8 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": false,
+    "reviewed": "human"
   },
   {
     "id": "hsk1-300",
@@ -9132,11 +8819,7 @@
     "hsk2Level": null,
     "hsk3Level": 1,
     "partOfSpeech": "noun",
-    "example": {
-      "hanzi": "这个做饭很重要。",
-      "pinyin": "Zhè ge zuò fàn hěn zhòng yào.",
-      "thai": "การปรุงอาหารนี้สำคัญมาก"
-    },
+    "example": null,
     "audioRef": {
       "type": "tts",
       "lang": "zh-CN",
@@ -9148,6 +8831,7 @@
         "meaningThai": "คน (ด้านข้าง)"
       }
     ],
-    "needsReview": false
+    "needsReview": true,
+    "reviewed": "unreviewed"
   }
 ]

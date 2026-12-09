@@ -7,11 +7,18 @@
 
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
-import { fetchHsk1Words } from '../core/deck.js';
+import {
+  HSK_LEVELS,
+  fetchLevelWords,
+  getSelectedHskLevel,
+  setSelectedHskLevel
+} from '../core/curriculum.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
 import { prefersReducedMotion } from '../ui/motion.js';
 import {
   WRITING_MODES,
+  WRITING_LEVELS,
+  normalizeWritingLevel,
   buildCharacterCatalog,
   loadHanziWriterLibrary,
   fetchCharacterStrokeData,
@@ -21,22 +28,40 @@ import {
   createMiZiGeSvg,
   readCssColorVar
 } from '../ui/components/state-cards.js';
+import { getHskWaterTheme } from '../ui/components/hanflow-brand.js';
 
 export function createWritingScreen(options = {}) {
   const initialChar = options.initialChar || null;
-  const loadWords = options.loadWords || (() => fetchHsk1Words());
+  const customLoadWords = typeof options.loadWords === 'function' ? options.loadWords : null;
   const loadWriter = options.loadWriter || (() => loadHanziWriterLibrary());
-  const loadStrokeData = options.loadStrokeData || ((ch) => fetchCharacterStrokeData(ch));
+  const loadStrokeData =
+    options.loadStrokeData ||
+    ((ch, lvl) => fetchCharacterStrokeData(ch, { level: lvl, fallbackAcrossLevels: true }));
   const speech = options.speech || createSpeechPlayer();
 
   const root = document.createElement('section');
   root.className = 'writing-screen';
   root.dataset.screen = '/writing';
 
+  const levelBar = document.createElement('div');
+  levelBar.className = 'level-switcher writing-level-bar';
+  levelBar.setAttribute('role', 'group');
+  levelBar.setAttribute('aria-label', 'เลือกระดับตัวอักษร HSK 1–6');
+
   const modeBar = document.createElement('div');
   modeBar.className = 'writing-mode-group';
   modeBar.setAttribute('role', 'group');
   modeBar.setAttribute('aria-label', 'โหมดฝึกเขียนตัวจีน');
+
+  const searchRow = document.createElement('div');
+  searchRow.className = 'writing-search-row';
+  const searchInput = document.createElement('input');
+  searchInput.type = 'search';
+  searchInput.className = 'writing-search-input';
+  searchInput.dataset.testid = 'writing-search-input';
+  searchInput.placeholder = 'ค้นหาตัวอักษร / พินอิน / ความหมายไทย...';
+  searchInput.setAttribute('aria-label', 'ค้นหาตัวอักษรสำหรับฝึกเขียน');
+  searchRow.appendChild(searchInput);
 
   const card = document.createElement('div');
   card.className = 'writing-card';
@@ -99,17 +124,42 @@ export function createWritingScreen(options = {}) {
 
   const strip = document.createElement('div');
   strip.className = 'char-strip';
-  strip.setAttribute('aria-label', 'เลือกตัวอักษรจีน HSK 1');
+  strip.setAttribute('aria-label', 'เลือกตัวอักษรจีน HSK 1–6');
 
   card.append(metaRow, gridFrame, statusBanner, navRow);
-  root.append(modeBar, card, strip);
+  root.append(levelBar, modeBar, searchRow, card, strip);
 
+  let activeLevel = 1;
+  let fullCatalog = [];
   let catalog = [];
   let currentIdx = 0;
   let activeMode = 'faint-guide';
   let writerInstance = null;
   let HanziWriterRef = null;
   let destroyed = false;
+
+  function renderLevelButtons() {
+    levelBar.replaceChildren();
+    for (const lvl of WRITING_LEVELS) {
+      const meta = HSK_LEVELS[lvl - 1];
+      const water = getHskWaterTheme(lvl);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'level-chip';
+      chip.dataset.writingLevel = String(lvl);
+      chip.style.setProperty('--hsk-chip-bg', water.hex);
+      chip.setAttribute('aria-pressed', String(lvl === activeLevel));
+      chip.textContent = meta ? meta.code : `HSK ${lvl}`;
+      chip.addEventListener('click', async () => {
+        if (lvl === activeLevel) return;
+        activeLevel = await setSelectedHskLevel(storage, lvl);
+        events.emit('curriculum:levelChange', { level: activeLevel });
+        searchInput.value = '';
+        await loadLevelCatalog(activeLevel);
+      });
+      levelBar.appendChild(chip);
+    }
+  }
 
   function renderModeButtons() {
     modeBar.replaceChildren();
@@ -129,8 +179,34 @@ export function createWritingScreen(options = {}) {
     }
   }
 
+  function applySearchFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      catalog = fullCatalog;
+    } else {
+      catalog = fullCatalog.filter(
+        (item) =>
+          item.char.includes(q) ||
+          item.sourceWord.includes(q) ||
+          item.pinyin.toLowerCase().includes(q) ||
+          item.thaiMeaning.toLowerCase().includes(q)
+      );
+    }
+    currentIdx = 0;
+    renderCharStrip();
+    if (catalog.length === 0) {
+      charTitle.textContent = `ไม่พบตัวอักษรที่ตรงกับ "${searchInput.value.trim()}"`;
+      charSub.textContent = 'ลองค้นหาด้วยตัวอักษรจีน พินอิน หรือความหมายไทยอื่น';
+      mountTarget.replaceChildren();
+      statusBanner.textContent = 'ไม่พบตัวอักษรที่ตรงกับการค้นหา';
+      return;
+    }
+    mountActiveCharacter();
+  }
+
   function renderCharStrip() {
     strip.replaceChildren();
+    if (!catalog.length) return;
     // Render quick window of characters around currentIdx (plus full navigation via prev/next)
     const start = Math.max(0, currentIdx - 6);
     const end = Math.min(catalog.length, start + 24);
@@ -153,7 +229,8 @@ export function createWritingScreen(options = {}) {
   async function mountActiveCharacter() {
     if (!catalog.length) return;
     const item = catalog[currentIdx];
-    charTitle.textContent = `${item.char} (${item.pinyin}) · ตัวที่ ${currentIdx + 1}/${catalog.length}`;
+    const lvlLabel = `HSK ${item.hskLevel || activeLevel}`;
+    charTitle.textContent = `${item.char} (${item.pinyin}) · ${lvlLabel} · ตัวที่ ${currentIdx + 1}/${catalog.length}`;
     charSub.textContent = `จากคำว่า "${item.sourceWord}" — ${item.thaiMeaning}`;
     mountTarget.replaceChildren();
     writerInstance = null;
@@ -173,7 +250,7 @@ export function createWritingScreen(options = {}) {
     // Pre-verify stroke data so unsupported characters fail gracefully with a clear Thai message
     let strokeJson = null;
     try {
-      strokeJson = await loadStrokeData(item.char);
+      strokeJson = await loadStrokeData(item.char, item.hskLevel || activeLevel);
     } catch {
       if (destroyed) return;
       const fallback = document.createElement('div');
@@ -270,29 +347,57 @@ export function createWritingScreen(options = {}) {
     mountActiveCharacter();
   });
 
-  async function init() {
-    renderModeButtons();
-    statusBanner.textContent = 'กำลังโหลดรายการตัวอักษร HSK 1...';
+  searchInput.addEventListener('input', () => {
+    applySearchFilter();
+  });
+
+  async function loadLevelCatalog(level, targetInitialChar = null) {
+    activeLevel = normalizeWritingLevel(level);
+    renderLevelButtons();
+    statusBanner.textContent = `กำลังโหลดรายการตัวอักษร HSK ${activeLevel}...`;
     try {
-      const words = await loadWords();
+      const words = customLoadWords ? await customLoadWords(activeLevel) : await fetchLevelWords(activeLevel);
       if (destroyed) return;
-      catalog = buildCharacterCatalog(words);
-      if (initialChar) {
-        const found = catalog.findIndex((c) => c.char === initialChar);
+      fullCatalog = buildCharacterCatalog(words);
+      catalog = fullCatalog;
+      currentIdx = 0;
+
+      if (targetInitialChar) {
+        let found = catalog.findIndex((c) => c.char === targetInitialChar);
+        if (found === -1 && !customLoadWords) {
+          for (const lvl of WRITING_LEVELS) {
+            if (lvl === activeLevel) continue;
+            const lvlWords = await fetchLevelWords(lvl).catch(() => []);
+            if (destroyed) return;
+            const lvlCatalog = buildCharacterCatalog(lvlWords);
+            const lvlIdx = lvlCatalog.findIndex((c) => c.char === targetInitialChar);
+            if (lvlIdx >= 0) {
+              activeLevel = lvl;
+              renderLevelButtons();
+              fullCatalog = lvlCatalog;
+              catalog = lvlCatalog;
+              found = lvlIdx;
+              break;
+            }
+          }
+        }
         if (found >= 0) {
           currentIdx = found;
         } else {
-          catalog.unshift({
-            char: initialChar,
-            cardId: `char:${initialChar}`,
+          fullCatalog.unshift({
+            char: targetInitialChar,
+            cardId: `char:${targetInitialChar}`,
             pinyin: '—',
-            sourceWord: initialChar,
-            thaiMeaning: 'ตัวอักษรนอกรายการ HSK 1',
-            radical: null
+            sourceWord: targetInitialChar,
+            thaiMeaning: 'ตัวอักษรจากคลังคำศัพท์',
+            radical: null,
+            hskLevel: activeLevel
           });
+          catalog = fullCatalog;
           currentIdx = 0;
         }
       }
+
       renderCharStrip();
       await mountActiveCharacter();
     } catch (err) {
@@ -301,8 +406,24 @@ export function createWritingScreen(options = {}) {
     }
   }
 
+  async function init() {
+    renderModeButtons();
+    const savedLevel = await getSelectedHskLevel(storage);
+    if (destroyed) return;
+    await loadLevelCatalog(savedLevel, initialChar);
+  }
+
   const unsubTheme = events.on('theme:change', () => {
     if (!destroyed && catalog.length) mountActiveCharacter();
+  });
+
+  const unsubLevel = events.on('curriculum:levelChange', ({ level }) => {
+    if (destroyed) return;
+    const norm = normalizeWritingLevel(level);
+    if (norm !== activeLevel) {
+      searchInput.value = '';
+      loadLevelCatalog(norm);
+    }
   });
 
   init();
@@ -312,6 +433,7 @@ export function createWritingScreen(options = {}) {
     cleanup() {
       destroyed = true;
       unsubTheme();
+      unsubLevel();
     }
   };
 }

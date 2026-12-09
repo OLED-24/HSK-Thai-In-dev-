@@ -1,17 +1,31 @@
 /**
  * Phase 12 Server-Side Proxy & Local Static Dev Server.
  * Keeps ANTHROPIC_API_KEY and AZURE_SPEECH_KEY strictly on the server (never in client code).
+ * Includes IP-bound rate limiting, optional Bearer auth, strict input validation,
+ * safe URL decoding, and gzip/brotli compression for static assets.
  * Run: `bun server/proxy.js` or `node server/proxy.js` (default http://localhost:4173)
  */
 
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
 const HOST = process.env.HOST || '0.0.0.0';
 const MAX_DAILY_REQUESTS_PER_USER = Number(process.env.COACH_DAILY_LIMIT || 30);
+const DEFAULT_CLAUDE_MODEL = 'claude-haiku-4-5-20251001';
+const MAX_MESSAGES = 10;
+const MAX_MESSAGE_LENGTH = 500;
+
+export const ALLOWED_SCENARIOS = Object.freeze({
+  ordering_food: 'Ordering food at a casual Chinese restaurant',
+  asking_directions: 'Asking for directions to a subway station or landmark',
+  job_interview: 'Simple self-introduction and background in a job interview'
+});
+
+const ALLOWED_ROLES = new Set(['user', 'assistant']);
 
 const MIME_TYPES = Object.freeze({
   '.html': 'text/html; charset=utf-8',
@@ -24,14 +38,45 @@ const MIME_TYPES = Object.freeze({
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.wav': 'audio/wav',
-  '.mp3': 'audio/mpeg'
+  '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff'
 });
+
+const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.webmanifest', '.svg']);
 
 /** @type {Map<string, { date: string, count: number }>} */
 const rateBuckets = new Map();
 
 function getTodayKey() {
   return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Resolves a server-trusted rate-limit key bound to client IP (never trusting client-spoofed x-learner-id alone).
+ */
+export function resolveClientRateKey(req) {
+  const trustProxy = process.env.TRUST_PROXY === 'true';
+  const forwarded = trustProxy ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '';
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown-ip';
+  return `ip:${ip}`;
+}
+
+/**
+ * Verifies optional server-side Bearer auth when COACH_AUTH_TOKEN is configured.
+ */
+function verifyCoachAuth(req) {
+  const expectedToken = process.env.COACH_AUTH_TOKEN || '';
+  if (!expectedToken) return { ok: true };
+  const authHeader = String(req.headers['authorization'] || '');
+  if (!authHeader.startsWith('Bearer ')) {
+    return { ok: false, error: 'จำเป็นต้องยืนยันตัวตนก่อนใช้งานโค้ช AI' };
+  }
+  const token = authHeader.slice(7).trim();
+  if (token !== expectedToken) {
+    return { ok: false, error: 'โทเคนยืนยันตัวตนไม่ถูกต้อง' };
+  }
+  return { ok: true };
 }
 
 function checkRateLimit(userKey) {
@@ -46,6 +91,55 @@ function checkRateLimit(userKey) {
   }
   bucket.count += 1;
   return { allowed: true, remaining: MAX_DAILY_REQUESTS_PER_USER - bucket.count };
+}
+
+/**
+ * Validates and sanitizes chat messages and scenarioId before sending to upstream LLM.
+ */
+export function validateCoachPayload(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { valid: false, error: 'ข้อมูลคำขอไม่ถูกต้อง' };
+  }
+
+  const scenarioId = typeof body.scenarioId === 'string' ? body.scenarioId.trim() : 'ordering_food';
+  if (!Object.prototype.hasOwnProperty.call(ALLOWED_SCENARIOS, scenarioId)) {
+    return { valid: false, error: 'สถานการณ์สนทนาไม่ได้รับอนุญาต' };
+  }
+
+  const hskLevel = Math.min(9, Math.max(1, Number(body.hskLevel) || 1));
+
+  if (body.messages !== undefined && !Array.isArray(body.messages)) {
+    return { valid: false, error: 'รูปแบบประวัติข้อความไม่ถูกต้อง' };
+  }
+
+  const rawMessages = Array.isArray(body.messages) ? body.messages.slice(-MAX_MESSAGES) : [];
+  const sanitizedMessages = [];
+  for (const msg of rawMessages) {
+    if (!msg || typeof msg !== 'object') {
+      return { valid: false, error: 'รูปแบบข้อความไม่ถูกต้อง' };
+    }
+    if (!ALLOWED_ROLES.has(msg.role)) {
+      return { valid: false, error: 'role ของข้อความต้องเป็น user หรือ assistant เท่านั้น' };
+    }
+    if (typeof msg.content !== 'string' || msg.content.trim().length === 0) {
+      return { valid: false, error: 'เนื้อหาข้อความต้องไม่ว่าง' };
+    }
+    if (msg.content.length > MAX_MESSAGE_LENGTH) {
+      return {
+        valid: false,
+        error: `ข้อความยาวเกิน ${MAX_MESSAGE_LENGTH} ตัวอักษร`
+      };
+    }
+    sanitizedMessages.push({ role: msg.role, content: msg.content.trim() });
+  }
+
+  return {
+    valid: true,
+    scenarioId,
+    scenarioDescription: ALLOWED_SCENARIOS[scenarioId],
+    hskLevel,
+    messages: sanitizedMessages
+  };
 }
 
 async function readJsonBody(req) {
@@ -72,8 +166,13 @@ function sendJson(res, status, data) {
 }
 
 async function handleCoachChat(req, res) {
-  const userKey = String(req.headers['x-learner-id'] || req.socket.remoteAddress || 'anon');
-  const quota = checkRateLimit(userKey);
+  const auth = verifyCoachAuth(req);
+  if (!auth.ok) {
+    return sendJson(res, 401, { error: auth.error, code: 'UNAUTHORIZED' });
+  }
+
+  const userKey = resolveClientRateKey(req);
+  const quota = checkRateLimit(`chat:${userKey}`);
   if (!quota.allowed) {
     return sendJson(res, 429, {
       error: 'ใช้งานโค้ช AI ครบโควตาวันนี้แล้ว กรุณาลองใหม่พรุ่งนี้',
@@ -88,6 +187,11 @@ async function handleCoachChat(req, res) {
     return sendJson(res, 400, { error: 'ข้อมูลคำขอไม่ถูกต้อง' });
   }
 
+  const validated = validateCoachPayload(body);
+  if (!validated.valid) {
+    return sendJson(res, 400, { error: validated.error, code: 'INVALID_INPUT' });
+  }
+
   const apiKey = process.env.ANTHROPIC_API_KEY || '';
   if (!apiKey) {
     return sendJson(res, 200, {
@@ -97,11 +201,10 @@ async function handleCoachChat(req, res) {
     });
   }
 
-  const hskLevel = Math.min(6, Math.max(1, Number(body.hskLevel) || 1));
   const systemPrompt = [
     `You are a friendly Mandarin Chinese tutor for Thai Gen Z learners.`,
-    `Scenario: ${body.scenarioId || 'ordering_food'}.`,
-    `Strictly keep Chinese vocabulary within HSK ${hskLevel}.`,
+    `Scenario: ${validated.scenarioDescription}.`,
+    `Strictly keep Chinese vocabulary within HSK ${validated.hskLevel}.`,
     `Respond ONLY with valid JSON: {"replyHanzi":"...","replyPinyin":"...","replyThai":"...","correction":{"hasIssue":boolean,"correctedHanzi":"...","explanationThai":"..."}}.`
   ].join(' ');
 
@@ -114,10 +217,10 @@ async function handleCoachChat(req, res) {
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: process.env.CLAUDE_MODEL || 'claude-3-5-haiku-latest',
+        model: process.env.CLAUDE_MODEL || DEFAULT_CLAUDE_MODEL,
         max_tokens: 320,
         system: systemPrompt,
-        messages: (Array.isArray(body.messages) ? body.messages : []).slice(-10)
+        messages: validated.messages
       })
     });
 
@@ -144,7 +247,12 @@ async function handleCoachChat(req, res) {
 }
 
 async function handlePronunciation(req, res) {
-  const userKey = String(req.headers['x-learner-id'] || req.socket.remoteAddress || 'anon');
+  const auth = verifyCoachAuth(req);
+  if (!auth.ok) {
+    return sendJson(res, 401, { error: auth.error, code: 'UNAUTHORIZED' });
+  }
+
+  const userKey = resolveClientRateKey(req);
   const quota = checkRateLimit(`pron:${userKey}`);
   if (!quota.allowed) {
     return sendJson(res, 429, {
@@ -169,10 +277,15 @@ async function handlePronunciation(req, res) {
     return sendJson(res, 400, { error: 'ข้อมูลเสียงไม่ถูกต้อง' });
   }
 
+  const targetHanzi = typeof body.targetHanzi === 'string' ? body.targetHanzi.trim().slice(0, 60) : '';
+  if (!targetHanzi) {
+    return sendJson(res, 400, { error: 'กรุณาระบุข้อความอ้างอิงภาษาจีน' });
+  }
+
   try {
     const pronConfig = Buffer.from(
       JSON.stringify({
-        ReferenceText: body.targetHanzi || '',
+        ReferenceText: targetHanzi,
         GradingSystem: 'HundredMark',
         Granularity: 'Syllable',
         Dimension: 'Comprehensive'
@@ -206,14 +319,40 @@ async function handlePronunciation(req, res) {
   }
 }
 
+const BLOCKED_PREFIXES = ['/server', '/tests', '/.git', '/.github'];
+const BLOCKED_FILES = new Set([
+  '/package.json',
+  '/package-lock.json',
+  '/handoff.md',
+  '/readme.md',
+  '/ai_review_bundle.md'
+]);
+
+function isPublicStaticPath(relPath) {
+  const lower = relPath.toLowerCase();
+  if (lower.includes('/.') || lower.endsWith('.zip') || lower.endsWith('.env')) return false;
+  if (BLOCKED_FILES.has(lower)) return false;
+  if (BLOCKED_PREFIXES.some((p) => lower === p || lower.startsWith(`${p}/`))) return false;
+  return true;
+}
+
 async function serveStatic(req, res) {
-  const urlObj = new URL(req.url, `http://localhost:${PORT}`);
-  let relPath = decodeURIComponent(urlObj.pathname);
+  let relPath;
+  try {
+    const urlObj = new URL(req.url || '/', `http://localhost:${PORT}`);
+    relPath = decodeURIComponent(urlObj.pathname);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
   if (relPath === '/' || relPath === '') relPath = '/index.html';
 
   const safePath = path.normalize(path.join(ROOT_DIR, relPath));
-  if (!safePath.startsWith(ROOT_DIR)) {
-    res.writeHead(403);
+  const withinRoot = safePath === ROOT_DIR || safePath.startsWith(ROOT_DIR + path.sep);
+  if (!withinRoot || !isPublicStaticPath(relPath)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;
   }
@@ -223,10 +362,31 @@ async function serveStatic(req, res) {
     const filePath = stat.isDirectory() ? path.join(safePath, 'index.html') : safePath;
     const ext = path.extname(filePath).toLowerCase();
     const content = await fs.readFile(filePath);
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache'
-    });
+      'Cache-Control': ext === '.woff2' || ext === '.woff' ? 'public, max-age=31536000, immutable' : 'no-cache'
+    };
+
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    if (COMPRESSIBLE_EXTS.has(ext) && content.length > 1024) {
+      headers['Vary'] = 'Accept-Encoding';
+      if (acceptEncoding.includes('br')) {
+        const compressed = zlib.brotliCompressSync(content);
+        headers['Content-Encoding'] = 'br';
+        res.writeHead(200, headers);
+        res.end(compressed);
+        return;
+      }
+      if (acceptEncoding.includes('gzip')) {
+        const compressed = zlib.gzipSync(content);
+        headers['Content-Encoding'] = 'gzip';
+        res.writeHead(200, headers);
+        res.end(compressed);
+        return;
+      }
+    }
+
+    res.writeHead(200, headers);
     res.end(content);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -236,27 +396,36 @@ async function serveStatic(req, res) {
 
 export function createAppServer() {
   return http.createServer(async (req, res) => {
-    const urlObj = new URL(req.url || '/', `http://localhost:${PORT}`);
-    if (req.method === 'GET' && urlObj.pathname === '/api/health') {
-      return sendJson(res, 200, {
-        ok: true,
-        claudeConfigured: Boolean(process.env.ANTHROPIC_API_KEY),
-        azureConfigured: Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION)
-      });
+    try {
+      const urlObj = new URL(req.url || '/', `http://localhost:${PORT}`);
+      if (req.method === 'GET' && urlObj.pathname === '/api/health') {
+        return sendJson(res, 200, {
+          ok: true,
+          claudeConfigured: Boolean(process.env.ANTHROPIC_API_KEY),
+          claudeModel: process.env.CLAUDE_MODEL || DEFAULT_CLAUDE_MODEL,
+          azureConfigured: Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION),
+          authRequired: Boolean(process.env.COACH_AUTH_TOKEN)
+        });
+      }
+      if (req.method === 'POST' && urlObj.pathname === '/api/coach/chat') {
+        return await handleCoachChat(req, res);
+      }
+      if (req.method === 'POST' && urlObj.pathname === '/api/coach/pronunciation') {
+        return await handlePronunciation(req, res);
+      }
+      return await serveStatic(req, res);
+    } catch {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      }
+      res.end('Internal Server Error');
     }
-    if (req.method === 'POST' && urlObj.pathname === '/api/coach/chat') {
-      return handleCoachChat(req, res);
-    }
-    if (req.method === 'POST' && urlObj.pathname === '/api/coach/pronunciation') {
-      return handlePronunciation(req, res);
-    }
-    return serveStatic(req, res);
   });
 }
 
 if (import.meta.main || process.argv[1]?.endsWith('proxy.js')) {
   const server = createAppServer();
   server.listen(PORT, HOST, () => {
-    console.log(`HSK ไทย server & AI proxy running at http://localhost:${PORT} (host ${HOST})`);
+    console.log(`HanFlow server & AI proxy running at http://localhost:${PORT} (host ${HOST})`);
   });
 }

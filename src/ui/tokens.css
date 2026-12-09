@@ -39,11 +39,11 @@
   --hsk-9: #fb7185;
   --hsk-chip-ink: #0b0f1a;
 
-  /* Typography Stack & Scale */
-  --font-brand: "Sora", "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-sans: "Sora", "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-hanzi: "Noto Sans SC", "Noto Sans Thai", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-glyph: "Ma Shan Zheng", "Noto Sans SC", serif;
+  /* Typography Stack & Scale (with resilient offline Thai & Simplified Chinese fallbacks) */
+  --font-brand: "Sora", "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Thonburi", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-sans: "Sora", "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Thonburi", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-hanzi: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans Thai", sans-serif;
+  --font-glyph: "Ma Shan Zheng", "Noto Sans SC", "Kaiti SC", "STKaiti", serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   --font-display-size: 2.5rem;
@@ -100,6 +100,9 @@
   --shadow-raised:
     inset 0 1px 0 rgba(246, 244, 255, 0.06),
     0 -8px 28px rgba(168, 85, 247, 0.12);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent:
     0 6px 24px -4px rgba(168, 85, 247, 0.42),
     0 4px 16px -4px rgba(34, 211, 238, 0.36);
@@ -213,6 +216,9 @@
   /* Light Elevation: soft shadow per spec */
   --shadow-card: 0 8px 24px rgba(20, 18, 42, 0.08);
   --shadow-raised: 0 -8px 24px rgba(20, 18, 42, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 8px 24px rgba(168, 85, 247, 0.25);
 
   --status-success: #059669;
@@ -245,6 +251,9 @@
   --accent-depth: #7e22ce;
   --border-focus: #c084fc;
   --text-on-accent: #140822;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 30px -8px rgba(192, 132, 252, 0.55);
   --bg-glow-a: rgba(192, 132, 252, 0.15);
   --bg-glow-b: rgba(244, 114, 182, 0.09);
@@ -257,6 +266,9 @@
   --accent-depth: #581c87;
   --border-focus: #7e22ce;
   --text-on-accent: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 26px -8px rgba(126, 34, 206, 0.45);
   --bg-glow-a: rgba(126, 34, 206, 0.11);
   --bg-glow-b: rgba(219, 39, 119, 0.07);
@@ -269,6 +281,9 @@
   --accent-depth: #be185d;
   --border-focus: #f472b6;
   --text-on-accent: #1d0712;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 30px -8px rgba(244, 114, 182, 0.55);
   --bg-glow-a: rgba(244, 114, 182, 0.15);
   --bg-glow-b: rgba(192, 132, 252, 0.09);
@@ -281,6 +296,9 @@
   --accent-depth: #831843;
   --border-focus: #be185d;
   --text-on-accent: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 26px -8px rgba(190, 24, 93, 0.45);
   --bg-glow-a: rgba(190, 24, 93, 0.1);
   --bg-glow-b: rgba(126, 34, 206, 0.07);
@@ -293,6 +311,9 @@
   --accent-depth: #c2410c;
   --border-focus: #fb923c;
   --text-on-accent: #1c0c04;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 30px -8px rgba(251, 146, 60, 0.55);
   --bg-glow-a: rgba(251, 146, 60, 0.15);
   --bg-glow-b: rgba(251, 191, 36, 0.09);
@@ -305,6 +326,9 @@
   --accent-depth: #7c2d12;
   --border-focus: #c2410c;
   --text-on-accent: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 26px -8px rgba(194, 65, 12, 0.45);
   --bg-glow-a: rgba(194, 65, 12, 0.11);
   --bg-glow-b: rgba(217, 119, 6, 0.08);
@@ -317,6 +341,9 @@
   --accent-depth: #64748b;
   --border-focus: #e2e8f0;
   --text-on-accent: #0f172a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 30px -8px rgba(203, 213, 225, 0.35);
   --bg-glow-a: rgba(148, 163, 184, 0.12);
   --bg-glow-b: rgba(100, 116, 139, 0.08);
@@ -329,6 +356,9 @@
   --accent-depth: #0f172a;
   --border-focus: #334155;
   --text-on-accent: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-raised);
   --glow-accent: 0 10px 26px -8px rgba(51, 65, 85, 0.35);
   --bg-glow-a: rgba(51, 65, 85, 0.09);
   --bg-glow-b: rgba(100, 116, 139, 0.06);

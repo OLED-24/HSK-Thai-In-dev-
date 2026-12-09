@@ -20,6 +20,24 @@ export function createLoadingCard(messageThai = 'กำลังโหลดข�
   return card;
 }
 
+export function createSkeletonCard({ rows = 3, label = 'กำลังโหลดข้อมูล...' } = {}) {
+  const card = document.createElement('div');
+  card.className = 'shell-card skeleton-card';
+  card.setAttribute('aria-busy', 'true');
+  card.setAttribute('aria-label', label);
+
+  const titleBar = document.createElement('div');
+  titleBar.className = 'skeleton-line skeleton-line--title';
+  card.appendChild(titleBar);
+
+  for (let i = 0; i < rows; i += 1) {
+    const line = document.createElement('div');
+    line.className = `skeleton-line${i === rows - 1 ? ' skeleton-line--short' : ''}`;
+    card.appendChild(line);
+  }
+  return card;
+}
+
 export function createEmptyStateCard(titleThai, noteThai) {
   const resolvedTitle =
     titleThai && typeof titleThai === 'object' ? titleThai.title || '' : titleThai;

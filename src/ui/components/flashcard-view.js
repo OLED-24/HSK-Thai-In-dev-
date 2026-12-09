@@ -4,7 +4,7 @@
  */
 
 import { Rating } from '../../core/scheduler.js';
-import { formatNextDueThai } from '../../core/deck.js';
+import { formatNextDueThai, buildClozePrompt } from '../../core/deck.js';
 import { deriveToneNumber } from '../../core/tones.js';
 import { createRubyHanzi, createTonePinyinChips } from './ruby-pinyin.js';
 
@@ -35,6 +35,7 @@ export function createStudySkeleton() {
 export function createFlashcardElement({
   word,
   pinyinMode,
+  studyMode = 'cn-to-th',
   tapRevealed,
   isFlipped,
   onFlip,
@@ -48,6 +49,7 @@ export function createFlashcardElement({
   const inner = document.createElement('div');
   inner.className = `flashcard-inner${isFlipped ? ' is-flipped' : ''}`;
   inner.dataset.testid = 'flashcard-inner';
+  inner.dataset.studyMode = studyMode;
 
   const firstSyllable =
     String(word.pinyinNumbers || word.pinyinMarks || '')
@@ -69,48 +71,140 @@ export function createFlashcardElement({
   const lvl = word.hsk3Level ?? word.hsk2Level ?? 1;
   hskTag.textContent = lvl === 7 ? 'HSK 7-9' : `HSK ${lvl}`;
 
-  const frontAudioBtn = document.createElement('button');
-  frontAudioBtn.type = 'button';
-  frontAudioBtn.className = 'audio-btn';
-  frontAudioBtn.dataset.testid = 'front-audio-btn';
-  frontAudioBtn.dataset.sfx = 'none';
-  frontAudioBtn.textContent = '🔊 ฟังเสียง';
-  frontAudioBtn.setAttribute('aria-label', `ฟังเสียงคำว่า ${word.hanzi.simplified} แตะซ้ำเพื่อฟังช้าลง`);
-  frontAudioBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const res = onSpeakWord();
-    frontAudioBtn.textContent = res.isSlow ? '🐢 เล่นช้า' : '🔊 ฟังเสียง';
-  });
+  frontMeta.appendChild(hskTag);
 
-  frontMeta.append(hskTag, frontAudioBtn);
+  if (studyMode === 'cn-to-th' || studyMode === 'cloze') {
+    const frontAudioBtn = document.createElement('button');
+    frontAudioBtn.type = 'button';
+    frontAudioBtn.className = 'audio-btn';
+    frontAudioBtn.dataset.testid = 'front-audio-btn';
+    frontAudioBtn.dataset.sfx = 'none';
+    frontAudioBtn.textContent = '🔊 ฟังเสียง';
+    frontAudioBtn.setAttribute(
+      'aria-label',
+      studyMode === 'cloze'
+        ? 'ฟังเสียงคำตอบ แตะซ้ำเพื่อฟังช้าลง'
+        : `ฟังเสียงคำว่า ${word.hanzi.simplified} แตะซ้ำเพื่อฟังช้าลง`
+    );
+    frontAudioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const res = onSpeakWord();
+      frontAudioBtn.textContent = res.isSlow ? '🐢 เล่นช้า' : '🔊 ฟังเสียง';
+    });
+    frontMeta.appendChild(frontAudioBtn);
+  }
 
   const frontCenter = document.createElement('div');
   frontCenter.className = 'front-center';
 
-  const hanziEl = document.createElement('div');
-  hanziEl.className = 'front-hanzi';
-  hanziEl.lang = 'zh-CN';
-  hanziEl.textContent = word.hanzi.simplified;
-  frontCenter.appendChild(hanziEl);
-
-  if (pinyinMode === 'always' || (pinyinMode === 'tap' && tapRevealed)) {
-    frontCenter.appendChild(createTonePinyinChips(word));
-  } else if (pinyinMode === 'tap') {
-    const revealBtn = document.createElement('button');
-    revealBtn.type = 'button';
-    revealBtn.className = 'tap-pinyin-btn';
-    revealBtn.dataset.testid = 'tap-pinyin-btn';
-    revealBtn.textContent = 'แตะเพื่อดูพินอิน';
-    revealBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      onRevealPinyin();
-    });
-    frontCenter.appendChild(revealBtn);
-  }
-
   const frontHint = document.createElement('span');
   frontHint.className = 'sub-meaning';
-  frontHint.textContent = 'นึกคำแปลในใจแล้วกดพลิกดูคำตอบ';
+
+  if (studyMode === 'th-to-cn') {
+    const thaiPrompt = document.createElement('div');
+    thaiPrompt.className = 'front-thai-prompt';
+    thaiPrompt.dataset.testid = 'front-thai-prompt';
+    thaiPrompt.textContent = word.thaiMeaning;
+
+    const clueSub = document.createElement('p');
+    clueSub.className = 'sub-meaning';
+    clueSub.textContent = [word.englishMeaning, word.partOfSpeech ? `(${word.partOfSpeech})` : '']
+      .filter(Boolean)
+      .join(' · ');
+
+    frontCenter.append(thaiPrompt, clueSub);
+    frontHint.textContent = 'นึกอักษรจีนและพินอิน แล้วกดพลิกดูคำตอบ';
+  } else if (studyMode === 'audio-only') {
+    const heroAudioBtn = document.createElement('button');
+    heroAudioBtn.type = 'button';
+    heroAudioBtn.className = 'audio-hero-btn';
+    heroAudioBtn.dataset.testid = 'audio-only-play-btn';
+    heroAudioBtn.dataset.sfx = 'none';
+    heroAudioBtn.textContent = '🔊 กดเพื่อฟังเสียง';
+    heroAudioBtn.setAttribute('aria-label', 'ฟังเสียงคำศัพท์ แตะซ้ำเพื่อฟังช้าลง');
+    heroAudioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const res = onSpeakWord();
+      heroAudioBtn.textContent = res.isSlow ? '🐢 เล่นช้าอีกครั้ง' : '🔊 ฟังเสียงอีกครั้ง';
+    });
+
+    const audioSub = document.createElement('p');
+    audioSub.className = 'sub-meaning';
+    audioSub.textContent = 'แตะซ้ำเพื่อฟังแบบช้า (โหมดฟังเสียงล้วน)';
+
+    frontCenter.append(heroAudioBtn, audioSub);
+    frontHint.textContent = 'ฟังเสียงแล้วนึกคำจีนและความหมาย ก่อนพลิกดูคำตอบ';
+  } else if (studyMode === 'cloze') {
+    const cloze = buildClozePrompt(word);
+    const clozeBox = document.createElement('div');
+    clozeBox.className = 'cloze-prompt-box';
+    clozeBox.dataset.testid = 'cloze-prompt';
+
+    const clozeSentence = document.createElement('p');
+    clozeSentence.className = 'cloze-sentence';
+    clozeSentence.lang = 'zh-CN';
+    const parts = cloze.maskedHanzi.split('＿＿＿');
+    parts.forEach((part, idx) => {
+      if (part) {
+        clozeSentence.appendChild(document.createTextNode(part));
+      }
+      if (idx < parts.length - 1) {
+        const blank = document.createElement('span');
+        blank.className = 'cloze-blank';
+        blank.textContent = '＿＿＿';
+        clozeSentence.appendChild(blank);
+      }
+    });
+
+    const clozeClue = document.createElement('p');
+    clozeClue.className = 'cloze-clue';
+    clozeClue.textContent = cloze.hasExample
+      ? `คำแปลประโยค: ${cloze.thaiClue}`
+      : `เติมคำ (${cloze.charCount} ตัวอักษร): ${cloze.thaiClue}`;
+
+    clozeBox.append(clozeSentence, clozeClue);
+    frontCenter.appendChild(clozeBox);
+
+    if (pinyinMode === 'always' || (pinyinMode === 'tap' && tapRevealed)) {
+      frontCenter.appendChild(createTonePinyinChips(word));
+    } else if (pinyinMode === 'tap') {
+      const revealBtn = document.createElement('button');
+      revealBtn.type = 'button';
+      revealBtn.className = 'tap-pinyin-btn';
+      revealBtn.dataset.testid = 'tap-pinyin-btn';
+      revealBtn.textContent = 'แตะเพื่อดูคำใบ้พินอิน';
+      revealBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onRevealPinyin();
+      });
+      frontCenter.appendChild(revealBtn);
+    }
+
+    frontHint.textContent = 'เติมคำในช่องว่างให้ถูกต้อง แล้วกดพลิกดูเฉลย';
+  } else {
+    const hanziEl = document.createElement('div');
+    hanziEl.className = 'front-hanzi';
+    hanziEl.lang = 'zh-CN';
+    hanziEl.textContent = word.hanzi.simplified;
+    frontCenter.appendChild(hanziEl);
+
+    if (pinyinMode === 'always' || (pinyinMode === 'tap' && tapRevealed)) {
+      frontCenter.appendChild(createTonePinyinChips(word));
+    } else if (pinyinMode === 'tap') {
+      const revealBtn = document.createElement('button');
+      revealBtn.type = 'button';
+      revealBtn.className = 'tap-pinyin-btn';
+      revealBtn.dataset.testid = 'tap-pinyin-btn';
+      revealBtn.textContent = 'แตะเพื่อดูพินอิน';
+      revealBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onRevealPinyin();
+      });
+      frontCenter.appendChild(revealBtn);
+    }
+
+    frontHint.textContent = 'นึกคำแปลในใจแล้วกดพลิกดูคำตอบ';
+  }
 
   front.append(frontMeta, frontCenter, frontHint);
   if (typeof onFlip === 'function') {
@@ -149,46 +243,56 @@ export function createFlashcardElement({
 
   const metaP = document.createElement('p');
   metaP.className = 'sub-meaning';
-  const rad = word.radicals[0];
-  const reviewBadge = word.needsReview ? ' · รอตรวจคำแปล' : '';
-  metaP.textContent = `${word.englishMeaning} · รากศัพท์ ${rad.radical} (${rad.meaningThai})${reviewBadge}`;
+  const rad = Array.isArray(word.radicals) && word.radicals.length > 0 ? word.radicals[0] : null;
+  const radText = rad ? ` · รากศัพท์ ${rad.radical} (${rad.meaningThai})` : '';
+  const reviewBadge =
+    word.reviewed === 'human'
+      ? ' · ตรวจโดยผู้เชี่ยวชาญ'
+      : word.reviewed === 'ai'
+        ? ' · ตรวจโดย AI'
+        : ' · รอตรวจคำแปล';
+  metaP.textContent = `${word.englishMeaning}${radText}${reviewBadge}`;
 
   meaningBlock.append(thaiP, metaP);
 
-  const exBox = document.createElement('div');
-  exBox.className = 'example-box';
+  back.append(backTop, meaningBlock);
 
-  const exText = document.createElement('div');
-  exText.className = 'example-text';
+  if (word.example && word.example.hanzi) {
+    const exBox = document.createElement('div');
+    exBox.className = 'example-box';
 
-  const exHanzi = document.createElement('p');
-  exHanzi.className = 'example-hanzi';
-  exHanzi.lang = 'zh-CN';
-  exHanzi.textContent = word.example.hanzi;
+    const exText = document.createElement('div');
+    exText.className = 'example-text';
 
-  const exPinyin = document.createElement('p');
-  exPinyin.className = 'example-pinyin';
-  exPinyin.textContent = word.example.pinyin;
+    const exHanzi = document.createElement('p');
+    exHanzi.className = 'example-hanzi';
+    exHanzi.lang = 'zh-CN';
+    exHanzi.textContent = word.example.hanzi;
 
-  const exThai = document.createElement('p');
-  exThai.className = 'example-thai';
-  exThai.textContent = word.example.thai;
+    const exPinyin = document.createElement('p');
+    exPinyin.className = 'example-pinyin';
+    exPinyin.textContent = word.example.pinyin;
 
-  exText.append(exHanzi, exPinyin, exThai);
+    const exThai = document.createElement('p');
+    exThai.className = 'example-thai';
+    exThai.textContent = word.example.thai;
 
-  const exAudio = document.createElement('button');
-  exAudio.type = 'button';
-  exAudio.className = 'audio-btn';
-  exAudio.dataset.sfx = 'none';
-  exAudio.textContent = '🔊';
-  exAudio.setAttribute('aria-label', 'ฟังเสียงประโยคตัวอย่าง');
-  exAudio.addEventListener('click', () => {
-    const res = onSpeakExample();
-    exAudio.textContent = res.isSlow ? '🐢' : '🔊';
-  });
+    exText.append(exHanzi, exPinyin, exThai);
 
-  exBox.append(exText, exAudio);
-  back.append(backTop, meaningBlock, exBox);
+    const exAudio = document.createElement('button');
+    exAudio.type = 'button';
+    exAudio.className = 'audio-btn';
+    exAudio.dataset.sfx = 'none';
+    exAudio.textContent = '🔊';
+    exAudio.setAttribute('aria-label', 'ฟังเสียงประโยคตัวอย่าง');
+    exAudio.addEventListener('click', () => {
+      const res = onSpeakExample();
+      exAudio.textContent = res.isSlow ? '🐢' : '🔊';
+    });
+
+    exBox.append(exText, exAudio);
+    back.appendChild(exBox);
+  }
 
   inner.append(front, back);
   stage.appendChild(inner);

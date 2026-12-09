@@ -131,7 +131,14 @@ export function createIndexedDbAdapter(options = {}) {
       .sort();
   }
 
-  return { get, set, append, list, backend: 'indexeddb' };
+  async function remove(key) {
+    const db = await openDb();
+    const tx = db.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    await wrapRequest(store.delete(fullKey(key)));
+  }
+
+  return { get, set, append, list, remove, backend: 'indexeddb' };
 }
 
 /**
@@ -232,6 +239,13 @@ export function createMigratingAdapter({ targetAdapter, localBacking, namespace 
     async list(keyPrefix = '') {
       await ensureReady();
       return targetAdapter.list(keyPrefix);
+    },
+    async remove(key) {
+      await ensureReady();
+      if (typeof targetAdapter.remove === 'function') {
+        return targetAdapter.remove(key);
+      }
+      return targetAdapter.set(key, null);
     }
   };
 }

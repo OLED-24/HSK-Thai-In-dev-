@@ -6,7 +6,7 @@
 
 import { storage } from '../core/storage.js';
 import { events } from '../core/events.js';
-import { createDeckService, DEFAULT_SESSION_LIMIT } from '../core/deck.js';
+import { createDeckService, DEFAULT_SESSION_LIMIT, STUDY_MODES } from '../core/deck.js';
 import { createSpeechPlayer, triggerHaptic } from '../core/audio.js';
 import { prefersReducedMotion, launchCelebrationBurst } from '../ui/motion.js';
 import {
@@ -49,6 +49,11 @@ export function createStudyScreen(options = {}) {
   track.appendChild(fill);
   progressRow.append(counterEl, track);
 
+  const studyModeGroup = document.createElement('div');
+  studyModeGroup.className = 'study-mode-group';
+  studyModeGroup.setAttribute('role', 'group');
+  studyModeGroup.setAttribute('aria-label', 'โหมดทบทวนความจำ');
+
   const modeGroup = document.createElement('div');
   modeGroup.className = 'pinyin-mode-group';
   modeGroup.setAttribute('role', 'group');
@@ -70,12 +75,34 @@ export function createStudyScreen(options = {}) {
   let isFlipped = false;
   let tapRevealed = false;
   let pinyinMode = 'always';
+  let studyMode = 'cn-to-th';
+  let lastAutoPlayedCardId = null;
   let isTransitioning = false;
   let feedbackTimer = null;
   let destroyed = false;
   let ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
 
   function syncModeButtons() {
+    studyModeGroup.replaceChildren();
+    for (const sm of STUDY_MODES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'study-mode-btn';
+      btn.dataset.studyMode = sm.id;
+      btn.setAttribute('aria-pressed', String(studyMode === sm.id));
+      btn.textContent = sm.label;
+      btn.addEventListener('click', async () => {
+        studyMode = await deck.setStudyMode(sm.id);
+        tapRevealed = false;
+        isFlipped = false;
+        lastAutoPlayedCardId = null;
+        syncModeButtons();
+        renderActiveStep();
+      });
+      studyModeGroup.appendChild(btn);
+    }
+
+    modeGroup.hidden = studyMode === 'th-to-cn' || studyMode === 'audio-only';
     modeGroup.replaceChildren();
     for (const m of PINYIN_MODES) {
       const btn = document.createElement('button');
@@ -228,13 +255,16 @@ export function createStudyScreen(options = {}) {
     const { stage } = createFlashcardElement({
       word: currentItem.word,
       pinyinMode,
+      studyMode,
       tapRevealed,
       isFlipped,
       onFlip: handleFlip,
       onSpeakWord: () =>
         speech.speak(currentItem.word.audioRef.text, `word:${currentItem.word.id}`),
       onSpeakExample: () =>
-        speech.speak(currentItem.word.example.hanzi, `ex:${currentItem.word.id}`),
+        currentItem.word.example?.hanzi
+          ? speech.speak(currentItem.word.example.hanzi, `ex:${currentItem.word.id}`)
+          : { isSlow: false },
       onRevealPinyin: () => {
         tapRevealed = true;
         renderActiveStep();
@@ -243,12 +273,26 @@ export function createStudyScreen(options = {}) {
 
     stageSlot.replaceChildren(stage);
     renderThumbControls(currentItem);
+
+    if (
+      studyMode === 'audio-only' &&
+      !isFlipped &&
+      lastAutoPlayedCardId !== currentItem.word.id
+    ) {
+      lastAutoPlayedCardId = currentItem.word.id;
+      try {
+        speech.speak(currentItem.word.audioRef.text, `word:${currentItem.word.id}`);
+      } catch {
+        // Ignore speech synthesis failures on unsupported environments
+      }
+    }
   }
 
   async function startFreshSession() {
     currentIndex = 0;
     isFlipped = false;
     tapRevealed = false;
+    lastAutoPlayedCardId = null;
     isTransitioning = false;
     ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
 
@@ -256,7 +300,10 @@ export function createStudyScreen(options = {}) {
     thumbZone.replaceChildren();
 
     try {
-      pinyinMode = await deck.getPinyinMode();
+      [pinyinMode, studyMode] = await Promise.all([
+        deck.getPinyinMode(),
+        deck.getStudyMode ? deck.getStudyMode() : Promise.resolve('cn-to-th')
+      ]);
       sessionData = await deck.loadSession(DEFAULT_SESSION_LIMIT);
       if (destroyed) return;
       syncModeButtons();
@@ -279,7 +326,7 @@ export function createStudyScreen(options = {}) {
     }
   }
 
-  toolbar.append(progressRow, modeGroup);
+  toolbar.append(progressRow, studyModeGroup, modeGroup);
   root.append(toolbar, stageSlot, feedbackBar, thumbZone);
   const unsubscribeLevel = events.on('curriculum:levelChange', () => {
     if (!destroyed) startFreshSession();

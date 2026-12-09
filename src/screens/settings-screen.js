@@ -19,6 +19,10 @@ import {
   createCloudSyncService
 } from '../core/cloud-sync.js';
 import { createSettingsBackupCard } from '../ui/components/settings-backup-card.js';
+import {
+  createCurriculumSourceCard,
+  createPrivacyPdpaCard
+} from '../ui/components/settings-trust-cards.js';
 
 export function createSettingsScreen(options = {}) {
   const syncService = options.syncService || createCloudSyncService({ storage });
@@ -290,9 +294,11 @@ export function createSettingsScreen(options = {}) {
   ].join('\n');
 
   const backupCard = createSettingsBackupCard({ storage, eventBus: events });
+  const sourceCard = createCurriculumSourceCard();
+  const pdpaCard = createPrivacyPdpaCard({ storage });
 
   guideCard.append(guideHeading, list, sqlPre);
-  root.append(appearanceCard, backupCard, storageCard, accountCard, guideCard);
+  root.append(appearanceCard, backupCard, sourceCard, pdpaCard, storageCard, accountCard, guideCard);
 
   let destroyed = false;
   syncAppearanceUi();

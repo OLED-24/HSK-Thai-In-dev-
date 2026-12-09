@@ -108,7 +108,38 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
 
   mountSplashOverlay();
 
-  registerAppServiceWorker();
+  registerAppServiceWorker(navigator, {
+    onUpdateAvailable(applyUpdate) {
+      if (shell.querySelector('.sw-update-toast')) return;
+      const toast = document.createElement('div');
+      toast.className = 'sw-update-toast';
+      toast.dataset.testid = 'sw-update-toast';
+      toast.setAttribute('role', 'status');
+
+      const msg = document.createElement('span');
+      msg.textContent = 'มีเวอร์ชันใหม่พร้อมใช้งาน';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sw-update-btn';
+      btn.textContent = 'อัปเดตเลย';
+      btn.addEventListener('click', () => {
+        applyUpdate();
+        if (navigator.serviceWorker) {
+          navigator.serviceWorker.addEventListener(
+            'controllerchange',
+            () => window.location.reload(),
+            { once: true }
+          );
+        } else {
+          window.location.reload();
+        }
+      });
+
+      toast.append(msg, btn);
+      shell.appendChild(toast);
+    }
+  });
 
   const router = createRouter({
     routes: buildRouteTable({ themeController, sfxController }),

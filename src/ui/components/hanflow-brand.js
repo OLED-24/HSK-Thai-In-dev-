@@ -151,13 +151,19 @@ export function mountSplashOverlay({
   if (!mountPoint || typeof document === 'undefined') return null;
 
   const SESSION_KEY = 'hanflow.splash.shown';
-  if (!force && typeof sessionStorage !== 'undefined') {
+  const RETURNING_KEY = 'hanflow.splash.seenBefore';
+  if (!force) {
     try {
-      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem(RETURNING_KEY) === '1') {
         if (typeof onDone === 'function') onDone();
         return null;
       }
-      sessionStorage.setItem(SESSION_KEY, '1');
+      if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SESSION_KEY) === '1') {
+        if (typeof onDone === 'function') onDone();
+        return null;
+      }
+      if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(SESSION_KEY, '1');
+      if (typeof localStorage !== 'undefined') localStorage.setItem(RETURNING_KEY, '1');
     } catch {
       // ignore storage errors
     }

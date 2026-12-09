@@ -15,13 +15,13 @@ export const LEAGUE_TIERS = Object.freeze([
   { id: 'dragon', nameThai: 'ลีกมังกร', minXp: 1500, badge: '🐉' }
 ]);
 
-// Practice cohort peers for local/offline weekly league comparison (explicitly labeled as league cohort)
+// Offline simulated practice peers — always tagged with isSimulated: true so UI discloses them honestly
 const DEFAULT_LEAGUE_PEERS = Object.freeze([
-  { id: 'peer-1', displayName: 'MochiCN', xp: 480, streakDays: 9, isFriend: false },
-  { id: 'peer-2', displayName: 'BobaPinyin', xp: 340, streakDays: 6, isFriend: false },
-  { id: 'peer-3', displayName: 'KhaoPadTone3', xp: 210, streakDays: 4, isFriend: false },
-  { id: 'peer-4', displayName: 'NongHanzi', xp: 120, streakDays: 3, isFriend: false },
-  { id: 'peer-5', displayName: 'TeaLover99', xp: 60, streakDays: 2, isFriend: false }
+  { id: 'peer-1', displayName: 'MochiCN', xp: 480, streakDays: 9, isFriend: false, isSimulated: true },
+  { id: 'peer-2', displayName: 'BobaPinyin', xp: 340, streakDays: 6, isFriend: false, isSimulated: true },
+  { id: 'peer-3', displayName: 'KhaoPadTone3', xp: 210, streakDays: 4, isFriend: false, isSimulated: true },
+  { id: 'peer-4', displayName: 'NongHanzi', xp: 120, streakDays: 3, isFriend: false, isSimulated: true },
+  { id: 'peer-5', displayName: 'TeaLover99', xp: 60, streakDays: 2, isFriend: false, isSimulated: true }
 ]);
 
 export function getTierForXp(xp = 0) {
@@ -39,8 +39,8 @@ export function createInitialSocialState() {
     visibility: 'public',
     friendCode: 'HSK-8824',
     friends: [
-      { id: 'friend-demo-1', displayName: 'PloyHSK', xp: 260, streakDays: 5, isFriend: true },
-      { id: 'friend-demo-2', displayName: 'TonklaCN', xp: 95, streakDays: 2, isFriend: true }
+      { id: 'friend-demo-1', displayName: 'PloyHSK', xp: 260, streakDays: 5, isFriend: true, isSimulated: true },
+      { id: 'friend-demo-2', displayName: 'TonklaCN', xp: 95, streakDays: 2, isFriend: true, isSimulated: true }
     ]
   };
 }

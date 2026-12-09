@@ -49,8 +49,9 @@ test('phase11 save-to-deck: unknown word saved from reader appears in next revie
     hskLevel: 6,
     clock: () => baseNow
   });
+  const expectedWordId = unknownSeg.wordId || 'reader-w-tuokuan';
   assert.equal(saved.alreadySaved, false);
-  assert.equal(saved.card.id, 'reader-w-tuokuan');
+  assert.equal(saved.card.id, expectedWordId);
   assert.equal(await isSegmentInDeck(storage, unknownSeg, 6), true);
 
   // Next review session picks up the saved reader word cleanly
@@ -62,7 +63,7 @@ test('phase11 save-to-deck: unknown word saved from reader appears in next revie
   });
 
   const session = await deck.loadSession(10);
-  const found = session.queue.find((item) => item.word.id === 'reader-w-tuokuan');
+  const found = session.queue.find((item) => item.word.id === expectedWordId);
   assert.ok(found, 'Saved reader word should appear in the next FSRS study session');
   assert.equal(found.word.hanzi.simplified, '拓宽');
   assert.equal(found.word.pinyinMarks, 'tuò kuān');

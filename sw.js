@@ -1,12 +1,16 @@
 /**
- * Phase 9 Offline Service Worker.
- * Precaches the entire app shell and HSK 1 data, caches audio assets on demand,
- * and serves lessons + flashcards cleanly in airplane mode.
+ * Offline Service Worker for HanFlow (HSK 1–9).
+ * - Auto-versioned cache prefix via SW_CACHE_VERSION (updated by scripts/bump-sw-version.js or release).
+ * - Precaches app shell + HSK 1 starter pack; lazily caches HSK 2–9 vocab packs in DATA_CACHE.
+ * - Caches webfonts (Google Fonts & self-hosted woff2) in FONT_CACHE so Thai & Chinese fonts work offline.
+ * - Uses event.waitUntil() for background stale-while-revalidate refresh and notifies clients on update.
  */
 
-const SHELL_CACHE = 'hsk-thai-shell-v9';
+const SW_CACHE_VERSION = '2026.12.09-v14';
+const SHELL_CACHE = `hsk-thai-shell-${SW_CACHE_VERSION}`;
 const AUDIO_CACHE = 'hsk-thai-audio-v1';
 const DATA_CACHE = 'hsk-thai-data-v2';
+const FONT_CACHE = 'hsk-thai-fonts-v1';
 
 const PRECACHE_URLS = [
   './',
@@ -15,9 +19,28 @@ const PRECACHE_URLS = [
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-192-maskable.png',
+  './icons/icon-512-maskable.png',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './vendor/hanzi-writer-3.7.2.min.js',
+  './fonts/sora-1.woff2',
+  './fonts/sora-2.woff2',
+  './fonts/noto-sans-thai-1.woff2',
+  './fonts/noto-sans-thai-2.woff2',
+  './fonts/noto-sans-thai-3.woff2',
+  './fonts/ma-shan-zheng-subset-1.woff2',
+  './fonts/noto-sans-sc-subset-1-1.woff2',
+  './fonts/noto-sans-sc-subset-2-1.woff2',
+  './fonts/noto-sans-sc-subset-3-1.woff2',
+  './fonts/noto-sans-sc-subset-4-1.woff2',
+  './fonts/noto-sans-sc-subset-5-1.woff2',
+  './fonts/noto-sans-sc-subset-6-1.woff2',
+  './fonts/noto-sans-sc-subset-7-1.woff2',
+  './fonts/noto-sans-sc-subset-8-1.woff2',
+  './fonts/noto-sans-sc-subset-9-1.woff2',
+  './fonts/noto-sans-sc-subset-10-1.woff2',
+  './fonts/noto-sans-sc-subset-11-1.woff2',
   './data/hsk1.json',
   './data/lessons-hsk1-unit1.json',
   './data/lessons-hsk2.json',
@@ -29,6 +52,7 @@ const PRECACHE_URLS = [
   './data/hsk1-strokes.json',
   './data/reader-texts.json',
   './src/app.js',
+  './src/core/analytics.js',
   './src/core/audio.js',
   './src/core/backup.js',
   './src/core/cloud-sync.js',
@@ -36,6 +60,7 @@ const PRECACHE_URLS = [
   './src/core/content.js',
   './src/core/curriculum.js',
   './src/core/deck.js',
+  './src/core/dictionary.js',
   './src/core/events.js',
   './src/core/fsrs-math.js',
   './src/core/idb-storage.js',
@@ -60,6 +85,7 @@ const PRECACHE_URLS = [
   './src/core/writing.js',
   './src/screens/empty-screen.js',
   './src/screens/coach-screen.js',
+  './src/screens/dictionary-screen.js',
   './src/screens/exam-screen.js',
   './src/screens/home-screen.js',
   './src/screens/lesson-screen.js',
@@ -72,6 +98,8 @@ const PRECACHE_URLS = [
   './src/screens/writing-screen.js',
   './src/ui/exam.css',
   './src/ui/coach.css',
+  './src/ui/dictionary.css',
+  './src/ui/fonts.css',
   './src/ui/hanflow.css',
   './src/ui/home.css',
   './src/ui/lesson.css',
@@ -95,6 +123,7 @@ const PRECACHE_URLS = [
   './src/ui/components/reader-sheet.js',
   './src/ui/components/ruby-pinyin.js',
   './src/ui/components/settings-backup-card.js',
+  './src/ui/components/settings-trust-cards.js',
   './src/ui/components/state-cards.js',
   './src/ui/components/tone-contours.js',
   './src/ui/components/top-bar.js'
@@ -102,15 +131,18 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_URLS))
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE, DATA_CACHE]);
+  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE, DATA_CACHE, FONT_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -132,6 +164,19 @@ function isAudioRequest(request, url) {
   );
 }
 
+function isFontRequest(request, url) {
+  return (
+    request.destination === 'font' ||
+    url.hostname === 'fonts.googleapis.com' ||
+    url.hostname === 'fonts.gstatic.com' ||
+    /\.(woff2?|ttf|otf)$/i.test(url.pathname)
+  );
+}
+
+function isLazyVocabDataRequest(url) {
+  return /\/data\/hsk(?:[2-7](?:-9)?|[2-6]-strokes)\.json$/i.test(url.pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -144,6 +189,31 @@ self.addEventListener('fetch', (event) => {
     url.pathname.includes('/rest/v1') ||
     url.pathname.startsWith('/api/')
   ) {
+    return;
+  }
+
+  // Cache-first strategy for webfonts (self-hosted or Google Fonts) so Thai & Chinese render offline
+  if (isFontRequest(request, url)) {
+    event.respondWith(
+      caches.open(FONT_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const refreshPromise = fetch(request)
+          .then((netRes) => {
+            if (netRes && (netRes.ok || netRes.type === 'opaque')) {
+              cache.put(request, netRes.clone());
+            }
+            return netRes;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(refreshPromise);
+          return cached;
+        }
+        const netRes = await refreshPromise;
+        return netRes || new Response('', { status: 504 });
+      })
+    );
     return;
   }
 
@@ -163,7 +233,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin shell & data: check SHELL_CACHE + DATA_CACHE (for on-demand HSK 2-6 packs)
+  // Lazy-loaded HSK 2–9 vocabulary packs: cache in DATA_CACHE on first access
+  if (url.origin === self.location.origin && isLazyVocabDataRequest(url)) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(async (cache) => {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        const refreshPromise = fetch(request)
+          .then((netRes) => {
+            if (netRes && netRes.ok) {
+              cache.put(request, netRes.clone());
+            }
+            return netRes;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(refreshPromise);
+          return cached;
+        }
+        const netRes = await refreshPromise;
+        return netRes || new Response('Offline', { status: 503 });
+      })
+    );
+    return;
+  }
+
+  // Same-origin shell & data: stale-while-revalidate with event.waitUntil()
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
@@ -182,6 +277,7 @@ self.addEventListener('fetch', (event) => {
           .catch(() => null);
 
         if (cached) {
+          event.waitUntil(fetchPromise);
           return cached;
         }
         const netRes = await fetchPromise;

@@ -11,9 +11,16 @@ import { fetchHsk1Words } from '../core/deck.js';
 import {
   HSK_LEVELS,
   fetchLevelLessons,
+  fetchLevelWords,
   getSelectedHskLevel,
   setSelectedHskLevel
 } from '../core/curriculum.js';
+import { createReviewStore } from '../core/review-log.js';
+import {
+  computeRetentionStats,
+  findWeakWords,
+  buildSevenDayForecast
+} from '../core/analytics.js';
 import {
   buildMapProgress,
   createProgressionService
@@ -138,7 +145,13 @@ export function createHomeScreen(options = {}) {
       chip.dataset.hskLevel = String(meta.level);
       chip.style.setProperty('--hsk-chip-bg', water.hex);
       chip.setAttribute('aria-pressed', String(meta.level === activeLevel));
-      chip.innerHTML = `<span class="level-chip-code">${meta.code}</span><span class="level-chip-water">${water.nameThai}</span>`;
+      const chipCode = document.createElement('span');
+      chipCode.className = 'level-chip-code';
+      chipCode.textContent = meta.code;
+      const chipWater = document.createElement('span');
+      chipWater.className = 'level-chip-water';
+      chipWater.textContent = water.nameThai;
+      chip.append(chipCode, chipWater);
       chip.addEventListener('click', async () => {
         if (meta.level === activeLevel) return;
         activeLevel = await setSelectedHskLevel(storage, meta.level);
@@ -264,8 +277,86 @@ export function createHomeScreen(options = {}) {
     studyLink.href = '#/study';
     studyLink.textContent = '🗂 ทบทวนแฟลชการ์ด →';
 
-    toolsNav.append(examLink, coachLink, writeLink, studyLink);
+    const dictLink = document.createElement('a');
+    dictLink.className = 'subroute-link';
+    dictLink.dataset.testid = 'home-dictionary-link';
+    dictLink.href = '#/dictionary';
+    dictLink.textContent = '📖 พจนานุกรม HSK 1–9 →';
+
+    toolsNav.append(examLink, coachLink, writeLink, studyLink, dictLink);
     root.appendChild(toolsNav);
+
+    // 4. Provable Learning Progress Analytics Card (Retention, Weak Words, 7-Day Forecast)
+    const analyticsCard = document.createElement('div');
+    analyticsCard.className = 'shell-card analytics-card';
+    analyticsCard.dataset.testid = 'home-analytics-card';
+    const analyticsTitle = document.createElement('h2');
+    analyticsTitle.className = 'zone-heading';
+    analyticsTitle.textContent = 'ความก้าวหน้าที่วัดผลได้ (FSRS Analytics)';
+    const analyticsBody = document.createElement('div');
+    analyticsBody.className = 'analytics-body';
+    analyticsCard.append(analyticsTitle, analyticsBody);
+    root.appendChild(analyticsCard);
+
+    const reviewStore = createReviewStore(storage);
+    const loadAnalyticsWords = options.loadWords
+      ? () => loadWords()
+      : () => fetchLevelWords(activeLevel);
+    Promise.all([
+      reviewStore.getReviewLogs(),
+      reviewStore.getCardsMap(),
+      loadAnalyticsWords().catch(() => [])
+    ])
+      .then(([logs, cardsMap, words]) => {
+        if (destroyed) return;
+        const retention = computeRetentionStats(logs);
+        const wordsById = new Map((words || []).map((w) => [w.id, w]));
+        const weakWords = findWeakWords(cardsMap, wordsById, 5);
+        const forecast = buildSevenDayForecast(cardsMap, Date.now());
+        const maxDue = Math.max(1, ...forecast.map((d) => d.dueCount));
+
+        const retLine = document.createElement('p');
+        retLine.className = 'shell-note';
+        retLine.textContent =
+          retention.totalReviews > 0
+            ? `อัตราการจำได้ (Retention): ${retention.retentionPercent}% (${retention.passedReviews}/${retention.totalReviews} ครั้ง)`
+            : 'อัตราการจำได้ (Retention): เริ่มทบทวนแฟลชการ์ดเพื่อวัดผลความจำจริง';
+
+        const forecastWrap = document.createElement('div');
+        forecastWrap.className = 'forecast-grid';
+        forecastWrap.setAttribute('aria-label', 'พยากรณ์จำนวนการ์ดทบทวน 7 วันข้างหน้า');
+        for (const day of forecast) {
+          const col = document.createElement('div');
+          col.className = 'forecast-col';
+          const countEl = document.createElement('span');
+          countEl.className = 'forecast-count';
+          countEl.textContent = String(day.dueCount);
+          const barWrap = document.createElement('div');
+          barWrap.className = 'forecast-bar-wrap';
+          const bar = document.createElement('div');
+          bar.className = 'forecast-bar';
+          bar.style.height = `${Math.max(8, Math.round((day.dueCount / maxDue) * 100))}%`;
+          barWrap.appendChild(bar);
+          const lbl = document.createElement('span');
+          lbl.className = 'forecast-label';
+          lbl.textContent = day.labelThai;
+          col.append(countEl, barWrap, lbl);
+          forecastWrap.appendChild(col);
+        }
+
+        const weakWrap = document.createElement('div');
+        weakWrap.className = 'weak-words-block';
+        const weakHeading = document.createElement('p');
+        weakHeading.className = 'shell-note';
+        weakHeading.textContent =
+          weakWords.length > 0
+            ? `คำที่ควรทบทวนซ้ำ (${weakWords.length} คำอ่อนที่สุด): ${weakWords.map((w) => `${w.hanzi}${w.pinyin ? ` (${w.pinyin})` : ''}`).join(' · ')}`
+            : 'ยังไม่มีคำที่ลืมซ้ำ เยี่ยมมาก!';
+        weakWrap.appendChild(weakHeading);
+
+        analyticsBody.replaceChildren(retLine, forecastWrap, weakWrap);
+      })
+      .catch(() => {});
   }
 
   async function init() {

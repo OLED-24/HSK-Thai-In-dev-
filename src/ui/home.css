@@ -421,6 +421,64 @@
   transform: scale(0.97);
 }
 
+/* Provable Learning Progress Analytics Card */
+.analytics-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.analytics-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+  align-items: end;
+  padding-top: var(--space-2);
+}
+
+.forecast-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.forecast-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-bar-wrap {
+  width: 100%;
+  max-width: 28px;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-interactive);
+  padding: 2px;
+}
+
+.forecast-bar {
+  width: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--accent-gradient);
+}
+
+.forecast-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 .level-chip[aria-pressed="true"] {
   border-color: transparent;
   background-color: var(--hsk-chip-bg, var(--hsk-1));

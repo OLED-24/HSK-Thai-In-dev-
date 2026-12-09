@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HanFlow (汉Flow) — Pitch & Product Presentation</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Anuphan (Thai), Noto Sans SC (Hanzi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Three.js & GSAP from cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE
+       ========================================================================= */
+    :root {
+      --bg-base: #0B0F1A;
+      --glass-bg: rgba(15, 23, 42, 0.56);
+      --glass-card: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+
+      --cyan: #22D3EE;
+      --violet: #8B5CF6;
+      --pink: #F472B6;
+      --emerald: #34D399;
+      --amber: #FBBF24;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(226, 232, 240, 0.82);
+      --text-muted: rgba(148, 163, 184, 0.72);
+
+      --font-display: 'Space Grotesk', 'Anuphan', sans-serif;
+      --font-body: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hanzi: 'Noto Sans SC', sans-serif;
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =========================================================================
+       AMBIENT BACKGROUND (AURORA + WATER WAVES + FAINT HANZI + GRAIN)
+       ========================================================================= */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.34;
+      will-change: transform;
+    }
+
+    .aurora-1 {
+      width: 56vw;
+      height: 56vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle, var(--cyan) 0%, transparent 70%);
+    }
+
+    .aurora-2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 740px;
+      max-height: 740px;
+      bottom: -22%;
+      right: -8%;
+      background: radial-gradient(circle, var(--violet) 0%, transparent 70%);
+    }
+
+    .aurora-3 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 28%;
+      right: 16%;
+      opacity: 0.22;
+      background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+    }
+
+    .bg-hanzi-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .bg-hanzi {
+      position: absolute;
+      font-family: var(--font-hanzi);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.026);
+      line-height: 1;
+      will-change: transform;
+    }
+
+    .bg-hanzi-1 { font-size: clamp(200px, 28vw, 420px); top: -5%; right: 3%; }
+    .bg-hanzi-2 { font-size: clamp(160px, 22vw, 340px); bottom: 3%; left: 2%; }
+    .bg-hanzi-3 { font-size: clamp(140px, 18vw, 280px); top: 38%; left: 42%; color: rgba(34, 211, 238, 0.025); }
+
+    .bg-waves {
+      position: absolute;
+      bottom: -2%;
+      left: -5%;
+      width: 110%;
+      height: 30vh;
+      opacity: 0.24;
+    }
+
+    /* Liquid Wave Transition Overlay */
+    .wave-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(34, 211, 238, 0.14) 35%,
+        rgba(139, 92, 246, 0.2) 55%,
+        rgba(244, 114, 182, 0.12) 75%,
+        transparent 100%
+      );
+      transform: translateX(-100%) skewX(-14deg);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       THREE.JS 3D CANVAS LAYER
+       ========================================================================= */
+    #three-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TOP BAR
+       ========================================================================= */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 36px;
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet) 60%, var(--pink));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-hanzi);
+      font-weight: 700;
+      font-size: 18px;
+      color: #0B0F1A;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .slide-counter {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .slide-counter .current { color: var(--text-primary); }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--glass-highlight);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       SLIDE DECK & CONTENT LAYOUT
+       ========================================================================= */
+    .deck {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 82px 5vw 86px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .slide.is-active {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Right column on desktop (Phone sits at ~28–30% left) */
+    .slide-content {
+      margin-left: 44%;
+      width: 53%;
+      max-width: 720px;
+      max-height: calc(100vh - 168px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+      padding-right: 10px;
+      will-change: transform, opacity;
+    }
+    .slide-content::-webkit-scrollbar { width: 5px; }
+    .slide-content::-webkit-scrollbar-track { background: transparent; }
+    .slide-content::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.32);
+      border-radius: 9999px;
+    }
+    .slide-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.58);
+    }
+
+    /* Wide-3D layout (Slide 5: ThinkPad + Phone side-by-side on left) */
+    .slide[data-layout="wide-3d"] .slide-content {
+      margin-left: 52%;
+      width: 45%;
+      max-width: 620px;
+    }
+
+    /* Center layout for Closing Slide */
+    .slide[data-layout="center"] {
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 88px;
+    }
+
+    .slide[data-layout="center"] .slide-content {
+      margin-left: 0;
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+    }
+
+    /* Typography & Masked Line Reveal */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-line {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .slide-kicker::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+
+    .slide[data-layout="center"] .slide-kicker::before { display: none; }
+
+    .slide-headline {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--cyan) 0%, var(--violet) 55%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slide-lead {
+      font-size: clamp(14px, 1.25vw, 16.5px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* =========================================================================
+       DATA-DENSE COMPONENTS (KPI STRIP, GLASS CARDS, TABLES, PROGRESS BARS)
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value.cyan { color: var(--cyan); }
+    .kpi-value.violet { color: #A78BFA; }
+    .kpi-value.pink { color: var(--pink); }
+    .kpi-value.emerald { color: var(--emerald); }
+
+    .kpi-label {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .info-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: left;
+    }
+
+    .info-card.highlight {
+      border-color: rgba(34, 211, 238, 0.35);
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.08), rgba(139, 92, 246, 0.06));
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+    }
+
+    .card-tag.pink { background: rgba(244, 114, 182, 0.14); color: var(--pink); }
+    .card-tag.violet { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; }
+    .card-tag.amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .card-tag.emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Comparison Table */
+    .comp-table-wrap {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 14px;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    .comp-table th {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .comp-table th.col-hanflow,
+    .comp-table td.col-hanflow {
+      background: rgba(34, 211, 238, 0.07);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .comp-table th.col-hanflow { color: var(--cyan); }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* HSK Journey Progress Bar */
+    .journey-bar {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(16px);
+    }
+
+    .journey-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    }
+
+    /* Tier Pills for Monetization */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tier-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      text-align: left;
+    }
+
+    .tier-card.featured {
+      border-color: rgba(139, 92, 246, 0.55);
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.16), rgba(34, 211, 238, 0.06));
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .tier-price {
+      font-size: 11.5px;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .tier-list {
+      list-style: none;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .tier-list li::before {
+      content: '• ';
+      color: var(--cyan);
+    }
+
+    /* Validation Steps (Slide 8) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 12px;
+      text-align: left;
+    }
+
+    .step-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      backdrop-filter: blur(18px);
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    /* Citation / Source Footer */
+    .source-footer {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 9px;
+      margin-top: 6px;
+    }
+
+    .source-footer strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px 22px;
+      pointer-events: none;
+    }
+
+    .nav-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kbd {
+      font-family: var(--font-display);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-secondary);
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: auto;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .dot-btn:hover { background: rgba(255, 255, 255, 0.55); }
+
+    .dot-btn.is-active {
+      width: 26px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 40;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--cyan);
+      transform: scale(1.06);
+    }
+
+    .arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .arrow-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       RESPONSIVE (MOBILE / PORTRAIT: STACK PHONE ABOVE TEXT)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .top-bar { padding: 14px 18px; }
+      .brand-pill, .nav-hint, .btn-label { display: none; }
+
+      .slide {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 64px 16px 76px;
+      }
+
+      .slide-content,
+      .slide[data-layout="wide-3d"] .slide-content,
+      .slide[data-layout="center"] .slide-content {
+        margin-left: 0;
+        width: 100%;
+        max-width: 560px;
+        max-height: 54vh;
+        text-align: left;
+      }
+
+      .kpi-grid,
+      .cards-grid-2,
+      .tier-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .bottom-nav { padding: 12px 16px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot-btn, .progress-fill, .icon-btn, .arrow-btn {
+        transition: opacity 0.2s ease !important;
+      }
+      .wave-curtain { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- AMBIENT BACKGROUND -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora-blob aurora-1" id="blob-1"></div>
+    <div class="aurora-blob aurora-2" id="blob-2"></div>
+    <div class="aurora-blob aurora-3" id="blob-3"></div>
+    <div class="bg-hanzi-layer">
+      <span class="bg-hanzi bg-hanzi-1" id="hanzi-1">汉</span>
+      <span class="bg-hanzi bg-hanzi-2" id="hanzi-2">学</span>
+      <span class="bg-hanzi bg-hanzi-3" id="hanzi-3">流</span>
+    </div>
+    <svg class="bg-waves" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.5" />
+          <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#F472B6" stop-opacity="0.4" />
+        </linearGradient>
+      </defs>
+      <path fill="none" stroke="url(#waveGrad1)" stroke-width="1.5"
+        d="M0,192 C240,120 480,260 720,192 C960,124 1200,248 1440,176" />
+      <path fill="none" stroke="url(#waveGrad1)" stroke-width="1" stroke-opacity="0.55"
+        d="M0,232 C280,176 520,290 780,224 C1040,158 1240,268 1440,210" />
+    </svg>
+  </div>
+
+  <!-- THREE.JS 3D PHONE CANVAS -->
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+
+  <!-- LIQUID WAVE TRANSITION CURTAIN -->
+  <div class="wave-curtain" id="wave-curtain" aria-hidden="true"></div>
+
+  <!-- FILM GRAIN -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <div class="brand-icon">汉</div>
+      <span class="brand-name">HanFlow</span>
+      <span class="brand-pill">HSK 0 → 9 • Evidence-Backed Pitch</span>
+    </div>
+
+    <div class="top-actions">
+      <div class="slide-counter" aria-live="polite">
+        <span class="current" id="counter-current">01</span>
+        <span> / </span>
+        <span id="counter-total">09</span>
+      </div>
+
+      <button class="icon-btn" id="btn-replay" type="button" title="Replay Slide 1 Intro">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span class="btn-label">Replay Intro</span>
+      </button>
+
+      <button class="icon-btn" id="btn-fullscreen" type="button" title="Fullscreen (F)">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+          <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span class="btn-label">Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE DECK -->
+  <main class="deck" id="deck" role="region" aria-label="HanFlow Presentation"></main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottom-nav">
+    <div class="nav-hint">
+      <span class="kbd">←</span>
+      <span class="kbd">→</span>
+      <span>/</span>
+      <span class="kbd">Space</span>
+      <span>•</span>
+      <span class="kbd">1–9</span>
+      <span>•</span>
+      <span class="kbd">F</span>
+      <span>Fullscreen</span>
+    </div>
+
+    <div class="progress-dots" id="progress-dots" role="tablist" aria-label="Slide navigation"></div>
+
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="btn-prev" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <button class="arrow-btn" id="btn-next" type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SLIDE_CONFIG — SINGLE SOURCE OF TRUTH (EDIT ALL COPY HERE)
+       ทุกตัวเลขและข้ออ้างอิงมาจาก HanFlow_Slide_Content.txt และ README.md
+       ========================================================================= */
+    const SLIDE_CONFIG = [
+      {
+        id: 1,
+        screenId: 'splash',
+        layout: 'right',
+        kicker: '01 / HERO • HANFLOW (汉FLOW)',
+        headline: ['เรียนจีนแบบคิดเป็นไทย', 'ตั้งแต่ศูนย์ถึง <span class="gradient-text">HSK 9</span>'],
+        lead: 'งานวิจัยชี้ว่าคนไทยมีต้นทุนเรื่องวรรณยุกต์สูงกว่าชาติอื่น แต่ยังพลาดที่เสียง 3 และเสียง 2 — HanFlow ออกแบบจากงานวิจัยเพื่อผู้เรียนไทย Gen Z โดยเฉพาะ',
+        phonePose: {
+          desktop: { xPercent: 0.27, y: 0.0, rotY: 0.27, rotX: 0.02, rotZ: -0.02, scale: 1.0 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: 0.14, rotX: 0.04, rotZ: 0.0, scale: 0.62 }
+        },
+        kpis: [
+          { countTo: 9, prefix: 'HSK 1–', suffix: '', label: 'รองรับโครงสร้าง HSK 3.0 ครบ 3 ขั้น 9 ระดับ', color: 'cyan' },
+          { countTo: 11000, prefix: '', suffix: '', label: 'รายการคำศัพท์ในระบบพร้อมสถานะรีวิวชัดเจน', color: 'violet' },
+          { text: 'FSRS v4', label: 'ระบบทวนคำศัพท์ตามหลักความจำระยะยาว', color: 'pink' }
+        ],
+        cards: [
+          {
+            tag: 'POSITIONING',
+            tagColor: 'cyan',
+            title: 'ไม่ใช่แค่แอปจีนที่แปลเป็นไทย',
+            desc: 'ผสานคำอธิบายไทย ฝึกวรรณยุกต์เฉพาะจุด ลากเส้นตัวอักษร บทอ่าน ข้อสอบจำลอง และ AI Coach ไว้ในที่เดียว'
+          },
+          {
+            tag: 'EVIDENCE-FIRST',
+            tagColor: 'violet',
+            title: 'อิงงานวิจัยและโปร่งใสเรื่องข้อมูล',
+            desc: 'แยกชัดเจนระหว่างข้อเท็จจริงที่มีหลักฐานอ้างอิง กับสมมติฐานธุรกิจที่ต้องทดสอบกับตลาดจริง'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> โครงสร้างโปรเจกต์ HanFlow (README.md), Chinese Testing International (chinesetest.cn), ISCA Archive & TCI-Thaijo'
+      },
+
+      {
+        id: 2,
+        screenId: 'tone',
+        layout: 'right',
+        kicker: '02 / PROBLEM & THAI MARKET',
+        headline: ['ฐานผู้เรียนไทยมีจริง', 'แต่แอปส่วนใหญ่<span class="gradient-text">ไม่แก้จุดพลาดคนไทย</span>'],
+        lead: 'ผู้เรียนไทยมีภาษาแม่เป็นภาษาวรรณยุกต์ (L1 Tonal Advantage) แต่ระบบเสียงไทยกลับสร้างแรงรบกวน (Negative Transfer) ทำให้พลาดซ้ำที่เสียง 3 และเสียง 2',
+        phonePose: {
+          desktop: { xPercent: 0.27, y: 0.05, rotY: 0.32, rotX: -0.03, rotZ: 0.02, scale: 0.99 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: 0.18, rotX: 0.02, rotZ: 0.0, scale: 0.62 }
+        },
+        kpis: [
+          { countTo: 1883, prefix: '~', suffix: ' แห่ง', label: 'สถานศึกษาไทยที่เปิดสอนจีนรวมทุกสังกัด (สภาการศึกษา)', color: 'cyan' },
+          { countTo: 500, prefix: '400–', suffix: 'K', label: 'ประเมินผู้เรียนจีนในไทยช่วงนโยบายภาษาที่ 3*', color: 'violet' },
+          { text: 'T3 & T2', label: 'วรรณยุกต์ที่งานวิจัยพบว่าผู้เรียนไทยพลาดบ่อยสุด', color: 'pink' }
+        ],
+        cards: [
+          {
+            tag: 'THAI EDUCATION BASE',
+            tagColor: 'cyan',
+            title: 'กระจายทุกระดับการศึกษา (สภาการศึกษา)',
+            desc: 'ประถม ~769 แห่ง • มัธยม ~707 แห่ง • อาชีวะ ~173 แห่ง • อุดมศึกษา ~82 แห่ง • นอกระบบ ~152 แห่ง'
+          },
+          {
+            tag: 'PAIN POINT',
+            tagColor: 'pink',
+            title: 'ช่องว่างของตลาดแอปปัจจุบัน',
+            desc: 'Duolingo ไม่มีคอร์สจีนผ่านภาษาไทย ส่วนแอปที่มีภาษาไทยยังไม่ได้เจาะลึกการแก้ Negative Transfer ของเสียง 3–2 และไม่ครบถึง HSK 9'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> สำนักงานเลขาธิการสภาการศึกษา (thaiedresearch.org), moe.go.th, ISCA Archive, TCI-Thaijo <span class="badge-warn">*ข้อมูลย้อนหลัง ต้องตรวจตลาดล่าสุด</span>'
+      },
+
+      {
+        id: 3,
+        screenId: 'fsrs',
+        layout: 'right',
+        kicker: '03 / SOLUTION & SCIENTIFIC EVIDENCE',
+        headline: ['ออกแบบจาก<span class="gradient-text">งานวิจัยจริง</span>', 'เปลี่ยนท่องแล้วลืม เป็นจำระยะยาว'],
+        lead: 'HanFlow ไม่ได้พึ่งแค่เกมหรือ Streak แต่สร้างแกนการเรียนรู้บน 2 หลักฐานทางวิทยาศาสตร์ที่ตรวจสอบได้',
+        phonePose: {
+          desktop: { xPercent: 0.26, y: -0.04, rotY: 0.22, rotX: 0.04, rotZ: -0.025, scale: 1.02 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: -0.14, rotX: 0.03, rotZ: 0.0, scale: 0.62 }
+        },
+        kpis: [
+          { countTo: 317, prefix: '', suffix: ' การทดลอง', label: 'เมตาอนาไลซิส Cepeda et al. (2006) — 839 การประเมิน', color: 'cyan' },
+          { countTo: 184, prefix: '', suffix: ' บทความ', label: 'ยืนยันการเว้นช่วงทบทวนเหนือกว่าการอัดรวดเดียว', color: 'violet' },
+          { text: '3 ขั้น 9 ระดับ', label: 'โครงสร้าง HSK 3.0 ระดับ 7–9 ใช้ข้อสอบรวม', color: 'emerald' }
+        ],
+        cards: [
+          {
+            tag: 'FSRS v4 SPACED REPETITION',
+            tagColor: 'cyan',
+            title: 'ทบทวนก่อนลืมตามช่วงเวลาที่เหมาะสม',
+            desc: 'Cepeda et al. (2006, Psychological Bulletin) พิสูจน์ว่าช่วงเว้นการทบทวนที่เหมาะสมขึ้นกับระยะเวลาที่ต้องการจำ — FSRS v4 ปรับตารางทวนรายบุคคล'
+          },
+          {
+            tag: 'TONE ACCESSIBILITY',
+            tagColor: 'pink',
+            title: 'ฝึกวรรณยุกต์เจาะจุดอ่อนคนไทย',
+            desc: 'ใช้จุดแข็งจากเสียง 4 & 1 และเพิ่มแบบฝึกเข้มข้นสำหรับเสียง 3 & 2 โดยแสดงสีวรรณยุกต์คู่เครื่องหมายเสียงเสมอเพื่อความถูกต้อง'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> Cepeda, Pashler, Vul, Wixted & Rohrer (2006), Psychological Bulletin (PubMed / nih.gov); chinesetest.cn'
+      },
+
+      {
+        id: 4,
+        screenId: 'roadmap',
+        layout: 'right',
+        kicker: '04 / FEATURES & HSK 0 → 9 JOURNEY',
+        headline: ['เส้นทาง <span class="gradient-text">HSK 0 → 9</span>', 'ครบทั้งฟัง พูด อ่าน เขียน และสอบ'],
+        lead: 'รวมทุกทักษะที่ข้อสอบ HSK 3.0 ต้องการไว้ใน Flow เดียว ลดการสลับหลายแอปของผู้เรียน',
+        phonePose: {
+          desktop: { xPercent: 0.27, y: 0.02, rotY: 0.28, rotX: -0.02, rotZ: 0.015, scale: 1.0 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: 0.14, rotX: 0.02, rotZ: 0.0, scale: 0.62 }
+        },
+        journeyBar: {
+          left: 'Beginner (HSK 1–3)',
+          mid: 'Intermediate (HSK 4–6)',
+          right: 'Advanced (HSK 7–9 รวมสอบ)',
+          percent: 100
+        },
+        cards: [
+          {
+            tag: 'TONE + AUDIO',
+            tagColor: 'cyan',
+            title: 'Tone Training & AI Coach',
+            desc: 'ฝึกฟัง-แยกเสียงวรรณยุกต์ พร้อม AI Coach ภาษาไทยช่วยวิเคราะห์ข้อผิดพลาดและอธิบายไวยากรณ์'
+          },
+          {
+            tag: 'HANDWRITING',
+            tagColor: 'violet',
+            title: 'Stroke Writing (ลำดับขีดจริง)',
+            desc: 'ฝึกเขียนตัวอักษรตามลำดับเส้น รองรับเกณฑ์การเขียนมือที่ HSK 3.0 นำกลับมาใช้'
+          },
+          {
+            tag: 'COMPREHENSION',
+            tagColor: 'emerald',
+            title: 'Graded Reader ตามระดับ',
+            desc: 'บทอ่านไล่ระดับตามคลังศัพท์จริง ไม่กระโดดข้ามขั้น เชื่อมกลับเข้าสู่ระบบทบทวน FSRS'
+          },
+          {
+            tag: 'ASSESSMENT',
+            tagColor: 'pink',
+            title: 'Mock Exams เตรียมสอบในตัว',
+            desc: 'จำลองข้อสอบวัดความพร้อมก่อนลงสนามจริง ครอบคลุมเส้นทางตั้งแต่ HSK 1 จนถึง 7–9'
+          }
+        ],
+        source: '<strong>หมายเหตุความโปร่งใส:</strong> ตัวเลขคำศัพท์ใน README (11,000 คำ) กับเว็บรอง (11,092 คำ) ต่างกันเล็กน้อย — อยู่ระหว่างตรวจเทียบเอกสารทางการ CLEC'
+      },
+
+      {
+        id: 5,
+        screenId: 'splash',
+        showLaptop: true,
+        layout: 'wide-3d',
+        kicker: '05 / CROSS-DEVICE • WEB BROWSER & MOBILE',
+        headline: ['เรียนได้ทุกที่ ทั้ง<span class="gradient-text">มือถือ & Web Browser</span>', 'เปิดบนแล็ปท็อปได้ทันที ไม่ต้องลงแอป'],
+        lead: 'HanFlow เป็น Web Application แบบ Mobile-first ที่ขยายเป็น Desktop Sidebar Layout (> 768px) อัตโนมัติ เรียนต่อระหว่างคอมพิวเตอร์กับมือถือได้ลื่นไหล',
+        phonePose: {
+          desktop: { xPercent: 0.415, y: -0.22, z: 0.72, rotY: 0.16, rotX: 0.02, rotZ: -0.02, scale: 0.74 },
+          mobile:  { xPercent: 0.74, y: 1.52, z: 0.4, rotY: -0.14, rotX: 0.03, rotZ: 0.0, scale: 0.48 }
+        },
+        laptopPose: {
+          desktop: { xPercent: 0.215, y: -0.05, z: -0.15, rotY: 0.34, rotX: 0.12, rotZ: -0.015, scale: 0.94 },
+          mobile:  { xPercent: 0.34, y: 1.50, z: -0.1, rotY: 0.24, rotX: 0.12, rotZ: 0.0, scale: 0.56 }
+        },
+        kpis: [
+          { text: '> 768px', label: 'สลับเป็น Desktop Sidebar Layout อัตโนมัติสำหรับจอคอม', color: 'cyan' },
+          { text: 'Zero Install', label: 'เปิดเรียนผ่าน Chrome / Edge / Safari ได้ทันทีเป็น PWA', color: 'violet' },
+          { text: 'Full Sync', label: 'ฝึกอ่านบทความยาว & ทำ Mock Exam สบายตาบนจอใหญ่', color: 'emerald' }
+        ],
+        cards: [
+          {
+            tag: 'DESKTOP BROWSER MODE',
+            tagColor: 'cyan',
+            title: 'เหมาะกับนักเรียน-นักศึกษาที่เรียนหน้าคอม',
+            desc: 'อ่าน Graded Reader, ทำข้อสอบจำลอง HSK และคุยกับ AI Coach บนหน้าจอใหญ่ได้อย่างเต็มตา พร้อมเมนู Sidebar ด้านซ้าย'
+          },
+          {
+            tag: 'MOBILE + WEB CONTINUITY',
+            tagColor: 'pink',
+            title: 'ทวนศัพท์บนมือถือ • ติวสอบบนแล็ปท็อป',
+            desc: 'ใช้โค้ดเบสเดียวกัน (Vanilla ES Modules + Responsive CSS) ลดต้นทุนพัฒนาและอัปเดตฟีเจอร์พร้อมกันทุกอุปกรณ์'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> สถาปัตยกรรมจริงของ HanFlow (README.md: Mobile-first with responsive desktop sidebar layout > 768px & PWA)'
+      },
+
+      {
+        id: 6,
+        screenId: 'compete',
+        layout: 'right',
+        kicker: '06 / COMPETITORS & HOW WE WIN',
+        headline: ['ใครคือคู่แข่ง และเราจะ<span class="gradient-text">เอาชนะยังไง</span>'],
+        lead: 'เราไม่โกหกว่า "ไม่มีแอปไหนมีภาษาไทย" เพราะ HelloChinese มีแล้ว — ดังนั้นเราชนะด้วยความลึกเพื่อผู้เรียนไทย ความครบถึง HSK 9 และความโปร่งใส',
+        phonePose: {
+          desktop: { xPercent: 0.27, y: -0.02, rotY: 0.25, rotX: 0.03, rotZ: -0.02, scale: 1.0 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: -0.15, rotX: 0.02, rotZ: 0.0, scale: 0.62 }
+        },
+        table: {
+          headers: ['มิติการแข่งขัน', 'Duolingo', 'HelloChinese (คู่แข่งตรง)', 'HanFlow'],
+          rows: [
+            ['ภาษาอธิบายไทย', 'ไม่มีคอร์สจีนผ่านไทย', 'มีภาษาไทยแล้ว', 'ไทยเต็มรูปแบบ + เทียบเสียงไทย'],
+            ['โฟกัสวรรณยุกต์ไทย', 'สอนทั่วไปผ่านอังกฤษ', 'สอนพื้นฐานทั่วไป', 'เจาะเสียง 3 & 2 อิงงานวิจัย L1'],
+            ['ระบบจำระยะยาว', 'เน้น Gamification / Streak', 'ทวนตามบทเรียน', 'FSRS v4 (อิง Cepeda 2006)'],
+            ['ระดับและเตรียมสอบ', 'เน้นพื้นฐาน', 'เน้นระดับต้น-กลาง', 'ครบโครงสร้าง HSK 3.0 (1–9) + สอบจำลอง'],
+            ['ความโปร่งใสคอนเทนต์', 'ไม่เปิดเผยสถานะรีวิว', 'ไม่เปิดเผยสถานะรีวิว', 'โชว์ human / ai / unreviewed ทุกคำ']
+          ]
+        },
+        cards: [
+          {
+            tag: 'MOAT STRATEGY',
+            tagColor: 'cyan',
+            title: 'สร้างความได้เปรียบที่ลอกเลียนยาก',
+            desc: 'แม้แอปใหญ่จะเพิ่มภาษาไทยในอนาคต เราสร้าง Moat จากคลังคำศัพท์ที่ครูไทย-จีนรีวิว ข้อมูลจุดพลาดวรรณยุกต์เฉพาะคนไทย และชุมชนผู้เตรียมสอบ HSK'
+          },
+          {
+            tag: 'TRUST AS A FEATURE',
+            tagColor: 'emerald',
+            title: 'เปลี่ยนความโปร่งใสเป็นจุดขาย',
+            desc: 'ระบุสถานะ human/ai ของทุกคำศัพท์ และตั้งเป้าให้ผู้เชี่ยวชาญรีวิวครบ 100% ก่อนเปิดขายจริง'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> duolingo.com (ตรวจคอร์สภาษา), hellochinese.cc & Apple App Store; ช่องเปรียบเทียบระดับสูงสุดของคู่แข่งรอตรวจหน้าแอปสดอีกครั้งก่อน Pitch จริง'
+      },
+
+      {
+        id: 7,
+        screenId: 'stats',
+        layout: 'right',
+        kicker: '07 / TECH & SYSTEM QUALITY',
+        headline: ['<span class="gradient-text">System Quality</span> คืออันดับ 1', 'เบา เร็ว เสถียร และคุมต้นทุนได้จริง'],
+        lead: 'สถาปัตยกรรมถูกออกแบบให้ทำงานลื่นบนมือถือทุกรุ่น ใช้งานได้แม้เน็ตไม่เสถียร และพร้อมสเกลโดยไม่แบกต้นทุนเกินจำเป็น',
+        phonePose: {
+          desktop: { xPercent: 0.28, y: 0.03, rotY: 0.23, rotX: -0.02, rotZ: 0.015, scale: 0.99 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: 0.14, rotX: 0.03, rotZ: 0.0, scale: 0.62 }
+        },
+        kpis: [
+          { text: 'Zero-Bundler', label: 'Vanilla ES Modules โหลดไว ไม่มีภาระ Framework หนัก', color: 'cyan' },
+          { text: 'PWA Offline', label: 'Service Worker + แคชฟอนต์ไทย-จีน ใช้งานลื่น 360px+', color: 'violet' },
+          { text: 'node:test CI', label: 'Unit & Integration Tests อัตโนมัติบน GitHub Actions', color: 'emerald' }
+        ],
+        cards: [
+          {
+            tag: 'BACKEND PROXY',
+            tagColor: 'cyan',
+            title: 'ควบคุมความปลอดภัยและต้นทุน AI',
+            desc: 'แยก server/proxy.js (รองรับ Brotli/Gzip) สำหรับ AI Coach และ Azure Speech ป้องกัน API Key รั่วไหลและจำกัดโควต้าตามแพ็กเกจได้ทันที'
+          },
+          {
+            tag: 'DATA GOVERNANCE',
+            tagColor: 'amber',
+            title: 'จัดการคุณภาพข้อมูลอย่างเป็นระบบ',
+            desc: 'ตัดตัวอย่างประโยคซ้ำซาก (template) ออกทั้งหมด แสดงเฉพาะตัวอย่างจริง และแสดงระดับความน่าเชื่อถือของแต่ละระดับ HSK ในหน้า Settings'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> สถาปัตยกรรมจริงในคลังโค้ด HanFlow (README.md, server/proxy.js, .github/workflows/ci.yml)'
+      },
+
+      {
+        id: 8,
+        screenId: 'pricing',
+        layout: 'right',
+        kicker: '08 / BUSINESS MODEL & MONETIZATION',
+        headline: ['จะหาเงินยังไง? <span class="gradient-text">Freemium Subscription</span>', 'โมเดลที่ตลาดโลกพิสูจน์แล้ว'],
+        lead: 'Duolingo พิสูจน์แล้วว่าผู้ใช้แอปภาษายอมจ่ายซ้ำเพื่อความก้าวหน้า — เราใช้โมเดลเดียวกันพร้อมคุมต้นทุน AI ให้อยู่เฉพาะแพ็กเกจจ่ายเงิน',
+        phonePose: {
+          desktop: { xPercent: 0.27, y: -0.02, rotY: 0.29, rotX: 0.02, rotZ: -0.015, scale: 1.0 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: -0.14, rotX: 0.02, rotZ: 0.0, scale: 0.62 }
+        },
+        kpis: [
+          { countTo: 11.5, decimals: 1, prefix: '', suffix: 'M', label: 'Duolingo Paid Subscribers Q3/2025 (+34% YoY)', color: 'cyan' },
+          { countTo: 9, prefix: '~', suffix: '%', label: 'สัดส่วนสมาชิกจ่ายเงินต่อ MAU ของ Duolingo', color: 'violet' },
+          { countTo: 84.5, decimals: 1, prefix: '', suffix: '%', label: 'สัดส่วนรายได้จาก Subscription ($229.5M / $271.7M)', color: 'emerald' }
+        ],
+        tiers: [
+          {
+            name: 'Free (Hook)',
+            price: '฿0 — ดึงผู้ใช้เข้า Funnel',
+            items: ['เรียน HSK 1 ฟรีเต็มบท', 'FSRS ทวนคำศัพท์พื้นฐาน', 'ฝึกวรรณยุกต์เบื้องต้น']
+          },
+          {
+            name: 'Pro',
+            price: '[สมมติฐาน — รอ A/B Test ราคา]',
+            featured: true,
+            items: ['ปลดล็อก HSK 2–9 ทั้งหมด', 'ข้อสอบจำลอง & Graded Reader', 'ไม่มีโฆษณา ใช้งานออฟไลน์']
+          },
+          {
+            name: 'Pro + AI Coach',
+            price: '[สมมติฐาน — คุมต้นทุนผันแปร]',
+            items: ['สิทธิ์ Pro ทั้งหมด', 'AI แก้การออกเสียงและงานเขียน', 'วิเคราะห์จุดผิดเฉพาะบุคคล']
+          }
+        ],
+        cards: [
+          {
+            tag: 'B2B & EXPANSION [ไอเดียรอทดสอบ]',
+            tagColor: 'amber',
+            title: 'รายได้เสริมต่อยอดจากฐานโรงเรียนไทย',
+            desc: 'แพ็กเกจโรงเรียน/มหาวิทยาลัย (ต่อยอดฐานโรงเรียนที่สอนจีน ~1,883 แห่ง) • คอร์สติวสอบ HSK แบบรายครั้ง • พาร์ตเนอร์สถาบันภาษา'
+          },
+          {
+            tag: 'COST DISCIPLINE',
+            tagColor: 'emerald',
+            title: 'โครงสร้างต้นทุนต่ำ (High Margin Potential)',
+            desc: 'Core App เป็น Static/PWA เบามาก ต้นทุนผันแปรหลักคือ AI API ซึ่งถูกจำกัดไว้เฉพาะ Tier ที่จ่ายเงิน'
+          }
+        ],
+        source: '<strong>อ้างอิง:</strong> Duolingo, Inc. Q3 2025 Shareholder Letter (5 พ.ย. 2025, duolingo.com) <span class="badge-warn">ไม่นำตัวเลขโลกมาประมาณรายได้ตรง</span>'
+      },
+
+      {
+        id: 9,
+        screenId: 'closing',
+        layout: 'center',
+        kicker: '09 / VALIDATION ROADMAP & CLOSING',
+        headline: ['เราไม่เดา เรา<span class="gradient-text">พิสูจน์ด้วยข้อมูลจริง</span>'],
+        lead: '“ไม่ใช่แค่แอปจีนที่แปลเป็นไทย แต่คือการเรียนจีนที่ออกแบบจากงานวิจัยเพื่อผู้เรียนไทย”',
+        phonePose: {
+          desktop: { xPercent: 0.50, y: 0.92, rotY: 0.0, rotX: 0.03, rotZ: 0.0, scale: 0.78 },
+          mobile:  { xPercent: 0.50, y: 1.55, rotY: 0.0, rotX: 0.03, rotZ: 0.0, scale: 0.58 }
+        },
+        steps: [
+          { num: 'STEP 01', title: 'User Discovery', desc: 'สัมภาษณ์ผู้เรียนไทย 30–50 คน วัดความเต็มใจจ่ายและ Pain Point วรรณยุกต์' },
+          { num: 'STEP 02', title: 'HSK 1 Free Beta', desc: 'ปล่อยเวอร์ชันทดลองฟรี วัด Retention จริง (D1 / D7 / D30) และเวลาใช้งาน' },
+          { num: 'STEP 03', title: 'Pricing A/B Test', desc: 'ทดสอบราคา 2–3 ระดับ วัด Conversion Free→Paid และต้นทุน AI ต่อผู้ใช้' },
+          { num: 'STEP 04', title: 'Expert Audit', desc: 'ให้ครูจีนรีวิวคำศัพท์ส่วน AI ครบ 100% + เทียบมาตรฐาน CLEC ก่อนขายจริง' }
+        ],
+        source: '<strong>แหล่งอ้างอิงหลัก:</strong> [1] Cepeda et al. (2006) Psychological Bulletin • [2] Duolingo Q3 2025 Shareholder Letter • [3] สำนักงานเลขาธิการสภาการศึกษา & moe.go.th • [4] ISCA Archive & TCI-Thaijo • [5] Chinese Testing International (chinesetest.cn) • [6] HelloChinese & App Store'
+      }
+    ];
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* =========================================================================
+       2. BUILD 8 RICH DATA-DENSE SLIDES FROM SLIDE_CONFIG
+       ========================================================================= */
+    const deckEl = document.getElementById('deck');
+    const dotsEl = document.getElementById('progress-dots');
+    const counterCurrentEl = document.getElementById('counter-current');
+    const counterTotalEl = document.getElementById('counter-total');
+    const progressFillEl = document.getElementById('progress-fill');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const btnReplay = document.getElementById('btn-replay');
+    const waveCurtain = document.getElementById('wave-curtain');
+
+    counterTotalEl.textContent = String(SLIDE_CONFIG.length).padStart(2, '0');
+
+    const slideElements = [];
+    const dotElements = [];
+
+    function renderSlideHTML(s) {
+      const headlineHTML = s.headline
+        .map(line => `<span class="reveal-mask"><span class="reveal-line">${line}</span></span>`)
+        .join('');
+
+      let bodyHTML = '';
+
+      if (s.kpis) {
+        bodyHTML += `<div class="kpi-grid">${s.kpis.map(k => {
+          const valHTML = k.countTo !== undefined
+            ? `<span class="count-num" data-target="${k.countTo}" data-decimals="${k.decimals || 0}" data-prefix="${k.prefix || ''}" data-suffix="${k.suffix || ''}">${k.prefix || ''}0${k.suffix || ''}</span>`
+            : k.text;
+          return `
+            <div class="kpi-card anim-item">
+              <div class="kpi-value ${k.color || ''}">${valHTML}</div>
+              <div class="kpi-label">${k.label}</div>
+            </div>`;
+        }).join('')}</div>`;
+      }
+
+      if (s.journeyBar) {
+        bodyHTML += `
+          <div class="journey-bar anim-item">
+            <div class="journey-labels">
+              <span>${s.journeyBar.left}</span>
+              <span>${s.journeyBar.mid}</span>
+              <span style="color: var(--pink)">${s.journeyBar.right}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-percent="${s.journeyBar.percent}"></div>
+            </div>
+          </div>`;
+      }
+
+      if (s.table) {
+        bodyHTML += `
+          <div class="comp-table-wrap anim-item">
+            <table class="comp-table">
+              <thead>
+                <tr>${s.table.headers.map((h, i) => `<th class="${i === 3 ? 'col-hanflow' : ''}">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${s.table.rows.map(row => `
+                  <tr>${row.map((cell, i) => `<td class="${i === 3 ? 'col-hanflow' : ''}">${cell}</td>`).join('')}</tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      if (s.tiers) {
+        bodyHTML += `<div class="tier-grid">${s.tiers.map(t => `
+          <div class="tier-card anim-item ${t.featured ? 'featured' : ''}">
+            <div class="tier-name">${t.name}</div>
+            <div class="tier-price">${t.price}</div>
+            <ul class="tier-list">${t.items.map(it => `<li>${it}</li>`).join('')}</ul>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      if (s.cards) {
+        bodyHTML += `<div class="cards-grid-2">${s.cards.map(c => `
+          <div class="info-card anim-item ${c.highlight ? 'highlight' : ''}">
+            <span class="card-tag ${c.tagColor || ''}">${c.tag}</span>
+            <div class="card-title">${c.title}</div>
+            <div class="card-desc">${c.desc}</div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      if (s.steps) {
+        bodyHTML += `<div class="steps-grid">${s.steps.map(st => `
+          <div class="step-card anim-item">
+            <div class="step-num">${st.num}</div>
+            <div class="card-title" style="font-size:13.5px">${st.title}</div>
+            <div class="card-desc" style="font-size:12px">${st.desc}</div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      return `
+        <div class="slide-content">
+          <div class="slide-kicker anim-item">${s.kicker}</div>
+          <h1 class="slide-headline">${headlineHTML}</h1>
+          <p class="slide-lead anim-item">${s.lead}</p>
+          ${bodyHTML}
+          <div class="source-footer anim-item">${s.source}</div>
+        </div>
+      `;
+    }
+
+    SLIDE_CONFIG.forEach((slide, idx) => {
+      const section = document.createElement('section');
+      section.className = 'slide';
+      section.dataset.index = idx;
+      section.dataset.layout = slide.layout;
+      section.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true');
+      section.innerHTML = renderSlideHTML(slide);
+
+      deckEl.appendChild(section);
+      slideElements.push(section);
+
+      const dot = document.createElement('button');
+      dot.className = 'dot-btn';
+      dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Go to slide ${slide.id}`);
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsEl.appendChild(dot);
+      dotElements.push(dot);
+    });
+
+    /* =========================================================================
+       3. PROCEDURAL CANVAS APP UI SCREENS (STAGE 3 — 8 POLISHED SCREENS)
+       ========================================================================= */
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawAppChrome(ctx, activeTab = 0) {
+      const W = 512, H = 1080;
+      // Base dark gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0D1324');
+      bg.addColorStop(0.55, '#0B0F1A');
+      bg.addColorStop(1, '#141029');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Ambient top-left cyan glow
+      const g1 = ctx.createRadialGradient(90, 180, 10, 90, 180, 260);
+      g1.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+      g1.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      // Status bar
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '600 22px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('9:41', 38, 56);
+
+      // Battery & signal icons
+      ctx.strokeStyle = 'rgba(248,250,252,0.85)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, 434, 38, 36, 18, 4);
+      ctx.stroke();
+      ctx.fillStyle = '#34D399';
+      ctx.fillRect(438, 42, 24, 10);
+
+      // Bottom Nav Bar
+      roundRectPath(ctx, 22, 954, 468, 74, 26);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const tabs = ['หน้าแรก', 'เรียน', 'ทวน', 'สอบ', 'โปรไฟล์'];
+      tabs.forEach((label, i) => {
+        const tx = 68 + i * 94;
+        ctx.textAlign = 'center';
+        if (i === activeTab) {
+          roundRectPath(ctx, tx - 34, 965, 68, 52, 16);
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.16)';
+          ctx.fill();
+          ctx.fillStyle = '#22D3EE';
+        } else {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+        }
+        ctx.font = '600 16px "Anuphan", sans-serif';
+        ctx.fillText(label, tx, 998);
+      });
+
+      // Home indicator
+      roundRectPath(ctx, 186, 1048, 140, 7, 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.34)';
+      ctx.fill();
+    }
+
+    function drawProgressRing(ctx, cx, cy, r, pct, color, label, sub) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 11;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 11;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 28px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, cx, cy + 6);
+      if (sub) {
+        ctx.fillStyle = 'rgba(148,163,184,0.85)';
+        ctx.font = '500 14px "Anuphan", sans-serif';
+        ctx.fillText(sub, cx, cy + 28);
+      }
+    }
+
+    function createAppScreenTexture(screenId) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 1080;
+      const ctx = c.getContext('2d');
+
+      if (screenId === 'splash') {
+        drawAppChrome(ctx, 0);
+        // Header streak + XP pills
+        roundRectPath(ctx, 28, 106, 165, 48, 24);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+        ctx.fill();
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '700 20px "Anuphan", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('🔥 14 วันติด', 52, 137);
+
+        roundRectPath(ctx, 326, 106, 158, 48, 24);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.14)';
+        ctx.fill();
+        ctx.fillStyle = '#22D3EE';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚡ 2,480 XP', 405, 137);
+
+        // Hero Greeting Card
+        roundRectPath(ctx, 28, 182, 456, 300, 28);
+        const cg = ctx.createLinearGradient(28, 182, 484, 482);
+        cg.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+        cg.addColorStop(0.55, 'rgba(139, 92, 246, 0.24)');
+        cg.addColorStop(1, 'rgba(244, 114, 182, 0.2)');
+        ctx.fillStyle = cg;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('HANFLOW DAILY FLOW', 56, 228);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 92px "Noto Sans SC", sans-serif';
+        ctx.fillText('汉', 56, 344);
+
+        ctx.font = '700 34px "Anuphan", sans-serif';
+        ctx.fillText('HSK 3 • บทที่ 4', 180, 302);
+        ctx.fillStyle = 'rgba(226,232,240,0.82)';
+        ctx.font = '500 21px "Anuphan", sans-serif';
+        ctx.fillText('ทวนคำศัพท์ FSRS 18 คำ', 180, 342);
+
+        roundRectPath(ctx, 56, 396, 400, 56, 18);
+        ctx.fillStyle = '#22D3EE';
+        ctx.fill();
+        ctx.fillStyle = '#0B0F1A';
+        ctx.font = '700 22px "Anuphan", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('เริ่มเรียนวันนี้ →', 256, 432);
+
+        // Progress Rings Card
+        roundRectPath(ctx, 28, 508, 456, 224, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        drawProgressRing(ctx, 146, 620, 62, 0.78, '#22D3EE', '78%', 'เป้าหมายวันนี้');
+        drawProgressRing(ctx, 366, 620, 62, 0.91, '#8B5CF6', '91%', 'ความจำ FSRS');
+
+        // Tone Mini Card
+        roundRectPath(ctx, 28, 756, 456, 170, 24);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F472B6';
+        ctx.font = '700 17px "Space Grotesk", sans-serif';
+        ctx.fillText('TONE FOCUS FOR THAI LEARNERS', 54, 796);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 24px "Anuphan", sans-serif';
+        ctx.fillText('ฝึกแยกเสียง 3 (mǎ) vs เสียง 2 (má)', 54, 842);
+        ctx.fillStyle = 'rgba(148,163,184,0.85)';
+        ctx.font = '400 18px "Anuphan", sans-serif';
+        ctx.fillText('ใช้เวลา 3 นาที • เฉพาะจุดที่คนไทยพลาดบ่อย', 54, 882);
+
+      } else if (screenId === 'tone') {
+        drawAppChrome(ctx, 1);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('TONE LAB • THAI L1 OPTIMIZED', 32, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 32px "Anuphan", sans-serif';
+        ctx.fillText('ฝึกแยกวรรณยุกต์จีน', 32, 178);
+
+        // Big Hanzi Card
+        roundRectPath(ctx, 28, 212, 456, 330, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(34,211,238,0.35)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 132px "Noto Sans SC", sans-serif';
+        ctx.fillText('马', 256, 370);
+        ctx.font = '700 40px "Space Grotesk", sans-serif';
+        ctx.fillText('mǎ', 256, 434);
+        ctx.fillStyle = 'rgba(226,232,240,0.85)';
+        ctx.font = '500 22px "Anuphan", sans-serif';
+        ctx.fillText('เสียง 3 (ลงต่ำแล้วตวัดขึ้น) • แปลว่า ม้า', 256, 488);
+
+        // 4 Tone Pitch Contours
+        const tones = [
+          { label: 'T1 mā', color: '#F87171', note: 'ง่ายสำหรับคนไทย', y: 572 },
+          { label: 'T2 má', color: '#FBBF24', note: 'จุดที่มักสับสนกับ T3', y: 656 },
+          { label: 'T3 mǎ', color: '#34D399', note: 'เน้นฝึกพิเศษ (L1 Transfer)', y: 740 },
+          { label: 'T4 mà', color: '#60A5FA', note: 'คล้ายเสียงโทไทย', y: 824 }
+        ];
+        tones.forEach((tn, idx) => {
+          roundRectPath(ctx, 28, tn.y, 456, 70, 18);
+          ctx.fillStyle = idx === 2 ? 'rgba(52, 211, 153, 0.16)' : 'rgba(255,255,255,0.045)';
+          ctx.fill();
+          ctx.fillStyle = tn.color;
+          ctx.font = '700 22px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(tn.label, 52, tn.y + 43);
+          ctx.fillStyle = 'rgba(226,232,240,0.8)';
+          ctx.font = '500 18px "Anuphan", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(tn.note, 460, tn.y + 43);
+        });
+
+      } else if (screenId === 'fsrs') {
+        drawAppChrome(ctx, 2);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#8B5CF6';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('FSRS v4 • SPACED REPETITION', 32, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 30px "Anuphan", sans-serif';
+        ctx.fillText('ทบทวนก่อนลืม (12 / 20)', 32, 178);
+
+        // Progress bar
+        roundRectPath(ctx, 32, 198, 448, 10, 5);
+        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.fill();
+        roundRectPath(ctx, 32, 198, 270, 10, 5);
+        ctx.fillStyle = '#22D3EE';
+        ctx.fill();
+
+        // Flashcard
+        roundRectPath(ctx, 28, 236, 456, 440, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.055)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(139,92,246,0.4)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 112px "Noto Sans SC", sans-serif';
+        ctx.fillText('学习', 256, 386);
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '600 34px "Space Grotesk", sans-serif';
+        ctx.fillText('xué xí', 256, 452);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 30px "Anuphan", sans-serif';
+        ctx.fillText('เรียน / ศึกษา', 256, 514);
+        ctx.fillStyle = 'rgba(148,163,184,0.85)';
+        ctx.font = '400 20px "Anuphan", sans-serif';
+        ctx.fillText('Memory Stability: 92% • ทวนอีกทีใน 9 วัน', 256, 580);
+        ctx.fillStyle = '#34D399';
+        ctx.font = '600 17px "Space Grotesk", sans-serif';
+        ctx.fillText('✓ HSK 1 • Human Reviewed', 256, 628);
+
+        // 4 FSRS Rating Buttons
+        const btns = [
+          { t: 'ลืม', sub: '10 นาที', c: '#F472B6' },
+          { t: 'ยาก', sub: '2 วัน', c: '#FBBF24' },
+          { t: 'ดี', sub: '9 วัน', c: '#22D3EE' },
+          { t: 'ง่าย', sub: '21 วัน', c: '#34D399' }
+        ];
+        btns.forEach((b, i) => {
+          const bx = 28 + i * 116;
+          roundRectPath(ctx, bx, 720, 108, 110, 20);
+          ctx.fillStyle = 'rgba(255,255,255,0.05)';
+          ctx.fill();
+          ctx.strokeStyle = b.c;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = b.c;
+          ctx.font = '700 22px "Anuphan", sans-serif';
+          ctx.fillText(b.t, bx + 54, 768);
+          ctx.fillStyle = 'rgba(226,232,240,0.75)';
+          ctx.font = '500 16px "Anuphan", sans-serif';
+          ctx.fillText(b.sub, bx + 54, 804);
+        });
+
+      } else if (screenId === 'roadmap') {
+        drawAppChrome(ctx, 1);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('HSK 3.0 PATHWAY', 32, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 32px "Anuphan", sans-serif';
+        ctx.fillText('เส้นทาง HSK 1 → 9', 32, 178);
+
+        const nodes = [
+          { lvl: 'HSK 1–2', name: 'Beginner Foundation', status: 'ผ่านแล้ว 100%', pct: 1, col: '#34D399' },
+          { lvl: 'HSK 3', name: 'Daily Fluency & Tones', status: 'กำลังเรียน 68%', pct: 0.68, col: '#22D3EE' },
+          { lvl: 'HSK 4–6', name: 'Intermediate + Writing', status: 'ปลดล็อกใน Pro', pct: 0.15, col: '#8B5CF6' },
+          { lvl: 'HSK 7–9', name: 'Advanced Combined Exam', status: 'ระดับสูงสุด HSK 3.0', pct: 0.05, col: '#F472B6' }
+        ];
+        nodes.forEach((n, i) => {
+          const ny = 220 + i * 172;
+          roundRectPath(ctx, 28, ny, 456, 146, 24);
+          ctx.fillStyle = i === 1 ? 'rgba(34,211,238,0.12)' : 'rgba(255,255,255,0.045)';
+          ctx.fill();
+          ctx.strokeStyle = i === 1 ? '#22D3EE' : 'rgba(255,255,255,0.1)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = n.col;
+          ctx.font = '700 22px "Space Grotesk", sans-serif';
+          ctx.fillText(n.lvl, 54, ny + 46);
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 22px "Anuphan", sans-serif';
+          ctx.fillText(n.name, 54, ny + 82);
+
+          // Mini progress bar
+          roundRectPath(ctx, 54, ny + 104, 270, 10, 5);
+          ctx.fillStyle = 'rgba(255,255,255,0.1)';
+          ctx.fill();
+          roundRectPath(ctx, 54, ny + 104, Math.max(24, 270 * n.pct), 10, 5);
+          ctx.fillStyle = n.col;
+          ctx.fill();
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = 'rgba(226,232,240,0.8)';
+          ctx.font = '500 16px "Anuphan", sans-serif';
+          ctx.fillText(n.status, 460, ny + 114);
+          ctx.textAlign = 'left';
+        });
+
+      } else if (screenId === 'compete') {
+        drawAppChrome(ctx, 3);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F472B6';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('AI COACH • THAI EXPLANATION', 32, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 30px "Anuphan", sans-serif';
+        ctx.fillText('แก้จุดผิดเฉพาะคนไทย', 32, 178);
+
+        // User message bubble
+        roundRectPath(ctx, 110, 224, 374, 110, 22);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.18)';
+        ctx.fill();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 22px "Anuphan", sans-serif';
+        ctx.fillText('ออกเสียง “买 (mǎi)” ทีไร', 136, 268);
+        ctx.fillText('คนจีนฟังเป็น “卖 (mài)” ตลอด', 136, 304);
+
+        // AI Coach reply bubble
+        roundRectPath(ctx, 28, 362, 456, 340, 24);
+        ctx.fillStyle = 'rgba(139, 92, 246, 0.16)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(139, 92, 246, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#C4B5FD';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('🤖 HANFLOW AI COACH', 54, 404);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '500 21px "Anuphan", sans-serif';
+        ctx.fillText('คนไทยมักกดเสียง 3 ไม่ลึกพอครับ', 54, 450);
+        ctx.fillText('ทำให้คล้ายเสียง 4 ที่ตกเร็ว', 54, 486);
+        ctx.fillStyle = '#34D399';
+        ctx.fillText('ทริค: เริ่มต่ำกว่าเสียงเอกไทยเล็กน้อย', 54, 540);
+        ctx.fillText('แล้วค้างต่ำก่อนปล่อยเสียงขึ้นเบาๆ', 54, 576);
+
+        roundRectPath(ctx, 54, 616, 404, 56, 16);
+        ctx.fillStyle = 'rgba(52,211,153,0.16)';
+        ctx.fill();
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 19px "Anuphan", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✓ ผ่านการรีวิวโดยผู้เชี่ยวชาญ (Human)', 256, 651);
+
+        // Mock Exam Score Card
+        roundRectPath(ctx, 28, 730, 456, 190, 24);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '700 17px "Space Grotesk", sans-serif';
+        ctx.fillText('MOCK EXAM READINESS', 54, 772);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 38px "Space Grotesk", sans-serif';
+        ctx.fillText('248 / 300', 54, 834);
+        ctx.fillStyle = 'rgba(226,232,240,0.8)';
+        ctx.font = '500 19px "Anuphan", sans-serif';
+        ctx.fillText('HSK 4 Mock Test • พร้อมสอบจริง', 54, 878);
+
+      } else if (screenId === 'stats') {
+        drawAppChrome(ctx, 4);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('SYSTEM & LEARNING ANALYTICS', 32, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 32px "Anuphan", sans-serif';
+        ctx.fillText('สถิติและความเสถียร', 32, 178);
+
+        // Rings
+        roundRectPath(ctx, 28, 210, 456, 224, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fill();
+        drawProgressRing(ctx, 146, 322, 62, 0.96, '#34D399', '96%', 'Offline Ready');
+        drawProgressRing(ctx, 366, 322, 62, 0.88, '#22D3EE', '88%', 'Tone Accuracy');
+
+        // Weekly XP Bar Chart
+        roundRectPath(ctx, 28, 462, 456, 260, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 22px "Anuphan", sans-serif';
+        ctx.fillText('คำศัพท์ที่ทบทวนสัปดาห์นี้', 54, 506);
+
+        const bars = [0.55, 0.72, 0.60, 0.92, 0.80, 0.98, 0.76];
+        const days = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
+        bars.forEach((b, i) => {
+          const bx = 56 + i * 58;
+          const bh = Math.round(b * 120);
+          roundRectPath(ctx, bx, 658 - bh, 34, bh, 10);
+          ctx.fillStyle = i === 5 ? '#22D3EE' : 'rgba(139, 92, 246, 0.7)';
+          ctx.fill();
+          ctx.fillStyle = 'rgba(148,163,184,0.85)';
+          ctx.font = '500 16px "Anuphan", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(days[i], bx + 17, 690);
+        });
+
+        // System badges
+        roundRectPath(ctx, 28, 748, 456, 174, 24);
+        ctx.fillStyle = 'rgba(52,211,153,0.1)';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('● PWA ENGINE ONLINE • ZERO BUNDLER', 54, 794);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '500 20px "Anuphan", sans-serif';
+        ctx.fillText('• แคชฟอนต์ไทย-จีนและคลังศัพท์ออฟไลน์', 54, 838);
+        ctx.fillText('• ผ่าน Unit & Integration Tests (node:test)', 54, 876);
+
+      } else if (screenId === 'pricing') {
+        drawAppChrome(ctx, 4);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '700 18px "Space Grotesk", sans-serif';
+        ctx.fillText('HANFLOW MEMBERSHIP', 256, 134);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 32px "Anuphan", sans-serif';
+        ctx.fillText('ปลดล็อก HSK 1 → 9', 256, 178);
+
+        const plans = [
+          { name: 'FREE', desc: 'HSK 1 + FSRS พื้นฐาน', tag: 'เริ่มฟรี', col: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.12)' },
+          { name: 'PRO', desc: 'HSK 2–9 + ข้อสอบจำลอง + ออฟไลน์', tag: 'ยอดนิยม', col: 'rgba(139,92,246,0.2)', border: '#8B5CF6' },
+          { name: 'PRO + AI COACH', desc: 'Pro ทั้งหมด + AI แก้ออกเสียง/เขียน', tag: 'ครบที่สุด', col: 'rgba(34,211,238,0.16)', border: '#22D3EE' }
+        ];
+        plans.forEach((p, i) => {
+          const py = 216 + i * 196;
+          roundRectPath(ctx, 28, py, 456, 170, 24);
+          ctx.fillStyle = p.col;
+          ctx.fill();
+          ctx.strokeStyle = p.border;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '700 26px "Space Grotesk", sans-serif';
+          ctx.fillText(p.name, 54, py + 54);
+          ctx.fillStyle = 'rgba(226,232,240,0.85)';
+          ctx.font = '500 20px "Anuphan", sans-serif';
+          ctx.fillText(p.desc, 54, py + 98);
+          ctx.fillStyle = '#FBBF24';
+          ctx.font = '600 17px "Anuphan", sans-serif';
+          ctx.fillText('ราคา: ทดสอบ A/B กับผู้เรียนไทยจริง', 54, py + 138);
+
+          roundRectPath(ctx, 354, py + 26, 106, 36, 18);
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          ctx.fill();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 15px "Anuphan", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.tag, 407, py + 50);
+        });
+
+        roundRectPath(ctx, 28, 834, 456, 74, 22);
+        const btnG = ctx.createLinearGradient(28, 834, 484, 908);
+        btnG.addColorStop(0, '#22D3EE');
+        btnG.addColorStop(0.55, '#8B5CF6');
+        btnG.addColorStop(1, '#F472B6');
+        ctx.fillStyle = btnG;
+        ctx.fill();
+        ctx.fillStyle = '#0B0F1A';
+        ctx.font = '700 24px "Anuphan", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('เริ่มทดลองฟรี HSK 1', 256, 880);
+
+      } else {
+        // Closing Showcase UI
+        drawAppChrome(ctx, 0);
+        const cx = 256, cy = 410;
+        const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, 240);
+        g.addColorStop(0, 'rgba(34,211,238,0.34)');
+        g.addColorStop(0.5, 'rgba(139,92,246,0.22)');
+        g.addColorStop(1, 'rgba(11,15,26,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 120, 512, 620);
+
+        roundRectPath(ctx, cx - 76, cy - 76, 152, 152, 38);
+        const ig = ctx.createLinearGradient(cx - 76, cy - 76, cx + 76, cy + 76);
+        ig.addColorStop(0, '#22D3EE');
+        ig.addColorStop(0.55, '#8B5CF6');
+        ig.addColorStop(1, '#F472B6');
+        ctx.fillStyle = ig;
+        ctx.fill();
+
+        ctx.fillStyle = '#0B0F1A';
+        ctx.font = '700 84px "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('汉', cx, cy + 4);
+        ctx.textBaseline = 'alphabetic';
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 52px "Space Grotesk", sans-serif';
+        ctx.fillText('HanFlow', cx, cy + 150);
+
+        ctx.fillStyle = '#22D3EE';
+        ctx.font = '600 24px "Anuphan", sans-serif';
+        ctx.fillText('HSK 0 → 9 เพื่อผู้เรียนไทย', cx, cy + 202);
+
+        roundRectPath(ctx, 76, cy + 250, 360, 68, 22);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(34,211,238,0.5)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 22px "Anuphan", sans-serif';
+        ctx.fillText('พร้อมเปิดทดสอบ Beta • ขอบคุณครับ', cx, cy + 292);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    /* =========================================================================
+       4. THREE.JS PROCEDURAL 3D PHONE SCENE
+       ========================================================================= */
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8.6);
+
+    function viewportPercentToWorldX(xPercent) {
+      const vFov = (camera.fov * Math.PI) / 180;
+      const visibleHeight = 2 * Math.tan(vFov / 2) * camera.position.z;
+      const visibleWidth = visibleHeight * camera.aspect;
+      return (xPercent - 0.5) * visibleWidth;
+    }
+
+    function isMobileViewport() {
+      return window.innerWidth <= 960;
+    }
+
+    // Studio + Gen Z Rim Lighting
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0b0f1a, 0.78));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(3.5, 5.0, 6.0);
+    scene.add(keyLight);
+
+    const cyanRim = new THREE.DirectionalLight(0x22d3ee, 2.25);
+    cyanRim.position.set(-5.5, 2.0, -3.0);
+    scene.add(cyanRim);
+
+    const pinkRim = new THREE.DirectionalLight(0xf472b6, 1.7);
+    pinkRim.position.set(5.0, -3.5, -2.5);
+    scene.add(pinkRim);
+
+    const frontFill = new THREE.PointLight(0x8b5cf6, 0.9, 14);
+    frontFill.position.set(-1.5, 1.8, 4.5);
+    scene.add(frontFill);
+
+    // Geometry Helpers
+    function createRoundedRectShape(w, h, r) {
+      const x = -w / 2, y = -h / 2;
+      const s = new THREE.Shape();
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return s;
+    }
+
+    function createScreenGeometry(w, h, r) {
+      const shape = createRoundedRectShape(w, h, r);
+      const geom = new THREE.ShapeGeometry(shape, 24);
+      const pos = geom.attributes.position;
+      const uvs = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uvs[i * 2] = (pos.getX(i) + w / 2) / w;
+        uvs[i * 2 + 1] = (pos.getY(i) + h / 2) / h;
+      }
+      geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      return geom;
+    }
+
+    function createSoftShadowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 120);
+      g.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
+      g.addColorStop(0.45, 'rgba(11, 15, 26, 0.56)');
+      g.addColorStop(1, 'rgba(11, 15, 26, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const phoneRig = new THREE.Group();
+    const phoneFloatGroup = new THREE.Group();
+    phoneRig.add(phoneFloatGroup);
+    scene.add(phoneRig);
+
+    const PHONE_W = 2.02, PHONE_H = 4.22, PHONE_R = 0.34, PHONE_DEPTH = 0.14;
+    const frontZ = PHONE_DEPTH / 2 + 0.036;
+
+    // 1) Metallic Frame
+    const bodyGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(PHONE_W, PHONE_H, PHONE_R), {
+      depth: PHONE_DEPTH,
+      bevelEnabled: true,
+      bevelThickness: 0.035,
+      bevelSize: 0.032,
+      bevelSegments: 5,
+      curveSegments: 24
+    });
+    bodyGeo.center();
+    const bodyMesh = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({
+      color: 0x262f44, metalness: 0.88, roughness: 0.22
+    }));
+    phoneFloatGroup.add(bodyMesh);
+
+    // 2) Thin Glossy Black Bezel
+    const bezelMesh = new THREE.Mesh(
+      createScreenGeometry(PHONE_W - 0.03, PHONE_H - 0.03, PHONE_R - 0.02),
+      new THREE.MeshStandardMaterial({ color: 0x05070d, metalness: 0.25, roughness: 0.12 })
+    );
+    bezelMesh.position.z = frontZ;
+    phoneFloatGroup.add(bezelMesh);
+
+    // 3) Dual-layer Glass Screen for silky-smooth crossfades between slides
+    const screenGeo = createScreenGeometry(PHONE_W - 0.15, PHONE_H - 0.15, PHONE_R - 0.07);
+    const screenTextures = {};
+
+    function buildAllScreenTextures() {
+      SLIDE_CONFIG.forEach(s => {
+        screenTextures[s.screenId] = createAppScreenTexture(s.screenId);
+      });
+    }
+    buildAllScreenTextures();
+
+    const screenMatBase = new THREE.MeshStandardMaterial({
+      map: screenTextures[SLIDE_CONFIG[0].screenId],
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: screenTextures[SLIDE_CONFIG[0].screenId],
+      emissiveIntensity: 0.68,
+      roughness: 0.14,
+      metalness: 0.08
+    });
+    const screenMeshBase = new THREE.Mesh(screenGeo, screenMatBase);
+    screenMeshBase.position.z = frontZ + 0.004;
+    phoneFloatGroup.add(screenMeshBase);
+
+    const screenMatOverlay = new THREE.MeshStandardMaterial({
+      map: screenTextures[SLIDE_CONFIG[0].screenId],
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: screenTextures[SLIDE_CONFIG[0].screenId],
+      emissiveIntensity: 0.68,
+      roughness: 0.14,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0
+    });
+    const screenMeshOverlay = new THREE.Mesh(screenGeo, screenMatOverlay);
+    screenMeshOverlay.position.z = frontZ + 0.0055;
+    phoneFloatGroup.add(screenMeshOverlay);
+
+    function transitionPhoneScreen(screenId) {
+      const nextTex = screenTextures[screenId];
+      if (!nextTex) return;
+      if (prefersReducedMotion) {
+        screenMatBase.map = nextTex;
+        screenMatBase.emissiveMap = nextTex;
+        screenMatBase.needsUpdate = true;
+        return;
+      }
+      gsap.killTweensOf(screenMatOverlay);
+      screenMatOverlay.map = nextTex;
+      screenMatOverlay.emissiveMap = nextTex;
+      screenMatOverlay.opacity = 0;
+      screenMatOverlay.needsUpdate = true;
+
+      gsap.to(screenMatOverlay, {
+        opacity: 1,
+        duration: 0.55,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          screenMatBase.map = nextTex;
+          screenMatBase.emissiveMap = nextTex;
+          screenMatBase.needsUpdate = true;
+          screenMatOverlay.opacity = 0;
+        }
+      });
+    }
+
+    // Re-render canvas textures once Google Fonts finish loading so Thai/Hanzi look razor-sharp
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        buildAllScreenTextures();
+        const curTex = screenTextures[SLIDE_CONFIG[currentSlide].screenId];
+        screenMatBase.map = curTex;
+        screenMatBase.emissiveMap = curTex;
+        screenMatBase.needsUpdate = true;
+      });
+    }
+
+    // 4) Dynamic Island Notch + Lens Glint
+    const notchMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(createRoundedRectShape(0.56, 0.14, 0.07), 16),
+      new THREE.MeshBasicMaterial({ color: 0x020308 })
+    );
+    notchMesh.position.set(0, PHONE_H / 2 - 0.24, frontZ + 0.009);
+    phoneFloatGroup.add(notchMesh);
+
+    const lensMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.032, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.9, roughness: 0.1 })
+    );
+    lensMesh.position.set(0.16, PHONE_H / 2 - 0.24, frontZ + 0.011);
+    phoneFloatGroup.add(lensMesh);
+
+    // 5) Side Buttons
+    const btnMat = new THREE.MeshStandardMaterial({ color: 0x3b4764, metalness: 0.92, roughness: 0.2 });
+    const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.44, 0.055), btnMat);
+    powerBtn.position.set(PHONE_W / 2 + 0.04, 0.45, 0);
+    phoneFloatGroup.add(powerBtn);
+
+    const volUpBtn = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.30, 0.055), btnMat);
+    volUpBtn.position.set(-PHONE_W / 2 - 0.04, 0.65, 0);
+    phoneFloatGroup.add(volUpBtn);
+
+    const volDownBtn = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.30, 0.055), btnMat);
+    volDownBtn.position.set(-PHONE_W / 2 - 0.04, 0.24, 0);
+    phoneFloatGroup.add(volDownBtn);
+
+    // 6) Soft Ground Shadow
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: createSoftShadowTexture(), transparent: true, depthWrite: false, opacity: 0.72
+    });
+    const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.25), shadowMat);
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.set(0, -2.55, 0);
+    phoneRig.add(shadowMesh);
+
+    /* =========================================================================
+       4B. PROCEDURAL 3D LENOVO THINKPAD LAPTOP + LIVE BROWSER MOTION GRAPHIC
+       ========================================================================= */
+    const thinkpadRig = new THREE.Group();
+    const thinkpadFloatGroup = new THREE.Group();
+    thinkpadRig.add(thinkpadFloatGroup);
+    thinkpadRig.visible = false;
+    scene.add(thinkpadRig);
+
+    // Procedural ThinkPad Keyboard Deck Texture (Chiclet keys + TrackPoint buttons + Touchpad + ThinkPad logo)
+    function createThinkPadDeckTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 680;
+      const ctx = c.getContext('2d');
+
+      // Matte carbon-black ThinkPad deck
+      ctx.fillStyle = '#15171e';
+      ctx.fillRect(0, 0, 1024, 680);
+
+      // Subtle speaker grille dots at top
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      for (let x = 90; x <= 934; x += 14) {
+        ctx.fillRect(x, 26, 5, 5);
+        ctx.fillRect(x, 38, 5, 5);
+      }
+
+      // Recessed keyboard well
+      roundRectPath(ctx, 64, 68, 896, 336, 12);
+      ctx.fillStyle = '#0c0d12';
+      ctx.fill();
+
+      // Draw 6 rows of ThinkPad chiclet keys
+      const rows = [14, 14, 14, 13, 12, 8];
+      rows.forEach((cols, r) => {
+        const y = 82 + r * 52;
+        const gap = 8;
+        const totalW = 868;
+        const keyW = (totalW - gap * (cols - 1)) / cols;
+        for (let col = 0; col < cols; col++) {
+          const x = 78 + col * (keyW + gap);
+          roundRectPath(ctx, x, y, keyW, 42, 6);
+          ctx.fillStyle = '#1b1e28';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          // Subtle white backlit keycap legend hint
+          ctx.fillStyle = 'rgba(226,232,240,0.22)';
+          ctx.fillRect(x + 9, y + 12, Math.min(14, keyW * 0.35), 4);
+        }
+      });
+
+      // 3 physical TrackPoint buttons above Touchpad (with iconic red stripe on middle button)
+      const btnY = 418;
+      roundRectPath(ctx, 356, btnY, 102, 34, 6);
+      ctx.fillStyle = '#1d202b';
+      ctx.fill();
+      roundRectPath(ctx, 464, btnY, 96, 34, 6);
+      ctx.fillStyle = '#1d202b';
+      ctx.fill();
+      // Signature ThinkPad red accent stripe on middle scroll button
+      ctx.fillStyle = '#E11D48';
+      ctx.fillRect(496, btnY + 7, 32, 5);
+      roundRectPath(ctx, 566, btnY, 102, 34, 6);
+      ctx.fillStyle = '#1d202b';
+      ctx.fill();
+
+      // Matte glass Touchpad
+      roundRectPath(ctx, 356, 460, 312, 184, 12);
+      ctx.fillStyle = '#191c25';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Iconic diagonal "ThinkPad" logo on right palmrest with glowing red 'i' dot
+      ctx.save();
+      ctx.translate(822, 565);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = 'rgba(226,232,240,0.78)';
+      ctx.font = '700 30px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ThinkPad', 0, 0);
+      // Red glowing i-dot
+      ctx.beginPath();
+      ctx.arc(-19, -23, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#E11D48';
+      ctx.fill();
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    // Live Animated Web Browser Canvas inside ThinkPad Display (16:10)
+    const laptopCanvas = document.createElement('canvas');
+    laptopCanvas.width = 960;
+    laptopCanvas.height = 600;
+    const laptopCtx = laptopCanvas.getContext('2d');
+    const laptopScreenTex = new THREE.CanvasTexture(laptopCanvas);
+    laptopScreenTex.encoding = THREE.sRGBEncoding;
+    laptopScreenTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    function drawThinkPadBrowserFrame(t) {
+      const ctx = laptopCtx;
+      const W = 960, H = 600;
+
+      // Dark desktop browser background
+      ctx.fillStyle = '#0B0F1A';
+      ctx.fillRect(0, 0, W, H);
+
+      // --- 1) Browser Top Chrome (Tabs + Address Bar) ---
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, W, 74);
+
+      // Active browser tab
+      roundRectPath(ctx, 18, 10, 260, 32, 9);
+      ctx.fillStyle = '#1E293B';
+      ctx.fill();
+      // HanFlow favicon
+      roundRectPath(ctx, 28, 16, 20, 20, 5);
+      ctx.fillStyle = '#22D3EE';
+      ctx.fill();
+      ctx.fillStyle = '#0B0F1A';
+      ctx.font = '700 13px "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('汉', 38, 31);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '600 13px "Anuphan", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('HanFlow — เรียนจีน HSK 1–9', 56, 31);
+
+      // Window controls (right)
+      ['#475569', '#475569', '#E11D48'].forEach((col, i) => {
+        ctx.beginPath();
+        ctx.arc(W - 64 + i * 20, 22, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      // Address bar
+      roundRectPath(ctx, 96, 46, 740, 22, 11);
+      ctx.fillStyle = '#0B0F1A';
+      ctx.fill();
+      ctx.fillStyle = '#34D399';
+      ctx.font = '600 12px "Space Grotesk", sans-serif';
+      ctx.fillText('🔒  https://hanflow.app/#/learn/hsk3-tones', 112, 61);
+
+      // PWA Install pill on right of address bar
+      roundRectPath(ctx, 848, 46, 94, 22, 11);
+      ctx.fillStyle = 'rgba(34,211,238,0.16)';
+      ctx.fill();
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '600 11px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PWA Ready', 895, 61);
+
+      // --- 2) HanFlow Desktop Sidebar (> 768px) ---
+      ctx.fillStyle = '#0E1424';
+      ctx.fillRect(0, 74, 194, H - 74);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(194, 74, 1, H - 74);
+
+      // Brand header in sidebar
+      roundRectPath(ctx, 20, 94, 34, 34, 9);
+      const sg = ctx.createLinearGradient(20, 94, 54, 128);
+      sg.addColorStop(0, '#22D3EE'); sg.addColorStop(1, '#8B5CF6');
+      ctx.fillStyle = sg;
+      ctx.fill();
+      ctx.fillStyle = '#0B0F1A';
+      ctx.font = '700 18px "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('汉', 37, 117);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 18px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('HanFlow', 64, 117);
+
+      // Sidebar Nav Items (highlight cycles subtly)
+      const activeNav = Math.floor((t * 0.25) % 4) + 1;
+      const navItems = ['หน้าแรก', 'บทเรียน HSK', 'ฝึกวรรณยุกต์', 'ทวน FSRS', 'ข้อสอบจำลอง', 'AI Coach'];
+      navItems.forEach((label, i) => {
+        const ny = 152 + i * 44;
+        if (i === activeNav) {
+          roundRectPath(ctx, 14, ny - 20, 166, 34, 10);
+          ctx.fillStyle = 'rgba(34,211,238,0.16)';
+          ctx.fill();
+          ctx.fillStyle = '#22D3EE';
+        } else {
+          ctx.fillStyle = 'rgba(148,163,184,0.78)';
+        }
+        ctx.font = '600 14px "Anuphan", sans-serif';
+        ctx.fillText(label, 28, ny + 2);
+      });
+
+      // Sidebar bottom sync badge
+      roundRectPath(ctx, 16, 524, 162, 54, 12);
+      ctx.fillStyle = 'rgba(52,211,153,0.12)';
+      ctx.fill();
+      ctx.fillStyle = '#34D399';
+      ctx.font = '700 12px "Space Grotesk", sans-serif';
+      ctx.fillText('● SYNCED WITH MOBILE', 26, 546);
+      ctx.fillStyle = 'rgba(226,232,240,0.75)';
+      ctx.font = '500 12px "Anuphan", sans-serif';
+      ctx.fillText('Streak 14 วัน • 2,480 XP', 26, 566);
+
+      // --- 3) Main Scrolling Browser Viewport (Clipped) ---
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(195, 74, W - 195, H - 74);
+      ctx.clip();
+
+      // Smooth continuous scroll motion (ease up & down like studying/browsing)
+      const scrollPhase = (Math.sin(t * 0.72 - Math.PI / 2) + 1) * 0.5; // 0..1 smoothly
+      const scrollY = scrollPhase * 260;
+
+      // Ambient aurora inside main viewport
+      const vg = ctx.createRadialGradient(780, 180, 10, 780, 180, 320);
+      vg.addColorStop(0, 'rgba(139,92,246,0.18)');
+      vg.addColorStop(1, 'rgba(11,15,26,0)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(195, 74, W - 195, H - 74);
+
+      const baseX = 224;
+      const contentW = 696;
+      const y0 = 102 - scrollY;
+
+      // Card A: Live Interactive Tone 3 Lesson Card
+      roundRectPath(ctx, baseX, y0, contentW, 200, 18);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(34,211,238,0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.fillText('LIVE LESSON • TONE 3 FOR THAI LEARNERS', baseX + 24, y0 + 32);
+
+      ctx.fillStyle = '#34D399';
+      ctx.font = '700 72px "Noto Sans SC", sans-serif';
+      ctx.fillText('马', baseX + 28, y0 + 132);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 28px "Space Grotesk", sans-serif';
+      ctx.fillText('mǎ', baseX + 124, y0 + 96);
+      ctx.fillStyle = 'rgba(226,232,240,0.85)';
+      ctx.font = '500 17px "Anuphan", sans-serif';
+      ctx.fillText('เสียง 3 • กดต่ำแล้วตวัดขึ้นเบาๆ', baseX + 124, y0 + 128);
+      ctx.fillStyle = '#34D399';
+      ctx.font = '600 14px "Anuphan", sans-serif';
+      ctx.fillText('✓ ผ่านการรีวิวโดยผู้เชี่ยวชาญ (Human)', baseX + 124, y0 + 162);
+
+      // Animated live pitch waveform inside Card A
+      ctx.beginPath();
+      const waveX = baseX + 430;
+      const waveY = y0 + 112;
+      for (let i = 0; i <= 40; i++) {
+        const px = waveX + i * 5.8;
+        // Dipping Tone 3 contour + animated shimmer
+        const norm = i / 40;
+        const dip = Math.sin(norm * Math.PI) * 34 - norm * 16;
+        const pulse = Math.sin(t * 5 + i * 0.35) * 3;
+        const py = waveY + dip + pulse;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = '#34D399';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      // Card B: Two Side-by-Side Cards (FSRS Review + Graded Reader)
+      const y1 = y0 + 220;
+      roundRectPath(ctx, baseX, y1, 338, 178, 18);
+      ctx.fillStyle = 'rgba(139,92,246,0.12)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(139,92,246,0.35)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#C4B5FD';
+      ctx.font = '700 12px "Space Grotesk", sans-serif';
+      ctx.fillText('FSRS v4 REVIEW QUEUE', baseX + 20, y1 + 30);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 44px "Noto Sans SC", sans-serif';
+      ctx.fillText('学习', baseX + 20, y1 + 92);
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '600 18px "Space Grotesk", sans-serif';
+      ctx.fillText('xué xí • เรียน / ศึกษา', baseX + 126, y1 + 84);
+      // Animated stability progress bar
+      roundRectPath(ctx, baseX + 20, y1 + 128, 298, 10, 5);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      ctx.fill();
+      const fillW = 190 + Math.sin(t * 1.8) * 35;
+      roundRectPath(ctx, baseX + 20, y1 + 128, fillW, 10, 5);
+      ctx.fillStyle = '#8B5CF6';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(226,232,240,0.75)';
+      ctx.font = '500 13px "Anuphan", sans-serif';
+      ctx.fillText('Memory Stability 92% • ทวนอีก 9 วัน', baseX + 20, y1 + 160);
+
+      // Card B2: Graded Reader
+      roundRectPath(ctx, baseX + 358, y1, 338, 178, 18);
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#F472B6';
+      ctx.font = '700 12px "Space Grotesk", sans-serif';
+      ctx.fillText('GRADED READER • HSK 3', baseX + 378, y1 + 30);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '600 22px "Noto Sans SC", sans-serif';
+      ctx.fillText('今天我去图书馆学习汉语。', baseX + 378, y1 + 76);
+      ctx.fillStyle = 'rgba(226,232,240,0.8)';
+      ctx.font = '500 15px "Anuphan", sans-serif';
+      ctx.fillText('วันนี้ฉันไปห้องสมุดเพื่อเรียนภาษาจีน', baseX + 378, y1 + 110);
+      roundRectPath(ctx, baseX + 378, y1 + 130, 130, 30, 10);
+      ctx.fillStyle = 'rgba(244,114,182,0.2)';
+      ctx.fill();
+      ctx.fillStyle = '#F472B6';
+      ctx.font = '600 13px "Anuphan", sans-serif';
+      ctx.fillText('▶ ฟังเสียงอ่าน', baseX + 398, y1 + 150);
+
+      // Card C: HSK 4 Mock Exam Panel (scrolls into view!)
+      const y2 = y1 + 198;
+      roundRectPath(ctx, baseX, y2, contentW, 185, 18);
+      ctx.fillStyle = 'rgba(34,211,238,0.08)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(34,211,238,0.32)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.fillText('HSK 3.0 MOCK EXAM SIMULATOR (DESKTOP VIEW)', baseX + 24, y2 + 34);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 24px "Anuphan", sans-serif';
+      ctx.fillText('ข้อสอบจำลอง HSK 4 — ส่วนการอ่านและเขียนมือ', baseX + 24, y2 + 74);
+      ctx.fillStyle = 'rgba(226,232,240,0.8)';
+      ctx.font = '500 16px "Anuphan", sans-serif';
+      ctx.fillText('คะแนนล่าสุด: 248 / 300 • เหลือเวลา 32:15 นาที • บันทึกอัตโนมัติ', baseX + 24, y2 + 112);
+
+      roundRectPath(ctx, baseX + 24, y2 + 132, 186, 36, 12);
+      ctx.fillStyle = '#22D3EE';
+      ctx.fill();
+      ctx.fillStyle = '#0B0F1A';
+      ctx.font = '700 15px "Anuphan", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ทำข้อสอบต่อ →', baseX + 117, y2 + 155);
+      ctx.textAlign = 'left';
+
+      // Animated Browser Scrollbar (right edge)
+      const sbTrackH = H - 104;
+      const sbThumbH = 120;
+      const sbThumbY = 88 + scrollPhase * (sbTrackH - sbThumbH);
+      roundRectPath(ctx, W - 14, 88, 6, sbTrackH, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fill();
+      roundRectPath(ctx, W - 14, sbThumbY, 6, sbThumbH, 3);
+      ctx.fillStyle = '#22D3EE';
+      ctx.fill();
+
+      // Animated Virtual Mouse Cursor + Click Ripple
+      const curX = 520 + Math.sin(t * 1.15) * 180;
+      const curY = 270 + Math.cos(t * 0.9) * 115;
+      const clickPulse = (t * 0.8) % 1;
+      if (clickPulse < 0.35) {
+        const r = clickPulse * 75;
+        ctx.beginPath();
+        ctx.arc(curX, curY, r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(34, 211, 238, ${0.7 - clickPulse * 2})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+      // Cursor pointer triangle
+      ctx.save();
+      ctx.translate(curX, curY);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 22);
+      ctx.lineTo(6, 17);
+      ctx.lineTo(14, 17);
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#0B0F1A';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+      laptopScreenTex.needsUpdate = true;
+    }
+
+    // Build 3D Lenovo ThinkPad Geometry
+    const LP_W = 3.55;
+    const LP_D = 2.40;
+    const LP_BASE_H = 0.13;
+    const LP_LID_H = 2.24;
+
+    const thinkpadMatteMat = new THREE.MeshStandardMaterial({
+      color: 0x161820, metalness: 0.38, roughness: 0.46
+    });
+    const thinkpadEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0x222633, metalness: 0.65, roughness: 0.34
+    });
+
+    // 1) Base Chassis
+    const lpBase = new THREE.Mesh(new THREE.BoxGeometry(LP_W, LP_BASE_H, LP_D), thinkpadMatteMat);
+    lpBase.position.set(0, -0.82, 0.35);
+    thinkpadFloatGroup.add(lpBase);
+
+    // 2) Keyboard Deck Surface Plane
+    const lpDeckMat = new THREE.MeshStandardMaterial({
+      map: createThinkPadDeckTexture(), roughness: 0.55, metalness: 0.2
+    });
+    const lpDeck = new THREE.Mesh(new THREE.PlaneGeometry(LP_W - 0.08, LP_D - 0.08), lpDeckMat);
+    lpDeck.rotation.x = -Math.PI / 2;
+    lpDeck.position.set(0, -0.82 + LP_BASE_H / 2 + 0.003, 0.35);
+    thinkpadFloatGroup.add(lpDeck);
+
+    // 3) Iconic Red TrackPoint™ Nub (raised 3D cylinder in center of keyboard!)
+    const trackPoint = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.055, 0.055, 0.045, 20),
+      new THREE.MeshStandardMaterial({
+        color: 0xe11d48,
+        emissive: new THREE.Color(0x9f1239),
+        emissiveIntensity: 0.55,
+        roughness: 0.45,
+        metalness: 0.1
+      })
+    );
+    trackPoint.position.set(-0.08, -0.82 + LP_BASE_H / 2 + 0.02, 0.06);
+    thinkpadFloatGroup.add(trackPoint);
+
+    // 4) Dual Metallic ThinkPad Hinges
+    const hingeGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.36, 16);
+    hingeGeo.rotateZ(Math.PI / 2);
+    const hingeL = new THREE.Mesh(hingeGeo, thinkpadEdgeMat);
+    hingeL.position.set(-1.15, -0.74, -0.82);
+    thinkpadFloatGroup.add(hingeL);
+    const hingeR = new THREE.Mesh(hingeGeo, thinkpadEdgeMat);
+    hingeR.position.set(1.15, -0.74, -0.82);
+    thinkpadFloatGroup.add(hingeR);
+
+    // 5) Lid Pivot Group (angled back ~106 deg like an open laptop)
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0, -0.76, -0.84);
+    lidPivot.rotation.x = -0.22; // sleek open viewing angle
+    thinkpadFloatGroup.add(lidPivot);
+
+    // Lid backing shell
+    const lidShell = new THREE.Mesh(new THREE.BoxGeometry(LP_W, LP_LID_H, 0.075), thinkpadMatteMat);
+    lidShell.position.set(0, LP_LID_H / 2, 0);
+    lidPivot.add(lidShell);
+
+    // Thin dark screen bezel
+    const lidBezel = new THREE.Mesh(
+      new THREE.PlaneGeometry(LP_W - 0.06, LP_LID_H - 0.06),
+      new THREE.MeshStandardMaterial({ color: 0x07090f, roughness: 0.18, metalness: 0.25 })
+    );
+    lidBezel.position.set(0, LP_LID_H / 2, 0.039);
+    lidPivot.add(lidBezel);
+
+    // Illuminated 16:10 Web Browser Display Screen
+    const lpScreenMat = new THREE.MeshStandardMaterial({
+      map: laptopScreenTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: laptopScreenTex,
+      emissiveIntensity: 0.72,
+      roughness: 0.14,
+      metalness: 0.08
+    });
+    const lpScreen = new THREE.Mesh(new THREE.PlaneGeometry(LP_W - 0.22, LP_LID_H - 0.24), lpScreenMat);
+    lpScreen.position.set(0, LP_LID_H / 2 + 0.015, 0.043);
+    lidPivot.add(lpScreen);
+
+    // Tiny ThinkPad Webcam + Red Privacy Shutter Indicator at top bezel
+    const camDot = new THREE.Mesh(
+      new THREE.CircleGeometry(0.025, 14),
+      new THREE.MeshBasicMaterial({ color: 0x334155 })
+    );
+    camDot.position.set(0, LP_LID_H - 0.06, 0.044);
+    lidPivot.add(camDot);
+
+    // 6) ThinkPad Ground Shadow
+    const lpShadowMat = new THREE.MeshBasicMaterial({
+      map: createSoftShadowTexture(), transparent: true, depthWrite: false, opacity: 0.65
+    });
+    const lpShadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.5), lpShadowMat);
+    lpShadow.rotation.x = -Math.PI / 2;
+    lpShadow.position.set(0, -1.28, 0.2);
+    thinkpadRig.add(lpShadow);
+
+    // Initial render of ThinkPad browser canvas
+    drawThinkPadBrowserFrame(0);
+
+    /* =========================================================================
+       5. CHOREOGRAPHY, COUNT-UPS, LIQUID WAVE TRANSITIONS & NAVIGATION
+       ========================================================================= */
+    let currentSlide = 0;
+    let isTransitioning = false;
+    let activeTimeline = null;
+
+    function getTargetPose(slideIndex) {
+      const cfg = SLIDE_CONFIG[slideIndex].phonePose;
+      const pose = isMobileViewport() ? cfg.mobile : cfg.desktop;
+      return {
+        x: viewportPercentToWorldX(pose.xPercent),
+        y: pose.y,
+        z: pose.z || 0,
+        rotY: pose.rotY,
+        rotX: pose.rotX,
+        rotZ: pose.rotZ,
+        scale: pose.scale
+      };
+    }
+
+    function getLaptopPose(slideIndex) {
+      const slide = SLIDE_CONFIG[slideIndex];
+      if (!slide.showLaptop || !slide.laptopPose) return null;
+      const pose = isMobileViewport() ? slide.laptopPose.mobile : slide.laptopPose.desktop;
+      return {
+        x: viewportPercentToWorldX(pose.xPercent),
+        y: pose.y,
+        z: pose.z || 0,
+        rotY: pose.rotY,
+        rotX: pose.rotX,
+        rotZ: pose.rotZ,
+        scale: pose.scale
+      };
+    }
+
+    function animateThinkPadForSlide(slideIndex, immediate = false) {
+      const lp = getLaptopPose(slideIndex);
+      gsap.killTweensOf([thinkpadRig.position, thinkpadRig.rotation, thinkpadRig.scale]);
+
+      if (lp) {
+        if (!thinkpadRig.visible) {
+          thinkpadRig.visible = true;
+          thinkpadRig.position.set(lp.x - 3.6, lp.y - 1.2, lp.z - 1.2);
+          thinkpadRig.rotation.set(lp.rotX + 0.15, lp.rotY - 0.45, lp.rotZ);
+          thinkpadRig.scale.setScalar(lp.scale * 0.65);
+        }
+        if (immediate || prefersReducedMotion) {
+          thinkpadRig.position.set(lp.x, lp.y, lp.z);
+          thinkpadRig.rotation.set(lp.rotX, lp.rotY, lp.rotZ);
+          thinkpadRig.scale.setScalar(lp.scale);
+          return;
+        }
+        gsap.to(thinkpadRig.position, { x: lp.x, y: lp.y, z: lp.z, duration: 1.05, ease: 'expo.inOut' });
+        gsap.to(thinkpadRig.rotation, { x: lp.rotX, y: lp.rotY, z: lp.rotZ, duration: 1.05, ease: 'expo.inOut' });
+        gsap.to(thinkpadRig.scale, { x: lp.scale, y: lp.scale, z: lp.scale, duration: 1.05, ease: 'expo.inOut' });
+      } else if (thinkpadRig.visible) {
+        if (immediate || prefersReducedMotion) {
+          thinkpadRig.visible = false;
+          return;
+        }
+        gsap.to(thinkpadRig.position, { x: thinkpadRig.position.x - 4.2, y: thinkpadRig.position.y - 1.0, duration: 0.72, ease: 'power3.in' });
+        gsap.to(thinkpadRig.scale, {
+          x: 0.35, y: 0.35, z: 0.35, duration: 0.72, ease: 'power3.in',
+          onComplete: () => {
+            if (!SLIDE_CONFIG[currentSlide].showLaptop) thinkpadRig.visible = false;
+          }
+        });
+      }
+    }
+
+    function updateChrome(index) {
+      counterCurrentEl.textContent = String(index + 1).padStart(2, '0');
+      progressFillEl.style.width = `${((index + 1) / SLIDE_CONFIG.length) * 100}%`;
+      dotElements.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+      btnPrev.disabled = index === 0;
+      btnNext.disabled = index === SLIDE_CONFIG.length - 1;
+    }
+
+    function animateSlideInternals(slideEl, immediate = false) {
+      const lines = slideEl.querySelectorAll('.reveal-line');
+      const items = slideEl.querySelectorAll('.anim-item');
+      const counts = slideEl.querySelectorAll('.count-num');
+      const bars = slideEl.querySelectorAll('.bar-fill');
+
+      gsap.killTweensOf([...lines, ...items, ...bars]);
+
+      if (immediate || prefersReducedMotion) {
+        gsap.set(slideEl, { opacity: 1 });
+        gsap.set([...lines, ...items], { opacity: 1, y: 0 });
+        counts.forEach(el => {
+          const t = parseFloat(el.dataset.target);
+          const dec = parseInt(el.dataset.decimals, 10) || 0;
+          el.textContent = `${el.dataset.prefix}${dec ? t.toFixed(dec) : t.toLocaleString()}${el.dataset.suffix}`;
+        });
+        bars.forEach(b => { b.style.width = `${b.dataset.percent}%`; });
+        return;
+      }
+
+      gsap.set(slideEl, { opacity: 1 });
+      gsap.set(lines, { y: '110%', opacity: 0 });
+      gsap.set(items, { y: 22, opacity: 0 });
+      bars.forEach(b => gsap.set(b, { width: '0%' }));
+
+      const tl = gsap.timeline();
+      tl.to(lines, {
+        y: '0%',
+        opacity: 1,
+        duration: 0.72,
+        stagger: 0.11,
+        ease: 'power3.out'
+      }, 0)
+      .to(items, {
+        y: 0,
+        opacity: 1,
+        duration: 0.62,
+        stagger: 0.065,
+        ease: 'power3.out'
+      }, 0.14);
+
+      // Count-up KPI numbers
+      counts.forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const dec = parseInt(el.dataset.decimals, 10) || 0;
+        const obj = { val: 0 };
+        tl.to(obj, {
+          val: target,
+          duration: 1.05,
+          ease: 'power2.out',
+          onUpdate: () => {
+            const formatted = dec
+              ? obj.val.toFixed(dec)
+              : Math.round(obj.val).toLocaleString();
+            el.textContent = `${el.dataset.prefix}${formatted}${el.dataset.suffix}`;
+          }
+        }, 0.25);
+      });
+
+      // Progress bar fill
+      bars.forEach(b => {
+        tl.to(b, {
+          width: `${b.dataset.percent}%`,
+          duration: 1.0,
+          ease: 'power3.out'
+        }, 0.35);
+      });
+    }
+
+    function playWaveSweep(direction = 1) {
+      if (prefersReducedMotion) return;
+      gsap.killTweensOf(waveCurtain);
+      const startX = direction >= 0 ? '-115%' : '115%';
+      const endX = direction >= 0 ? '115%' : '-115%';
+      gsap.fromTo(
+        waveCurtain,
+        { x: startX, opacity: 0 },
+        {
+          x: endX,
+          opacity: 0.95,
+          duration: 0.85,
+          ease: 'expo.inOut',
+          onComplete: () => gsap.set(waveCurtain, { opacity: 0 })
+        }
+      );
+    }
+
+    function playSlide1Intro() {
+      if (activeTimeline) activeTimeline.kill();
+      gsap.killTweensOf([phoneRig.position, phoneRig.rotation, phoneRig.scale]);
+
+      currentSlide = 0;
+      updateChrome(0);
+      transitionPhoneScreen(SLIDE_CONFIG[0].screenId);
+      animateThinkPadForSlide(0, true);
+
+      slideElements.forEach((el, i) => {
+        el.classList.toggle('is-active', i === 0);
+        el.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+        gsap.set(el, { opacity: 0 });
+      });
+
+      const finalPose = getTargetPose(0);
+
+      if (prefersReducedMotion) {
+        phoneRig.position.set(finalPose.x, finalPose.y, 0);
+        phoneRig.rotation.set(finalPose.rotX, finalPose.rotY, finalPose.rotZ);
+        phoneRig.scale.setScalar(finalPose.scale);
+        animateSlideInternals(slideElements[0], true);
+        return;
+      }
+
+      isTransitioning = true;
+      const centerX = viewportPercentToWorldX(0.5);
+      phoneRig.position.set(centerX, -5.6, 0);
+      phoneRig.rotation.set(0.32, -0.35, -0.05);
+      phoneRig.scale.setScalar(finalPose.scale * 0.86);
+
+      activeTimeline = gsap.timeline({
+        onComplete: () => { isTransitioning = false; }
+      });
+
+      // 1) Float up to center
+      activeTimeline
+        .to(phoneRig.position, { y: isMobileViewport() ? 0.2 : 0.05, duration: 1.1, ease: 'power3.out' }, 0.08)
+        .to(phoneRig.rotation, { x: 0.02, y: 0.08, z: 0, duration: 1.1, ease: 'power3.out' }, 0.08)
+        .to(phoneRig.scale, { x: finalPose.scale, y: finalPose.scale, z: finalPose.scale, duration: 1.05, ease: 'power3.out' }, 0.08)
+        // 2) Slide LEFT to ~30% width + ~15 deg Y rotation
+        .to(phoneRig.position, { x: finalPose.x, y: finalPose.y, duration: 1.0, ease: 'expo.inOut' }, 1.35)
+        .to(phoneRig.rotation, { x: finalPose.rotX, y: finalPose.rotY, z: finalPose.rotZ, duration: 1.0, ease: 'expo.inOut' }, 1.35)
+        // 3) Choreographed Hero text reveal
+        .add(() => animateSlideInternals(slideElements[0]), 1.75);
+    }
+
+    function goToSlide(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= SLIDE_CONFIG.length) return;
+      if (targetIndex === currentSlide && !isTransitioning) return;
+
+      if (activeTimeline) {
+        activeTimeline.kill();
+        activeTimeline = null;
+      }
+
+      const prevIndex = currentSlide;
+      const direction = targetIndex > prevIndex ? 1 : -1;
+      currentSlide = targetIndex;
+      updateChrome(currentSlide);
+
+      const pose = getTargetPose(currentSlide);
+      transitionPhoneScreen(SLIDE_CONFIG[currentSlide].screenId);
+      animateThinkPadForSlide(currentSlide);
+
+      if (prefersReducedMotion) {
+        slideElements[prevIndex].classList.remove('is-active');
+        slideElements[prevIndex].setAttribute('aria-hidden', 'true');
+        gsap.set(slideElements[prevIndex], { opacity: 0 });
+        slideElements[currentSlide].classList.add('is-active');
+        slideElements[currentSlide].setAttribute('aria-hidden', 'false');
+        phoneRig.position.set(pose.x, pose.y, pose.z);
+        phoneRig.rotation.set(pose.rotX, pose.rotY, pose.rotZ);
+        phoneRig.scale.setScalar(pose.scale);
+        animateSlideInternals(slideElements[currentSlide], true);
+        return;
+      }
+
+      isTransitioning = true;
+      playWaveSweep(direction);
+
+      // Outgoing slide
+      const prevEl = slideElements[prevIndex];
+      gsap.to(prevEl, {
+        opacity: 0,
+        duration: 0.28,
+        ease: 'power2.in',
+        onComplete: () => {
+          prevEl.classList.remove('is-active');
+          prevEl.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Phone choreography
+      gsap.to(phoneRig.position, { x: pose.x, y: pose.y, z: pose.z, duration: 0.95, ease: 'expo.inOut' });
+      gsap.to(phoneRig.rotation, { x: pose.rotX, y: pose.rotY, z: pose.rotZ, duration: 0.95, ease: 'expo.inOut' });
+      gsap.to(phoneRig.scale, {
+        x: pose.scale, y: pose.scale, z: pose.scale, duration: 0.95, ease: 'expo.inOut',
+        onComplete: () => { isTransitioning = false; }
+      });
+
+      // Incoming slide
+      gsap.delayedCall(0.28, () => {
+        const nextEl = slideElements[currentSlide];
+        nextEl.classList.add('is-active');
+        nextEl.setAttribute('aria-hidden', 'false');
+        nextEl.querySelector('.slide-content').scrollTop = 0;
+        animateSlideInternals(nextEl);
+      });
+    }
+
+    /* =========================================================================
+       6. INPUT HANDLERS (KEYS, WHEEL, SWIPE, BUTTONS, FULLSCREEN)
+       ========================================================================= */
+    btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+    btnReplay.addEventListener('click', () => playSlide1Intro());
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key >= '1' && e.key <= String(SLIDE_CONFIG.length)) {
+        goToSlide(Number(e.key) - 1);
+      }
+    });
+
+    // Mouse wheel scrolls the active slide's content smoothly instead of accidentally changing slides
+    window.addEventListener('wheel', (e) => {
+      const activeSlide = slideElements[currentSlide];
+      if (!activeSlide) return;
+      const content = activeSlide.querySelector('.slide-content');
+      if (!content) return;
+
+      // If pointer is already inside .slide-content, let native scroll handle it smoothly
+      if (content.contains(e.target)) return;
+
+      // If pointer is outside .slide-content (e.g. over the 3D area), forward vertical wheel scroll to .slide-content
+      if (content.scrollHeight > content.clientHeight + 2) {
+        content.scrollTop += e.deltaY;
+      }
+    }, { passive: true });
+
+    let touchStartX = 0, touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 42 && Math.abs(dy) < 42) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    /* =========================================================================
+       7. IDLE FLOAT + PARALLAX RENDER LOOP (60 FPS)
+       ========================================================================= */
+    const mouse = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    if (!prefersReducedMotion) {
+      window.addEventListener('pointermove', (e) => {
+        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      }, { passive: true });
+    }
+
+    const bgBlob1 = document.getElementById('blob-1');
+    const bgBlob2 = document.getElementById('blob-2');
+    const bgHanzi1 = document.getElementById('hanzi-1');
+    const bgHanzi2 = document.getElementById('hanzi-2');
+    const clock = new THREE.Clock();
+    let lastBrowserFrame = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (!prefersReducedMotion) {
+        mouse.smoothX += (mouse.x - mouse.smoothX) * 0.05;
+        mouse.smoothY += (mouse.y - mouse.smoothY) * 0.05;
+
+        const bobY = Math.sin(t * 1.45) * 0.08;
+        phoneFloatGroup.position.y = bobY;
+        phoneFloatGroup.rotation.y = Math.sin(t * 0.75) * 0.045 + mouse.smoothX * 0.11;
+        phoneFloatGroup.rotation.x = -mouse.smoothY * 0.075;
+        phoneFloatGroup.rotation.z = Math.cos(t * 0.9) * 0.014;
+
+        const s = 1 - bobY * 0.9;
+        shadowMesh.scale.set(s, s, 1);
+        shadowMat.opacity = 0.68 - bobY * 1.1;
+
+        // ThinkPad gentle float + live browser motion graphic (~30fps canvas update when visible)
+        if (thinkpadRig.visible) {
+          const lpBob = Math.sin(t * 1.25 + 1.1) * 0.06;
+          thinkpadFloatGroup.position.y = lpBob;
+          thinkpadFloatGroup.rotation.y = Math.sin(t * 0.65) * 0.03 + mouse.smoothX * 0.08;
+          thinkpadFloatGroup.rotation.x = -mouse.smoothY * 0.05;
+          lpShadowMat.opacity = 0.62 - lpBob * 0.9;
+
+          if (t - lastBrowserFrame >= 0.033) {
+            lastBrowserFrame = t;
+            drawThinkPadBrowserFrame(t);
+          }
+        }
+
+        bgBlob1.style.transform = `translate3d(${mouse.smoothX * -18}px, ${mouse.smoothY * 14}px, 0)`;
+        bgBlob2.style.transform = `translate3d(${mouse.smoothX * 22}px, ${mouse.smoothY * -16}px, 0)`;
+        bgHanzi1.style.transform = `translate3d(${mouse.smoothX * -12}px, ${mouse.smoothY * 10}px, 0)`;
+        bgHanzi2.style.transform = `translate3d(${mouse.smoothX * 14}px, ${mouse.smoothY * -12}px, 0)`;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const pose = getTargetPose(currentSlide);
+      gsap.set(phoneRig.position, { x: pose.x, y: pose.y, z: pose.z });
+      gsap.set(phoneRig.scale, { x: pose.scale, y: pose.scale, z: pose.scale });
+      animateThinkPadForSlide(currentSlide, true);
+    });
+
+    animate();
+    playSlide1Intro();
+  </script>
+</body>
+</html>

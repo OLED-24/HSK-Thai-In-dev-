@@ -11,6 +11,35 @@
   gap: var(--space-3);
 }
 
+.writing-level-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--space-1);
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.writing-search-row {
+  display: flex;
+  width: 100%;
+}
+
+.writing-search-input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.writing-search-input::placeholder {
+  color: var(--text-muted);
+}
+
 .writing-mode-group {
   display: grid;
   grid-template-columns: repeat(3, minmax(var(--tap-min), 1fr));

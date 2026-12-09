@@ -83,7 +83,7 @@ test('deck: full 10-card study session persists across reload, reaches empty due
   const session1 = await deck.loadSession(10);
   assert.equal(session1.queue.length, 10);
   assert.equal(session1.totalActiveCards, 10);
-  assert.equal(session1.remainingUnseenCount, 140);
+  assert.equal(session1.remainingUnseenCount, words.length - 10);
 
   // Review all 10 cards with mixed ratings
   const ratingsPattern = [
@@ -121,7 +121,7 @@ test('deck: full 10-card study session persists across reload, reaches empty due
   assert.equal(unlocked.length, 10);
   const expanded = await reloadedDeck.loadSession(10);
   assert.equal(expanded.totalActiveCards, 20);
-  assert.equal(expanded.remainingUnseenCount, 130);
+  assert.equal(expanded.remainingUnseenCount, words.length - 20);
 
   // Pinyin mode persists
   await reloadedDeck.setPinyinMode('tap');

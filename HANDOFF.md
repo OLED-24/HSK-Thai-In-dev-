@@ -1,14 +1,14 @@
-# HANDOFF — HSK ไทย (Phases 0–13 + UI Polish Complete)
+# HANDOFF — HanFlow (HSK ไทย · Phases 0–16 Complete)
 
-> **Status**: All 14 Phases (0–13) + UI Polish + Phase 15 Roadmap Upgrades Complete  
-> **Local Server & AI Proxy**: `bun server/proxy.js` (or `node server/proxy.js`) at `http://localhost:4173` · LAN Wi-Fi: `http://10.100.6.72:4173` (binds `0.0.0.0` by default)  
-> **Service Worker Cache**: `hsk-thai-shell-v7` + `hsk-thai-data-v1` (`sw.js`)  
-> **Test status**: `47 / 47` passing (`bun test` / `node --test tests/*.test.js`), all `data/hsk1.json`–`data/hsk6.json` validated (`4,991` words)
+> **Status**: All Phases (0–16 + Review Hardening) Complete  
+> **Local Server & AI Proxy**: `bun server/proxy.js` (or `node server/proxy.js`) at `http://localhost:4173` (binds `0.0.0.0` by default; supports Brotli/Gzip, safe URL decoding, IP-bound rate limits, and optional `COACH_AUTH_TOKEN`)  
+> **Service Worker Cache**: Auto-versioned `SW_CACHE_VERSION` (`hsk-thai-shell-2026.12.09-v14`) + `hsk-thai-audio-v1` + `hsk-thai-data-v2` (lazy HSK 2–9 & HSK 2–6 strokes) + `hsk-thai-fonts-v1` (`sw.js`)  
+> **Test & Data status**: All unit/integration tests passing (`npm test` / `bun test`) and all `data/hsk1.json`–`data/hsk7-9.json` passing quality validation (`npm run validate`: 11,000 words with explicit `reviewed` status, zero duplicate Thai meanings, zero generic template examples)
 
 ## 1. Completed Phases Summary (0–13 + UI Polish)
 - **Phase 0**: Vanilla ES-module app shell, dark/light theme persistence, CSS tokens, motion system (`prefers-reduced-motion`), hash router, and 5-tab mobile bottom nav (`>= 48 × 48 px` at `360 px`).
 - **Phase 1**: Pure FSRS v4 spaced-repetition scheduler (`Again`, `Hard`, `Good`, `Easy`), deterministic due queue, append-only review log, and lossless replay.
-- **Phase 2**: Word schema validator, tone number/color derivation, and `150` HSK 1 words (`data/hsk1.json`).
+- **Phase 2**: Word schema validator, tone number/color derivation, and initial HSK 1 vocabulary schema (`data/hsk1.json`, expanded to 300 words in Phase 16).
 - **Phase 3**: `#/study` flashcard session with 3D flip, `<ruby>` tone-colored + tone-marked pinyin, `always`/`tap`/`hidden` modes, `zh-CN` TTS (2nd tap slower), haptics, and summary split.
 - **Phase 4**: `#/tones` Tone Trainer with self-drawing SVG contours, per-tone accuracy, 4×4 confusion matrix, weak-spot ranking, and 10-question minimal-pair drill.
 - **Phase 5**: `#/lesson` engine for 5 exercise types (`multiple_choice`, `type_pinyin`, `listening_choice`, `sentence_order`, `match_pairs`), wrong-answer re-queue, and review-log integration.
@@ -16,7 +16,7 @@
 - **Phase 7**: `#/home` 3-question onboarding, 10-question placement test, vertical Zone map with Boss Quizzes, daily goal ring, accurate-recall-only XP, streak flame + freeze.
 - **Phase 8**: WCAG AA contrast polish, vendored `hanzi-writer-3.7.2.min.js`, unified loading/empty/error state cards, and file-size splits.
 - **Phase 9**: Installable PWA (`manifest.webmanifest`, `sw.js`), `IndexedDB` adapter with `localStorage` migration, commutative union review-log sync, Supabase Auth + PostgREST client, offline banner, and `#/settings`.
-- **Phase 10 (10a–10f)**: `4,991` validated HSK 1–6 words (`data/hsk1.json`–`data/hsk6.json`), multi-level lessons & Boss Quizzes (`data/lessons-hsk2.json`–`data/lessons-hsk6.json`), and `#/exam` timed 3-section mock exam engine.
+- **Phase 10 (10a–10f)**: Multi-level HSK vocabulary (`data/hsk1.json`–`data/hsk6.json`, expanded with `data/hsk7-9.json` to 11,000 total words in Phase 16), multi-level lessons & Boss Quizzes (`data/lessons-hsk2.json`–`data/lessons-hsk7-9.json`), and `#/exam` timed 3-section mock exam engine.
 - **Phase 11**: `#/reader` Graded Reader (`data/reader-texts.json` pre-segmented HSK 1–6 texts), tap-to-inspect word bottom sheet with tone-colored pinyin, Save-to-Deck FSRS integration (`src/core/reader.js`, `src/core/deck.js`), radical breakdown, and per-character text/image mnemonics.
 - **Phase 12**: `#/coach` AI Conversation & Pronunciation Coach (`server/proxy.js`, `src/core/coach.js`, `src/core/pronunciation.js`, `src/ui/components/pitch-overlay.js`) with server-side Claude & Azure Speech proxies (zero secret keys in client code), 3 HSK-bounded scenarios (`ordering_food`, `asking_directions`, `job_interview`), Thai sentence corrections, daily usage limits, syllable-level tone scoring + SVG pitch overlay, and PDPA consent + recording deletion.
 - **Phase 13**: `#/leagues` Social Layer & Share Cards (`src/core/social.js`, `src/core/share-card.js`, `src/screens/leagues-screen.js`) with weekly leagues & friends leaderboard based on accurate-recall XP, privacy controls (display name alias + `public`/`friends`/`hidden` visibility), and `1080 × 1920` (9:16) Instagram/TikTok Story PNG share card exporter.
@@ -32,7 +32,14 @@
   - **Multi-Level HSK 1–6 Flashcards** (`src/core/deck.js`, `src/screens/study-screen.js`): Wired `#/study` to load the active HSK level (`1–6`) from `src/core/curriculum.js`, seeding independent cohorts per level without hiding saved reader words.
   - **Top-Bar HSK Level Pill & Bottom-Nav Due Badge** (`src/ui/components/top-bar.js`, `src/ui/components/bottom-nav.js`, `src/app.js`, `src/ui/shell.css`): Added a global `HSK 1–6` switcher pill in the top bar (synced live with `#/home` and `#/study`) and a live due-card count badge on the `ทบทวน` tab.
   - **Tone-Colored Card Edge Strip & Thai-Hanzi Typography** (`src/ui/components/flashcard-view.js`, `src/ui/study.css`, `src/ui/tokens.css`): Added primary-tone top edge strips (`--tone-1`..`--tone-4`) on flashcards and dedicated Thai/Hanzi optical line-height tokens (`--line-height-thai: 1.62`, `--line-height-hanzi: 1.18`).
-  - **PNG PWA Icons, Offline HSK 2–6 Packs & Local JSON Backup** (`icons/apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png`, `manifest.webmanifest`, `index.html`, `sw.js`, `src/core/backup.js`, `src/ui/components/settings-backup-card.js`): Generated PNG app icons, added one-tap JSON export/import (with union `review.log` merge) and on-demand HSK 2–6 offline pack caching in `#/settings`, and expanded `npm run validate` in `package.json` to validate all `hsk1`–`hsk6.json` files.
+  - **PNG PWA Icons, Offline HSK 2–6 Packs & Local JSON Backup** (`icons/apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png`, `manifest.webmanifest`, `index.html`, `sw.js`, `src/core/backup.js`, `src/ui/components/settings-backup-card.js`): Generated PNG app icons, added one-tap JSON export/import (with union `review.log` merge) and on-demand HSK 2–6 offline pack caching in `#/settings`, and expanded `npm run validate` in `package.json` to validate all `hsk1`–`hsk7-9.json` files.
+- **Phase 16 — New HSK 1–9 & HanFlow Brand (`6b6a935`..`26fe04b`)**:
+  - **New HSK 1–9 Vocabulary & Lessons** (`data/hsk1.json`–`data/hsk6.json`, `data/hsk7-9.json`, `data/lessons-hsk7-9.json`, `src/core/curriculum.js`, `src/core/router.js`): Upgraded vocabulary to HSK 1–9 (`11,000` words: HSK 1 `300`, HSK 2 `200`, HSK 3 `500`, HSK 4 `1,000`, HSK 5 `1,600`, HSK 6 `1,800`, HSK 7–9 `5,600`, with source disclaimer referencing 2021 official New HSK 3.0 counts and per-entry `reviewed` status), added HSK 7–9 level badge/labels, 6-question HSK 1–9 onboarding, and router onboarding guard.
+  - **HanFlow Design System & Brand** (`src/ui/hanflow.css`, `src/ui/components/hanflow-brand.js`, `src/core/theme.js`, `index.html`): Applied HanFlow brand (`汉` logo, 2.4s splash, Enso loader, Ink progress, HSK 0–9 water theme tokens, and `dark` / `light` / `system` theme modes).
+- **Phase 18 — Writing HSK 1–6, Study Recall Modes & Global HSK 1–9 Dictionary**:
+  - **HSK 1–6 Stroke Packs & Writing** (`data/hsk1-strokes.json`–`data/hsk6-strokes.json`, `src/core/writing.js`, `src/screens/writing-screen.js`, `src/ui/writing.css`): Expanded stroke data from HSK 1 to 100% coverage of all unique characters in HSK 1–6 (248 / 200 / 480 / 803 / 1,130 / 1,342 characters), added an HSK 1–6 level switcher, character search filter, and cross-level stroke pack fallback in `sw.js`.
+  - **Study Recall Modes** (`src/core/deck.js`, `src/ui/components/flashcard-view.js`, `src/screens/study-screen.js`, `src/ui/study.css`): Added 4 persistent recall modes (`cn-to-th`, `th-to-cn`, `audio-only`, `cloze`) with `buildClozePrompt` example-sentence blanking (and graceful fallback when an example is absent) plus automatic audio playback in listening-first mode.
+  - **Global HSK 1–9 Dictionary** (`src/core/dictionary.js`, `src/screens/dictionary-screen.js`, `src/ui/dictionary.css`, `src/screens/routes.js`, `src/screens/home-screen.js`, `index.html`): Added `#/dictionary` searchable/filterable 11,000-word view across HSK 1–9 by Hanzi, plain or tone-marked Pinyin, Thai, English, HSK level, tone (1–5), and radical, with TTS, jump-to-writing, and Save-to-Deck FSRS integration.
 
 ## 2. Optional Server Environment Variables (Phase 12 Proxy)
 Set these in your server environment when deploying `server/proxy.js` (never place keys in client `src/` files):
@@ -45,9 +52,9 @@ Set these in your server environment when deploying `server/proxy.js` (never pla
 
 ### High-Impact Learning & Feature Gaps
 1. ~~**Wire `#/study` Flashcards to HSK 2–6**~~ *(Done in Phase 15)*
-2. **Expand `#/writing` Stroke Practice Beyond HSK 1**: Extend `src/screens/writing-screen.js` and `src/core/writing.js` with per-level stroke JSON packs (or on-demand cached Hanzi Writer stroke data) for HSK 2–6 characters.
-3. **Add Study Recall Modes (Thai → Chinese, Audio-Only, Cloze)**: Add card-direction toggles in `src/screens/study-screen.js` using existing validated `example` sentences for production recall, listening-first cards, and cloze blanks.
-4. **Build a Global HSK 1–6 Dictionary & FSRS Analytics View**: Add a searchable/filterable 4,991-word dictionary (by HSK level, radical, tone, Thai/pinyin/hanzi) plus FSRS retention curves, 7-day due forecasts, and per-level mastery bars.
+2. ~~**Expand `#/writing` Stroke Practice Beyond HSK 1**~~ *(Done in Phase 18: HSK 1–6 stroke packs + level switcher + search)*
+3. ~~**Add Study Recall Modes (Thai → Chinese, Audio-Only, Cloze)**~~ *(Done in Phase 18)*
+4. ~~**Build a Global HSK 1–9 Dictionary View**~~ *(Done in Phase 18: `#/dictionary`)*
 5. **Add Thai-Specific Tone Sandhi & Contrastive Drills to `#/tones`**: Extend `src/screens/tones-screen.js` with 3rd-tone sandhi pairs (e.g., 你好), `不`/`一` tone shifts, and Thai-speaker trouble contrasts (`zh/ch/sh` vs `z/c/s`, aspirated vs unaspirated stops).
 6. **Upgrade `#/reader` with Custom Text Import & More Stories**: Expand `data/reader-texts.json` and add a "Paste Chinese Text" mode in `src/screens/reader-screen.js` that segments pasted text against HSK 1–6 vocab for tap-to-inspect and Save-to-Deck.
 7. **Upgrade `#/exam` to Closer-to-Real HSK Question Formats**: Expand `buildMockExam` (`src/core/mock-exam.js`) beyond 4-question vocab drills to include true/false matching, multi-turn dialogue listening, grammar fill-in-the-blank, and randomized seeds.

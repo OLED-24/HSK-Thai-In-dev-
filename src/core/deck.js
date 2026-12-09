@@ -17,7 +17,44 @@ import { fetchLevelWords, getSelectedHskLevel } from './curriculum.js';
 
 export const PINYIN_MODE_KEY = 'settings.pinyinMode';
 export const VALID_PINYIN_MODES = Object.freeze(['always', 'tap', 'hidden']);
+export const STUDY_MODE_KEY = 'settings.studyMode';
+export const VALID_STUDY_MODES = Object.freeze(['cn-to-th', 'th-to-cn', 'audio-only', 'cloze']);
+export const STUDY_MODES = Object.freeze([
+  { id: 'cn-to-th', label: 'จีน → ไทย' },
+  { id: 'th-to-cn', label: 'ไทย → จีน' },
+  { id: 'audio-only', label: 'ฟังเสียง' },
+  { id: 'cloze', label: 'เติมคำ' }
+]);
 export const DEFAULT_SESSION_LIMIT = 10;
+
+/**
+ * Builds a Cloze blank prompt from a word's example sentence (or Thai meaning fallback).
+ * @param {any} word
+ */
+export function buildClozePrompt(word) {
+  const simplified = String(word?.hanzi?.simplified || '').trim();
+  const charCount = [...simplified].length;
+  const exHanzi = word?.example?.hanzi ? String(word.example.hanzi) : '';
+  const hasMatch = Boolean(simplified && exHanzi && exHanzi.includes(simplified));
+
+  if (hasMatch) {
+    return {
+      hasExample: true,
+      maskedHanzi: exHanzi.split(simplified).join('＿＿＿'),
+      thaiClue: String(word.example.thai || word.thaiMeaning || ''),
+      charCount,
+      hintMeaning: String(word.thaiMeaning || '')
+    };
+  }
+
+  return {
+    hasExample: false,
+    maskedHanzi: '＿＿＿',
+    thaiClue: String(word?.thaiMeaning || ''),
+    charCount,
+    hintMeaning: String(word?.thaiMeaning || '')
+  };
+}
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -208,6 +245,17 @@ export function createDeckService(options) {
     return resolved;
   }
 
+  async function getStudyMode() {
+    const saved = await storage.get(STUDY_MODE_KEY, 'cn-to-th');
+    return VALID_STUDY_MODES.includes(saved) ? saved : 'cn-to-th';
+  }
+
+  async function setStudyMode(mode) {
+    const resolved = VALID_STUDY_MODES.includes(mode) ? mode : 'cn-to-th';
+    await storage.set(STUDY_MODE_KEY, resolved);
+    return resolved;
+  }
+
   return {
     loadSession,
     unlockNextBatch,
@@ -215,6 +263,8 @@ export function createDeckService(options) {
     getButtonPreviews,
     getPinyinMode,
     setPinyinMode,
+    getStudyMode,
+    setStudyMode,
     reviewStore
   };
 }

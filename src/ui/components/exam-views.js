@@ -130,7 +130,11 @@ export function renderExamResultCard({ result, onRetake }) {
     row.className = 'exam-breakdown-row';
     const head = document.createElement('div');
     head.className = 'exam-breakdown-head';
-    head.innerHTML = `<span>${b.labelThai}</span><span>${b.scoreOutOf100}/100 (${b.correct}/${b.total})</span>`;
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = b.labelThai;
+    const scoreSpan = document.createElement('span');
+    scoreSpan.textContent = `${b.scoreOutOf100}/100 (${b.correct}/${b.total})`;
+    head.append(labelSpan, scoreSpan);
     const track = document.createElement('div');
     track.className = 'exam-bar-track';
     const fill = document.createElement('div');

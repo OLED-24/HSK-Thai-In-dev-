@@ -112,6 +112,12 @@ export function createLeaguesScreen() {
       filterRow.appendChild(btn);
     }
 
+    const simNotice = document.createElement('p');
+    simNotice.className = 'league-desc';
+    simNotice.dataset.testid = 'league-simulated-notice';
+    simNotice.textContent =
+      'หมายเหตุ: รายชื่อที่ติดป้าย "จำลอง" เป็นคู่ซ้อมออฟไลน์เพื่อเทียบเป้าหมาย ไม่ใช่ผู้เล่นจริงออนไลน์';
+
     // Leaderboard list
     const list = document.createElement('ol');
     list.className = 'league-board';
@@ -127,7 +133,11 @@ export function createLeaguesScreen() {
 
       const name = document.createElement('span');
       name.className = 'league-name';
-      name.textContent = row.isSelf ? `${row.displayName} (คุณ)` : row.displayName;
+      name.textContent = row.isSelf
+        ? `${row.displayName} (คุณ)`
+        : row.isSimulated
+          ? `${row.displayName} · จำลอง`
+          : row.displayName;
 
       const xp = document.createElement('span');
       xp.className = 'league-xp';
@@ -171,7 +181,7 @@ export function createLeaguesScreen() {
     });
     friendForm.append(friendInput, addBtn);
 
-    container.append(tierCard, filterRow, list, friendForm);
+    container.append(tierCard, filterRow, simNotice, list, friendForm);
   }
 
   function renderShareTab(container) {

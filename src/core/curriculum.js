@@ -1,9 +1,17 @@
 /**
- * Phase 10 Curriculum & Multi-Level Registry (HSK 1 to HSK 6).
- * Centralizes per-level vocabulary & lesson paths, lazy caching, and active level persistence.
+ * Curriculum & Multi-Level Registry (HSK 1 to HSK 7-9).
+ * Centralizes per-level vocabulary & lesson paths, lazy caching, confidence metadata,
+ * and active level persistence.
  */
 
 export const SELECTED_LEVEL_KEY = 'curriculum.selectedLevel';
+
+export const VOCAB_SOURCE_METADATA = Object.freeze({
+  datasetName: 'HanFlow HSK 1–9 Community Vocabulary Pack (v2026.12)',
+  referenceStandard: 'อ้างอิงแนวทาง New HSK 3.0 (มาตรฐานปี 2021: 500/772/973/1,000/1,071/1,140/5,636 คำ)',
+  disclaimerThai:
+    'ชุดคำศัพท์ปัจจุบันแบ่งเป็น 300/200/500/1,000/1,600/1,800/5,600 คำ (รวม 11,000 คำ) ซึ่งอยู่ระหว่างการตรวจทานและปรับเทียบให้ตรงกับรายการมาตรฐานทางการปี 2021'
+});
 
 export const HSK_LEVELS = Object.freeze([
   {
@@ -12,7 +20,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'พื้นฐานเริ่มต้น',
     vocabPath: './data/hsk1.json',
     lessonsPath: './data/lessons-hsk1-unit1.json',
-    examDurationSec: 15 * 60
+    examDurationSec: 15 * 60,
+    wordCount: 300,
+    officialHsk3WordCount: 500,
+    confidenceLevel: 'medium',
+    confidenceLabelThai: 'ตรวจทานบางส่วน (146/300 คำมีตัวอย่างจริง)'
   },
   {
     level: 2,
@@ -20,7 +32,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ชีวิตประจำวัน',
     vocabPath: './data/hsk2.json',
     lessonsPath: './data/lessons-hsk2.json',
-    examDurationSec: 20 * 60
+    examDurationSec: 20 * 60,
+    wordCount: 200,
+    officialHsk3WordCount: 772,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 14/200 คำ)'
   },
   {
     level: 3,
@@ -28,7 +44,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ระดับกลางต้น',
     vocabPath: './data/hsk3.json',
     lessonsPath: './data/lessons-hsk3.json',
-    examDurationSec: 25 * 60
+    examDurationSec: 25 * 60,
+    wordCount: 500,
+    officialHsk3WordCount: 973,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 14/500 คำ)'
   },
   {
     level: 4,
@@ -36,7 +56,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ระดับกลาง',
     vocabPath: './data/hsk4.json',
     lessonsPath: './data/lessons-hsk4.json',
-    examDurationSec: 30 * 60
+    examDurationSec: 30 * 60,
+    wordCount: 1000,
+    officialHsk3WordCount: 1000,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 10/1,000 คำ)'
   },
   {
     level: 5,
@@ -44,7 +68,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ระดับสูงต้น',
     vocabPath: './data/hsk5.json',
     lessonsPath: './data/lessons-hsk5.json',
-    examDurationSec: 35 * 60
+    examDurationSec: 35 * 60,
+    wordCount: 1600,
+    officialHsk3WordCount: 1071,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 15/1,600 คำ)'
   },
   {
     level: 6,
@@ -52,7 +80,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ระดับสูง',
     vocabPath: './data/hsk6.json',
     lessonsPath: './data/lessons-hsk6.json',
-    examDurationSec: 40 * 60
+    examDurationSec: 40 * 60,
+    wordCount: 1800,
+    officialHsk3WordCount: 1140,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 10/1,800 คำ)'
   },
   {
     level: 7,
@@ -60,7 +92,11 @@ export const HSK_LEVELS = Object.freeze([
     titleThai: 'ระดับสูงพิเศษ',
     vocabPath: './data/hsk7-9.json',
     lessonsPath: './data/lessons-hsk7-9.json',
-    examDurationSec: 45 * 60
+    examDurationSec: 45 * 60,
+    wordCount: 5600,
+    officialHsk3WordCount: 5636,
+    confidenceLevel: 'draft',
+    confidenceLabelThai: 'ฉบับร่าง (ตรวจทานคำเริ่มต้น 13/5,600 คำ)'
   }
 ]);
 
