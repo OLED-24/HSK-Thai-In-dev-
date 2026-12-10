@@ -15,7 +15,10 @@ export async function registerAppServiceWorker(
     const notifyIfWaiting = (worker) => {
       if (worker && typeof onUpdateAvailable === 'function') {
         onUpdateAvailable(() => {
-          worker.postMessage({ type: 'SKIP_WAITING' });
+          const target = reg.waiting || worker;
+          if (target && typeof target.postMessage === 'function') {
+            target.postMessage({ type: 'SKIP_WAITING' });
+          }
         });
       }
     };

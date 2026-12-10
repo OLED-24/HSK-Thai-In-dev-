@@ -124,17 +124,34 @@ export async function bootApp(mountRoot = document.getElementById('app')) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sw-update-btn';
+      btn.dataset.testid = 'sw-update-btn';
       btn.textContent = 'อัปเดตเลย';
+      let updating = false;
       btn.addEventListener('click', () => {
-        applyUpdate();
-        if (navigator.serviceWorker) {
-          navigator.serviceWorker.addEventListener(
-            'controllerchange',
-            () => window.location.reload(),
-            { once: true }
-          );
-        } else {
+        if (updating) return;
+        updating = true;
+        btn.disabled = true;
+        btn.textContent = 'กำลังอัปเดต...';
+
+        let reloaded = false;
+        const doReload = () => {
+          if (reloaded) return;
+          reloaded = true;
+          toast.remove();
           window.location.reload();
+        };
+
+        try {
+          applyUpdate();
+        } catch {
+          // Fall through to reload fallback
+        }
+
+        if (navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === 'function') {
+          navigator.serviceWorker.addEventListener('controllerchange', doReload, { once: true });
+          setTimeout(doReload, 600);
+        } else {
+          doReload();
         }
       });
 
